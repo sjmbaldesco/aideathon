@@ -6,7 +6,9 @@ Education-focused civic literacy · Working concept · November 9, 2026
 
 ## Problem
 
-Knowing a law’s name or remembering facts for an exam does not necessarily help a student understand their rights in everyday life. Hakbang addresses the gap between recalling civic information and recognizing which facts matter, applying a principle to a situation, and knowing how to seek reliable help. This functional civic-literacy gap is the problem hypothesis to validate with students and educators; no prevalence or research result is claimed.
+A student can know a right exists and still struggle to use that knowledge in an everyday situation. Hakbang addresses the gap between recalling civic information and recognizing which facts matter, applying a principle, and seeking reliable help.
+
+[UNICEF Philippines reported in June 2026](https://www.unicef.org/philippines/stories/where-did-their-voices-go-4000-young-perspectives-participation) that its 2025 U-Report poll of over 4,000 respondents aged 13–30 found **85% knew their right to express views and be taken seriously, while 35% reported being invited and actively involved in community discussions or activities**. This voluntary poll supplies youth-participation context, not a representative national legal-literacy rate or proof that knowledge caused participation barriers. The specific practical-understanding gap Hakbang targets remains a hypothesis to validate with high school and college learners.
 
 ## Target Users
 
@@ -17,6 +19,22 @@ Primary users are Filipino high school and college students learning civic conce
 Hakbang is an interactive civic-literacy platform that uses AI to make verified legal information easier to understand and apply. Students explore reviewed learning materials, practise with realistic situations, and receive explanations suited to their chosen reading level and language. When a student makes a mistake, AI uses the selected choice, prepared key and reviewed rationale to explain the missed principle in accessible language. The experience then offers pre-reviewed retry practice on the same rule. Prepared keys determine the score; AI personalizes the explanation, not the law or grading.
 
 Students can ask through text or spoken questions, respond to clarifying follow-ups, and read or listen to the answer. This supporting Ask experience gathers missing material facts before explaining what the compiled sources support. It shows exact legal references, practical reviewed next steps and related learning material, and states its limits when the evidence is insufficient. Spoken answers use the same validated content as written answers, including qualifications and source access.
+
+### Worked proposal example — student fare on a Saturday
+
+Fictional example, not a selected lesson or working demo: an enrolled Filipino undergraduate asks by voice whether a student fare applies on a Saturday. Clarify enrollment/course category and public bus versus contracted shuttle; assume statutory proof conditions are met.
+
+Prepared check: does Saturday alone remove the privilege? **Yes / No. Key: No.** The AI explains a mistaken choice using the reviewed rule; any retry would be prepared and reviewed in advance.
+
+The proposed answer uses the five sections:
+
+1. **Short answer:** Yes, eligible students can receive the discount on Saturday, subject to proof and coverage conditions.
+2. **Why:** The law includes weekends while enrolled. Specified contracted services are excluded, so service type matters.
+3. **Legal basis:** [RA 11314 §§3–5 and 9(a)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/88836); exact source text accessible from the citation.
+4. **What you can do:** Present required proof privately; ask the operator to reconsider. If refused, seek assistance through the LTFRB complaint route; never upload IDs to Hakbang.
+5. **Learn more:** Related reviewed explanation and practice after curation; no live destination exists yet.
+
+Source text checked during AI-assisted research on November 9, 2026; **human source approval and qualified legal review pending**. [LTFRB’s published 2023 response](https://www.foi.gov.ph/requests/college-student-fare-discount-on-weekends-for-puvs-pujs-and-pubs/) also confirms weekend coverage. This narrow illustration does not settle all transport procedures or current implementing requirements; it is not publishable curriculum.
 
 ## Key Features
 
@@ -39,4 +57,4 @@ Hakbang gives students a free, approachable way to build practical civic underst
 
 ## Current planning boundary
 
-The current stage is proposal preparation and qualification. This brief defines the concept; features and impact are proposed. Submit the proposal and establish confirmed qualification before building. Topics, laws, lesson titles/counts, question-bank sizes, sequencing and technology choices will be considered later, after qualification. No example law or earlier implementation plan is selected by this brief. [Current status](CURRENT_STATE.md) records the general milestones and qualification gate. No app, approved curriculum, completed legal review, measured impact, submission or qualification is claimed.
+The current stage is proposal preparation and qualification. This brief defines the concept; features and impact are proposed. Submit the proposal and establish confirmed qualification before building. Topics, laws, lesson titles/counts, question-bank sizes, sequencing and technology choices will be considered later, after qualification. The fare example illustrates the proposal; it does not select the first curriculum module or reinstate an implementation plan. [Current status](CURRENT_STATE.md) records the general milestones and qualification gate. No app, approved curriculum, completed legal review, measured impact, submission or qualification is claimed.

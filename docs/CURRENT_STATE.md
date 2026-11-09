@@ -4,26 +4,36 @@ Updated November 9, 2026. **Stage: proposal preparation; qualification not confi
 
 ## Current focus
 
-Refine the [six-point brief](PROJECT_BRIEF.md): Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created. Hakbang targets Filipino high school and college students with interactive civic literacy. “Know your rights. Learn by doing.” is the working promise.
+The [six-point brief](PROJECT_BRIEF.md) defines Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created for Filipino high school and college students. The working promise is “Know your rights. Learn by doing.” Voice questions/clarifications and spoken answers accompany text; grounded mistake explanations and prepared retries support learning, with prepared keys determining scores.
 
-Voice was unintentionally omitted and is restored in the proposal: spoken questions, clarification and spoken answers alongside text. AI tutoring explains mistakes using reviewed answer rationales and supports prepared retry practice; AI does not grade. Elementary learners are outside the current audience.
-
-The concept and proposed features are documented. Topic/law selection, lesson titles/counts, detailed curriculum, technology choices and implementation are deferred.
+The brief now contains recent cited youth-participation evidence and a fictional, source-checked student-fare example with an illustrative prepared check and five-part answer. These are proposal evidence/design illustrations, not measured Hakbang results, approved curriculum, a functional demonstration or a selected lesson inventory. Public pilot still requires qualified Philippine legal review.
 
 ## General milestones
 
-1. **Propose:** align the concept, roles and honest expected value; the human team prepares and submits the required materials.
-2. **Await qualification:** establish the organizer’s actual decision. Registration or proposal submission alone is not qualification.
-3. **If qualified:** revisit scope, curate content, plan and build the prototype, and evaluate it against actual requirements and review capacity.
+1. **Propose:** align the concept and roles; the human team prepares and submits the required materials using actual evidence.
+2. **Await qualification:** establish the organizer’s actual decision. Registration/submission alone is not qualification.
+3. **If qualified:** revisit scope, curate content, plan/build and evaluate the prototype.
 
-Do not start building before confirmed qualification. No application scaffold, approved corpus, legal review, research results, deployment, institutional partnership, submission confirmation or qualification evidence is recorded.
+Do not start building before confirmed qualification under the current user instruction. No app, approved corpus, completed legal review, measured product impact, deployment, partnership, submission confirmation or qualification evidence is recorded.
 
-## Competition dependencies
+## Competition verification — November 9, 2026
 
-According to the [supplied guidelines](../aideathon_guidelines.md), registration/submission closes November 10, 2026 at 11:59 PM Asia/Manila, preliminary judging is November 11–12, and finalists are announced November 13. The team must verify organizer updates. The supplied rules do not name an “Education Track”; the registration site could not be accessed during this check, so the proposal says “education-focused” without claiming an official category.
+- **Category resolved for wording:** use “education-focused civic literacy,” not an official “Education Track.” Neither the supplied rules nor the public [event site](https://techconnect-zeta.vercel.app/) names that track. The site’s [Google registration form](https://docs.google.com/forms/d/e/1FAIpQLSchXcQegCdlKeHwpqV2fSOk0GxTf8YaPiAh1Xe-gdmhr2t0Cg/viewform) requires sign-in and returned HTTP 401 in the unauthenticated check; its private fields were not inspected. No unsupported category claim remains.
+- **Official rules checked:** read the current [CTI guidelines linked by the event site](https://docs.google.com/document/d/1dz1IY2cske1AtaSez4w_cQNPlxnOxh7QZfce9-ltVgc/edit) through Google Drive. Section 4 still requires preliminary-video functionality evidence. The FAQ allows a demonstrable application, prototype, proof of concept or functional representation rather than a production-ready system. It does not expressly approve a paper walkthrough or waive the evidence requirement before qualification.
+- **Dates:** supplied and live guidance give November 10, 2026 at 11:59 PM Asia/Manila for submission, November 11–12 for preliminary judging, and November 13 for finalists. The leader submits; required deck/video are human-created and school records remain outside Git.
 
-The supplied preliminary-video requirements mention evidence of functionality. The team needs to clarify the evidence expected at proposal stage with the organizer; no waiver or compliant functional demonstration is claimed. A topic-specific worked example and cited problem statistic are still absent; topic curation remains deferred by the user. Resolve submission expectations without inventing evidence or assuming the current brief satisfies the demonstration requirement. This does not authorize app building in the current task. Submission deck/video must be human-created under the supplied rules; school records stay outside Git.
+## Remaining decision: preliminary evidence versus no-build gate
+
+A documented example resolves the missing illustration; it does not demonstrate app functionality. The current no-build instruction and the preliminary evidence requirement remain in tension. Do not describe proposal-only material as compliant functional evidence. An organizer ruling or an explicit user scope change is needed to settle this; no organizer has been contacted. The user explicitly declined permission to contact organizers; preserve that instruction.
+
+Prepared clarification for CAIST, `caist@g.batstate-u.edu.ph`, an administrator address in the official rules:
+
+**Subject:** AIdeathon preliminary screening — acceptable proposal-stage evidence
+
+> Good day. Our team is preparing a proposal for the November 10 AIdeathon screening and plans to build the application after qualifying. Section 4 asks for functionality evidence, while the FAQ allows a prototype, proof of concept or functional representation. Would a human-presented, clearly labeled non-running walkthrough of a sourced scenario, prepared check and intended voice-assisted interaction satisfy preliminary screening, or must the video show an executing technical proof of concept? If a non-running walkthrough is acceptable, please confirm the expected evidence. Thank you.
+
+This is a team-only draft, not a sent message or a submission script. The user declined organizer contact; do not send it. Preserve the no-build gate until an explicit decision; do not invent organizer approval.
 
 ## Repository boundary
 
-The active repo contains the brief, status, entry-point guidance and original competition/coach sources. Earlier PRD, implementation plans, schemas, fixtures and historical materials were removed from the active tree and preserved in Git history and an external local snapshot of commit `6e94d49`. They are historical references, not current instructions or committed decisions.
+The active repo still has seven files: brief, status, entry guidance and supplied sources. Earlier technical planning is preserved in Git history and an external snapshot of `6e94d49`; it is historical, not current instructions.

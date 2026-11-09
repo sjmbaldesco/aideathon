@@ -4,7 +4,7 @@
 
 Hakbang is a proposed education-focused platform for Filipino high school and college students to learn civic rights interactively, practise applying principles to situations, and ask source-grounded questions through text or voice, with written and spoken answers.
 
-**Current stage: proposal preparation. Qualification is not yet confirmed.** Focus on the concept and preliminary submission first. Building, technology decisions and topic/lesson curation come after confirmed qualification.
+**Current stage: proposal preparation. Qualification is not yet confirmed.** Focus on the concept and preliminary submission first. Building, technology decisions and curriculum curation come after confirmed qualification. The brief includes a sourced proposal illustration without selecting a lesson inventory.
 
 | File | Purpose |
 | --- | --- |
