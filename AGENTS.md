@@ -1,10 +1,10 @@
 # Project guidance
 
-- Start with `README.md`, `docs/CURRENT_STATE.md` and relevant `PRD.md` sections. Canonical contracts are under `specs/`; earlier proposal/PDF is historical where it differs.
-- Baseline is documentation only. Claim app, review, research, deployment or submission completion only with evidence.
-- Lead with the six-point project brief. Keep milestones general; topics, lessons and content inventory will be curated later. The engine and UI stay topic-agnostic. Prepared keys grade quizzes; no open-ended grading or runtime generated assessed items.
-- Separate team source checks from qualified Philippine legal review. Public pilot requires the latter; stale/unsupported branches stay disabled.
-- Never commit secrets, conversations, student IDs/COR or identifiable research. Preserve source files.
-- Human team creates competition deck/video under supplied rules; do not generate submission presentation media.
-- Validate changed contracts and document links. No app build/test command exists yet. Add actual commands during the foundations phase; follow milestone acceptance and never report unrun checks.
-- Make focused Conventional Commits; preserve unrelated work; update current state when milestones change.
+- Start with `README.md`, `docs/PROJECT_BRIEF.md` and `docs/CURRENT_STATE.md`.
+- Current stage is proposal and qualification. Do not scaffold or build the app, install app dependencies, or create implementation specifications before qualification is confirmed. Keep this repo focused on the proposal.
+- Center the six-point brief: Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created. Keep milestones general; topics, laws, lessons, counts and technology choices are deferred.
+- Present features and impact as proposed. Do not claim an app, research, legal review, partnerships, submission or qualification without evidence.
+- Preserve proposed AI safeguards: human-reviewed content, prepared grading/retries, grounded explanations, honest limits/review labels, no stored raw chats or identifying student profiles. Public pilot requires qualified Philippine legal review.
+- Preserve supplied source files. Never commit secrets, student IDs/COR, conversations or identifiable research.
+- Human team creates competition deck/video under the supplied rules; do not generate submission presentation media. Flag conflicts with supplied requirements without inventing a waiver.
+- Validate changed document links and make focused Conventional Commits. Archived technical plans are history, not current implementation instructions.

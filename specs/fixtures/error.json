@@ -1,9 +1,0 @@
-{
-  "error": {
-    "code": "AI_UNAVAILABLE",
-    "message": "The assistant is temporarily unavailable. You can continue the lesson.",
-    "requestId": "example-request-not-a-real-run",
-    "retryable": true,
-    "details": []
-  }
-}
