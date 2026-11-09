@@ -7,6 +7,7 @@ Updated November 9, 2026. Canonical entry point: [PRD v1.1](../PRD.md).
 - Read both pages of the uploaded coach feedback and reconciled it with the agreed concept and supplied competition guidelines.
 - Pivoted to the Education Track: Filipino Elementary, High School and College students as core learners; functional civic literacy for everyday, household and community situations. P0 remains one complete topic through a topic-agnostic module engine, with prepared grading, reviewed retries and separate source/legal-review states.
 - Updated UX copy, architecture, content/API v1.1 contracts, offline drafting, grade-adaptive simplification, AI intake, privacy, student validation and delivery plans. Runtime assessment remains strictly prepared and deterministic.
+- Clarified the lead promise as “Know your rights. Learn by doing.” Learn leads the home page; Ask supports understanding and remains directly accessible.
 - Proposed free student access and Education Curriculum / LGU youth distribution; no institutional endorsement or deployment is confirmed. [ADR 0004](adr/0004-student-civic-literacy.md) supersedes the senior-only scope.
 - Preserved the original proposal/PDF, guidelines and earlier concept history as source material.
 

@@ -6,11 +6,11 @@ Primary learners are Filipino students in Elementary, High School and College. P
 
 ## Navigation and screens
 
-Use a mobile-first, single-column layout. Keep Learn and Ask directly reachable; neither requires an account or completing the other. Use descriptive text labels alongside icons. Show the current content/review status and supported topic before a user relies on an answer.
+Use a mobile-first, single-column layout. Lead the home page with interactive learning and make Learn the primary action. Keep Ask directly reachable as supporting help; neither requires an account or completing the other. Use descriptive text labels alongside icons. Show the current content/review status and supported topic before a user relies on an answer.
 
 | Route | Required content and actions |
 | --- | --- |
-| `/` | Explain the supported audience and topic; two primary actions: “Learn my rights” and “Ask about my situation”; prototype and review-state labels. |
+| `/` | Explain the supported audience and topic; primary action “Learn my rights” and supporting action “Ask a question”; prototype and review-state labels. |
 | `/learn` | One available topic module and lesson; purpose, approximate duration, completion/review state; expansion topics clearly unavailable. |
 | `/learn/[lessonId]` | Short authored lesson, two basic checks, prepared application scenario, explanation, retry, reviewed alternate scenario and completion. Source access remains available throughout. |
 | `/ask` | Coverage notice, privacy/provider disclosure, language control, question field, optional related-lesson context, clarification and structured answer cards. |
@@ -23,7 +23,7 @@ On wide screens constrain reading width to 65 characters. Source details preserv
 
 | Surface | Copy |
 | --- | --- |
-| Home | “Know your rights at the moment you need them.” / “Explore everyday rights, practise real situations, and help your household and community.” |
+| Home | “Know your rights. Learn by doing.” / “Explore your rights through short lessons, interactive practice and real-life situations.” |
 | Reading preference | “Choose how you want this explained” / “Elementary”, “High School”, “College”; “This changes the explanation, not the rule or your score.” |
 | Help controls | “Explain it more simply” / “Read Aloud” / “Pause” / “Stop” |
 | Incorrect answer | “Let’s look at the fact that matters.” / “Try another reviewed situation.” |

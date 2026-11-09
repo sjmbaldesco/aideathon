@@ -11,7 +11,7 @@ Reviewed November 9, 2026. Source: [uploaded coach feedback PDF](../AIdeathon_Fe
 | Voice input, read-aloud and simpler explanations | Simplify and progressive read-aloud P0; voice input P1 with permission and browser fallback | FR08, FR13 |
 | Human approval of AI-drafted content | Repository-based approval; team source checks separated from qualified legal review | FR10; [content lifecycle](CONTENT_SPEC.md) |
 | Narrow to seniors and supporting family | Original recommendation superseded by the user’s Education Track pivot: students are primary; keep one complete topic P0 | [PRD scope](../PRD.md) |
-| Moment-of-need positioning | Ask directly, then optional learning; no prerequisite lesson or account | FR01, FR05 |
+| Moment-of-need positioning | Superseded as the lead promise by interactive student learning: “Know your rights. Learn by doing.” Direct Ask remains supporting help, with no prerequisite lesson or account | FR01, FR05 |
 | Credible statistics or cases | Student civic-literacy problem is a research hypothesis; no invented prevalence. Previous PSA statistic is historical senior-topic context only | [sources](SOURCES.md) |
 | Free users; possible institutional buyers | Free for students; proposed DepEd/Senior High/CHED NSTP and LGU youth/barangay packaging remains a hypothesis | PRD §8; [validation](VALIDATION_PLAN.md) |
 | Measurable impact | Parallel pre/post transfer items, completion and next-step comprehension; denied benefits later | [validation](VALIDATION_PLAN.md) |

@@ -1,6 +1,8 @@
 # Hakbang — Student Civic Literacy
 
-Know your rights at the moment you need them.
+Know your rights. Learn by doing.
+
+Learn about everyday rights through short lessons, interactive practice and real-life situations. Ask questions to deepen your understanding.
 
 Private repository: [jeushdev/aideathon](https://github.com/jeushdev/aideathon).
 

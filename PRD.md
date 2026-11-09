@@ -2,7 +2,7 @@
 
 Version 1.1 · November 9, 2026 · Education Track planning baseline
 
-**Know your rights at the moment you need them.** Hakbang is the working product name for an interactive civic-literacy learning platform and source-grounded legal information assistant built for Filipino students in Elementary, High School and College. Students learn their everyday rights and help their households and communities through short lessons, prepared situational practice and guided questions. P0 delivers one complete topic through a topic-agnostic engine, with no single statute defining the product identity.
+**Know your rights. Learn by doing.** Hakbang is the working product name for an interactive civic-literacy learning platform and source-grounded legal information assistant built for Filipino students in Elementary, High School and College. Students learn their everyday rights and help their households and communities through short lessons, prepared situational practice and guided questions. P0 delivers one complete topic through a topic-agnostic engine, with no single statute defining the product identity.
 
 This baseline incorporates [the coach's feedback](docs/COACH_FEEDBACK.md) and the user's subsequent [Education Track pivot](docs/adr/0004-student-civic-literacy.md), which supersedes the senior-only audience decision. It finalizes product decisions and implementation contracts. It does not certify legal correctness or claim that software, interviews, partnerships, or a competition submission already exist. [Current state](docs/CURRENT_STATE.md) separates completed planning from delivery work.
 
@@ -11,6 +11,8 @@ This baseline incorporates [the coach's feedback](docs/COACH_FEEDBACK.md) and th
 The problem hypothesis is **functional civic illiteracy**: traditional Philippine civic education can teach laws passively as rote trivia—memorizing Republic Act numbers and dates for exams—without helping students recognize legally material facts or apply rights in real situations. This framing needs discovery evidence; it is not a measured prevalence claim or a finding about every school.
 
 Hakbang turns a rule into an everyday situation, asks students to identify what matters, and connects explanations to exact verified passages. Merely recalling a law number does not demonstrate practical understanding. No statistic from the previous senior-audience framing is used as evidence for student demand.
+
+The primary promise is interactive rights education: students build understanding through lessons, prepared practice and real-life situations. Learn leads product positioning; Ask supports explanation and application and remains directly accessible.
 
 The intended value is better recognition of relevant facts, improved application to a new situation, and clearer preparation for seeking assistance. Reduced denial of benefits is a later research question; it is not a demonstrated outcome.
 
@@ -46,7 +48,7 @@ Answers consistently contain: short answer (yes/no/it depends when supported), w
 
 | ID | Priority | Requirement and acceptance |
 | --- | --- | --- |
-| FR01 | P0 | Home explains purpose, active topic and review status; Learn and Ask are directly reachable. |
+| FR01 | P0 | Home explains the interactive-learning purpose, active topic and review status; Learn is the primary action and Ask is a supporting action, both directly reachable. |
 | FR02 | P0 | A complete lesson and all required checks work without AI availability. Published content is immutable within a release. |
 | FR03 | P0 | Prepared keys determine correctness. MCQ and predefined-choice scenarios ship first; reviewed fill-in accepted answers are supported by the content contract. No open-ended quiz grading. |
 | FR04 | P0 | Feedback shows the prepared explanation and source, offers grounded simplification, and selects a different reviewed scenario for retry when available. No runtime generation of graded items. |

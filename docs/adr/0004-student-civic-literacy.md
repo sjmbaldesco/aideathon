@@ -10,6 +10,8 @@ The user explicitly pivoted Hakbang to the Education Track and functional civic 
 
 Filipino Elementary, High School and College students are primary learners, for their own rights and household/community help. P0 still delivers one complete topic, selected for student relevance and verified-source/review readiness. Compile Philippine-law modules into shared topic/rule/lesson contracts and generic navigation; no statute or demographic defines the product identity. The existing medicine example remains provisional source research.
 
+The user clarified the lead promise as “Know your rights. Learn by doing.” Interactive rights education leads the home page and product description; Learn is the primary action and Ask supports understanding and application. This replaces the earlier moment-of-need tagline without requiring a lesson before asking.
+
 Content v1.1 adds lesson topic IDs and human-reviewed elementary/high-school/college lesson and explanation variants. Optional API `readingLevel` controls wording only; omitted means high_school. It is not inferred age, a collected grade profile or a legal fact. Parent approvals attest every variant for the exact release. Offline AI drafting requires human approval; live AI never creates or rewrites assessed prompts, choices, keys or retry scenarios. Prepared keys still grade all checks.
 
 Ask gathers 1–2 missing material facts, one short question per round, then limits unsupported cases. Complete facts may proceed directly. Substantive answers keep the five ordered sections, exact source drawer, approved practical actions, connected lesson/practice and “Legal information, not legal advice” label. PAO/IBP referrals are checked records, not promises.
