@@ -6,6 +6,8 @@ Updated November 9, 2026. **Stage: proposal preparation; qualification not confi
 
 The [six-point brief](PROJECT_BRIEF.md) defines Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created for Filipino high school and college students. The working promise is “Know your rights. Learn by doing.” Voice questions/clarifications and spoken answers accompany text; grounded mistake explanations and prepared retries support learning, with prepared keys determining scores.
 
+Required minimal onboarding is part of the proposal: education level, self-reported civic familiarity and language preference before personalized Learn/Ask. Answers are revisable and guide explanations, not grades or legal eligibility. Signup is not required; age, income and identifying details are outside the proposed form.
+
 The brief now contains recent cited youth-participation evidence and a fictional, source-checked student-fare example with an illustrative prepared check and five-part answer. These are proposal evidence/design illustrations, not measured Hakbang results, approved curriculum, a functional demonstration or a selected lesson inventory. Public pilot still requires qualified Philippine legal review.
 
 ## General milestones

@@ -16,7 +16,7 @@ Primary users are Filipino high school and college students learning civic conce
 
 ## AI-Powered Solution
 
-Hakbang is an interactive civic-literacy platform that uses AI to make verified legal information easier to understand and apply. Students explore reviewed learning materials, practise with realistic situations, and receive explanations suited to their chosen reading level and language. When a student makes a mistake, AI uses the selected choice, prepared key and reviewed rationale to explain the missed principle in accessible language. The experience then offers pre-reviewed retry practice on the same rule. Prepared keys determine the score; AI personalizes the explanation, not the law or grading.
+Hakbang is an interactive civic-literacy platform that uses AI to make verified legal information easier to understand and apply. Required minimal onboarding establishes each student’s education level, self-reported civic familiarity and language preference. These answers set the starting explanation and support level. Students then explore reviewed learning materials, practise with realistic situations, and receive accessible explanations they can adjust as they learn. When a student makes a mistake, AI uses the selected choice, prepared key and reviewed rationale to explain the missed principle in accessible language. The experience then offers pre-reviewed retry practice on the same rule. Prepared keys determine the score; AI personalizes the explanation, not the law or grading.
 
 Students can ask through text or spoken questions, respond to clarifying follow-ups, and read or listen to the answer. This supporting Ask experience gathers missing material facts before explaining what the compiled sources support. It shows exact legal references, practical reviewed next steps and related learning material, and states its limits when the evidence is insufficient. Spoken answers use the same validated content as written answers, including qualifications and source access.
 
@@ -38,12 +38,25 @@ Source text checked during AI-assisted research on November 9, 2026; **human sou
 
 ## Key Features
 
+- Required minimal onboarding to personalize the starting learning experience, without requiring account creation.
 - Interactive learning and situational practice, with AI explanations of mistakes grounded in prepared keys/reviewed rationales and pre-reviewed retries on the same principle.
 - Accessible explanations for high-school and college reading needs, with Filipino/English text, Taglish assistance and “Explain it more simply”.
 - Spoken questions, voice-enabled clarification and spoken answers, alongside text input and Read Aloud. Microphone use is deliberate, recognized questions can be checked/edited before sending, and text remains available when speech or a suitable language voice is unavailable.
 - Guided Ask that clarifies missing facts and uses the five-part answer format: Short answer, Why, Legal basis, What you can do and Learn more.
 - Tappable sources with exact text, source-check dates and honest legal-review status.
 - Privacy-conscious access without accounts or identifying student profiles, with no application persistence of raw chats, voice recordings, transcripts or sensitive stories; speech-service processing is disclosed before use.
+
+### Required onboarding
+
+Before the personalized Learn or Ask experience, students complete three questions:
+
+| Required question | Choices | Purpose |
+| --- | --- | --- |
+| What is your education level? | High school / College | Set an initial explanation level that the learner can adjust. |
+| How familiar are you with civic rights? | New to the topic / Some familiarity / Confident | Choose the starting amount of guidance; this is self-report, not a mastery score. |
+| Which language do you prefer? | Filipino / English / Taglish | Choose the explanation language, subject to reviewed language support. |
+
+Students can revise these answers. Onboarding preferences do not change legal rules, prepared keys or required factual clarification in Ask. They are not evidence of legal eligibility. Age, income class, names, school IDs and exact addresses are not requested by this form. Account creation is a separate decision; the proposed experience does not require signup. Any future saving of preferences must be disclosed and user-controlled. Text/voice remains a choice within the experience.
 
 Outputs are legal information, not legal advice. Complex or serious disputes use checked human-assistance referrals. For learners facing abuse, bullying or other serious risks, guide them toward a safe trusted adult or verified support without demanding identifying details or encouraging confrontation. Public pilot requires qualified Philippine legal review; team source checks do not imply that review is complete.
 
