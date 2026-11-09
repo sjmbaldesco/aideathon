@@ -4,7 +4,9 @@ Updated November 9, 2026. **Stage: proposal preparation; qualification not confi
 
 ## Current focus
 
-Refine the [six-point brief](PROJECT_BRIEF.md): Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created. Hakbang targets Filipino Elementary, High School and College students with interactive civic literacy. “Know your rights. Learn by doing.” is the working promise.
+Refine the [six-point brief](PROJECT_BRIEF.md): Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created. Hakbang targets Filipino high school and college students with interactive civic literacy. “Know your rights. Learn by doing.” is the working promise.
+
+Voice was unintentionally omitted and is restored in the proposal: spoken questions, clarification and spoken answers alongside text. AI tutoring explains mistakes using reviewed answer rationales and supports prepared retry practice; AI does not grade. Elementary learners are outside the current audience.
 
 The concept and proposed features are documented. Topic/law selection, lesson titles/counts, detailed curriculum, technology choices and implementation are deferred.
 
@@ -18,9 +20,9 @@ Do not start building before confirmed qualification. No application scaffold, a
 
 ## Competition dependencies
 
-According to the [supplied guidelines](../aideathon_guidelines.md), registration/submission closes November 10, 2026 at 11:59 PM Asia/Manila, preliminary judging is November 11–12, and finalists are announced November 13. The team must verify organizer updates.
+According to the [supplied guidelines](../aideathon_guidelines.md), registration/submission closes November 10, 2026 at 11:59 PM Asia/Manila, preliminary judging is November 11–12, and finalists are announced November 13. The team must verify organizer updates. The supplied rules do not name an “Education Track”; the registration site could not be accessed during this check, so the proposal says “education-focused” without claiming an official category.
 
-The supplied preliminary-video requirements mention evidence of functionality. The team needs to clarify the evidence expected at proposal stage with the organizer; no waiver or compliant functional demonstration is claimed. This does not authorize app building in the current task. Submission deck/video must be human-created under the supplied rules; school records stay outside Git.
+The supplied preliminary-video requirements mention evidence of functionality. The team needs to clarify the evidence expected at proposal stage with the organizer; no waiver or compliant functional demonstration is claimed. A topic-specific worked example and cited problem statistic are still absent; topic curation remains deferred by the user. Resolve submission expectations without inventing evidence or assuming the current brief satisfies the demonstration requirement. This does not authorize app building in the current task. Submission deck/video must be human-created under the supplied rules; school records stay outside Git.
 
 ## Repository boundary
 
