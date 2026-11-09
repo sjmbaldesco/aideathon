@@ -61,7 +61,7 @@ The “Explain it more simply” control requests the next simpler preference (c
 
 ## 6. Provider contract and privacy
 
-Server-only OpenAI Responses adapter, provisional `gpt-5.6-terra`, structured output, foreground requests, `store:false`, tools disabled. Do not create hosted threads, file stores or conversation objects. Pin available configuration at M0; access and behavior are not assumed from a model name. [Official structured-output documentation](https://developers.openai.com/api/docs/guides/structured-outputs) establishes format support, not legal reliability.
+Server-only OpenAI Responses adapter, provisional `gpt-5.6-terra`, structured output, foreground requests, `store:false`, tools disabled. Do not create hosted threads, file stores or conversation objects. Pin available configuration during the foundations phase; access and behavior are not assumed from a model name. [Official structured-output documentation](https://developers.openai.com/api/docs/guides/structured-outputs) establishes format support, not legal reliability.
 
 Initial per-request planning ceiling: 6,000 input tokens total across calls, 1,200 output tokens total including any billable reasoning, within configurable cost reservations. Truncate by removing irrelevant passages/history, never by dropping legal exceptions. If required context cannot fit, limit the answer. Measure actual provider usage and adjust within the daily spend cap. Abort at the architecture deadlines.
 

@@ -1,12 +1,13 @@
 # Current state
 
-Updated November 9, 2026. Canonical entry point: [PRD v1.1](../PRD.md).
+Updated November 9, 2026. Start with the [six-point project brief](PROJECT_BRIEF.md); [PRD v1.1](../PRD.md) retains product requirements and technical references.
 
 ## Completed in this planning baseline
 
 - Read both pages of the uploaded coach feedback and reconciled it with the agreed concept and supplied competition guidelines.
-- Pivoted to the Education Track: Filipino Elementary, High School and College students as core learners; functional civic literacy for everyday, household and community situations. P0 remains one complete topic through a topic-agnostic module engine, with prepared grading, reviewed retries and separate source/legal-review states.
+- Pivoted to the Education Track: Filipino Elementary, High School and College students as core learners; functional civic literacy for everyday, household and community situations. Topic/lesson curation and inventory are deferred; the module engine remains topic-agnostic, with prepared grading, reviewed retries and separate source/legal-review states.
 - Updated UX copy, architecture, content/API v1.1 contracts, offline drafting, grade-adaptive simplification, AI intake, privacy, student validation and delivery plans. Runtime assessment remains strictly prepared and deterministic.
+- Centered current planning on Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created; milestones stay general until later curation.
 - Clarified the lead promise as “Know your rights. Learn by doing.” Learn leads the home page; Ask supports understanding and remains directly accessible.
 - Proposed free student access and Education Curriculum / LGU youth distribution; no institutional endorsement or deployment is confirmed. [ADR 0004](adr/0004-student-civic-literacy.md) supersedes the senior-only scope.
 - Preserved the original proposal/PDF, guidelines and earlier concept history as source material.
@@ -19,13 +20,13 @@ There is no application scaffold, runnable product, live AI evaluation, deployme
 
 ## Next executable work
 
-Start [M0 and M1](DELIVERY_PLAN.md): assign the four team roles, select a student-relevant module based on source/review readiness, acquire current passages, prepare one checked lesson and question bank with reviewed elementary/high-school/college explanation variants, and build the lesson-to-quiz vertical slice. Then add and evaluate a real cited assistant journey before recording. Registration materials are due November 10, 2026, 11:59 PM Asia/Manila according to the supplied guidelines. The [public event site](https://techconnect-zeta.vercel.app/) could not be fetched during this review; team lead must check for organizer updates.
+Align the [six-point brief](PROJECT_BRIEF.md) and team roles, then progress through [general milestones](DELIVERY_PLAN.md): design/foundations, a later curated prototype, evaluation/readiness, and delivery/refinement. Topics, laws, lesson titles, counts and sequencing will be curated later; earlier technical examples and activity counts do not commit the roadmap. Registration materials are due November 10, 2026, 11:59 PM Asia/Manila according to the supplied guidelines; organizer updates still need the team’s verification.
 
 Human-created submission media, private student records, reviewer outreach and organizer submission require the human team's participation. They are delivery dependencies, not completed work.
 
 ## Remaining older framing
 
-No active senior-only persona restriction remains. [ADR 0001](adr/0001-focused-learning-and-assistant.md) and [coach disposition](COACH_FEEDBACK.md) retain the earlier decision as explicitly superseded history. The original [proposal](archive/proposal.md), [concept](archive/rights-learning-concept.md), PDFs and feedback are preserved source material, not current scope. Medicine/senior examples in [sources](SOURCES.md) are optional module candidates with unresolved issuance checks, not the product identity. No application files exist; the planned UI strings live in [UX](UX_SPEC.md).
+No active senior-only persona restriction remains. [ADR 0001](adr/0001-focused-learning-and-assistant.md) and [coach disposition](COACH_FEEDBACK.md) retain the earlier decision as explicitly superseded history. The original [proposal](archive/proposal.md), [concept](archive/rights-learning-concept.md), PDFs and feedback are preserved source material, not current scope. Medicine/senior examples in [sources](SOURCES.md) are prior research with unresolved issuance checks; no topic is selected for curation. No application files exist; the planned UI strings live in [UX](UX_SPEC.md).
 
 ## Files updated for the student pivot
 

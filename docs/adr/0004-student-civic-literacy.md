@@ -1,6 +1,6 @@
 # ADR 0004: Education Track and student civic literacy
 
-Status: accepted for planning baseline v1.1 · November 9, 2026
+Status: accepted for planning baseline v1.1 · November 9, 2026. Later clarification below supersedes fixed P0 content inventory.
 
 ## Context
 
@@ -21,3 +21,7 @@ Free student access and proposed DepEd/Senior High/CHED NSTP and LGU youth/baran
 ## Consequences and verification
 
 All three reading levels need reviewed wording and student research; broad audience positioning does not enable uncompiled topics. This is a synchronized planning-only contract revision (API 1.1.0 / content 1.1); no deployed consumer exists. Old bundles require explicit new fields and fresh approval, never fabricated migration attestations. [Validation](../VALIDATION_PLAN.md), [content invariants](../CONTENT_SPEC.md), [UI copy](../UX_SPEC.md) and [baseline verification](../BASELINE_VERIFICATION.md) govern acceptance. No application or submission media is created by this decision.
+
+## Later scope clarification — November 9, 2026
+
+The user deferred topic and lesson curation and requested general milestones. Current planning centers on the [six-point brief](../PROJECT_BRIEF.md): Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created. Earlier one-topic/lesson counts and timed content backlogs are provisional historical planning, not current release commitments. Retain engineering and Responsible AI guardrails; revisit technical cardinalities and detailed acceptance mapping after curation. No topic or lesson is selected by this clarification.

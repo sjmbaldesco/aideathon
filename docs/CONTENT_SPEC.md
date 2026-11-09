@@ -2,13 +2,13 @@
 
 Version 1.1 · November 9, 2026
 
-## 1. Minimum content inventory
+## 1. Deferred content curation
 
-P0 contains one student-relevant civic topic module, one short lesson, two basic checks, one application check and at least one alternate application scenario. Select the topic at M0 using student relevance and verified-source/review readiness. The existing medicine-discount household example is a provisional candidate, not an audience restriction or required product identity. The lesson objective is identifying material facts, applying a supported rule and recognizing a practical next step. Exact legal conclusions and document lists remain blocked until relevant current sources are obtained and checked.
+Topics, laws, lesson titles, lesson counts, activity inventory and sequencing will be curated later. The immediate focus is the [six-point project brief](PROJECT_BRIEF.md) and [general milestones](DELIVERY_PLAN.md), not a selected curriculum. No earlier medicine example or fixed bank size is adopted here.
 
-Every lesson has an everyday purpose, 3–5 short concept blocks, one practical takeaway, source references, language variants and an approved next step. Aim for 3–5 minutes; this is an authoring target to validate with Elementary, High School and College learners. Initial core languages are authored Filipino and English. Taglish is an assistant input/output style; it is not a third automatically published curriculum translation.
+Future learning materials must have a practical purpose, traceable current sources, reviewed language/reading variants, prepared practice keys and approved next steps. Offline AI drafting requires human approval. Research transfer items must remain separate from teaching/retry items; form sizes and evaluation instruments will follow curation.
 
-The initial question bank contains six research-only items (three pre and three parallel post) separate from the teaching bank. No pre/post item is used as an intervening retry. Content authors must compare difficulty and rule coverage, then obtain review before using scores as evidence.
+The v1.1 schema and detailed scoring examples below retain an earlier provisional data shape. Their fixed cardinalities are not a curated lesson inventory or milestone commitment; revisit and synchronize them when the team defines actual content. Source/review states, deterministic grading and privacy requirements remain binding.
 
 ## 2. Release bundle and relationships
 
@@ -20,7 +20,7 @@ The machine-readable authority is [content.schema.json](../specs/content.schema.
 | Passage | Source ID, exact legal locator, exact excerpt, checksum, topic tags and review metadata; never a section-less URL |
 | Rule | Topic, language synonyms, required enum-valued fact slots, prepared clarifications and branches; each branch has deterministic predicates, outcome, approved explanation plus three reading-level `explanationVariants` and passage/action/lesson IDs |
 | Action | Authored practical instruction and official referral URL if applicable, source passages, no guaranteed outcome or eligibility |
-| Lesson | Learning objective, bilingual blocks/takeaway, `topicId`, reviewed `readingVariants` (elementary/high_school/college), rule/passage IDs and exactly three P0 teaching question IDs |
+| Lesson | Learning objective, bilingual blocks/takeaway, `topicId`, reviewed `readingVariants` (elementary/high_school/college), rule/passage IDs and teaching question IDs (the current v1.1 cardinality is a provisional format to revisit after curation) |
 | Question | Kind, prompt/translations, stable options or accepted fill-in values, prepared explanation and reviewed `explanationVariants` at all three reading levels, source/rule references, role and alternate grouping |
 
 No automatically inferred effective date. Unknown dates are explicitly null and require an explanatory review note. One check date is not proof that no later law exists. Reviewer identities are internal team/reviewer handles recorded with consent; do not publish contact details or credentials beyond consented description.

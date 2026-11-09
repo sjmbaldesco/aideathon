@@ -10,7 +10,7 @@ Reviewed November 9, 2026. Source: [uploaded coach feedback PDF](../AIdeathon_Fe
 | Explain mistakes and later give a new scenario | AI may simplify reviewed feedback; retry uses another reviewed prepared scenario, with its existing key | FR03–FR04; no generated open-ended grading |
 | Voice input, read-aloud and simpler explanations | Simplify and progressive read-aloud P0; voice input P1 with permission and browser fallback | FR08, FR13 |
 | Human approval of AI-drafted content | Repository-based approval; team source checks separated from qualified legal review | FR10; [content lifecycle](CONTENT_SPEC.md) |
-| Narrow to seniors and supporting family | Original recommendation superseded by the user’s Education Track pivot: students are primary; keep one complete topic P0 | [PRD scope](../PRD.md) |
+| Narrow to seniors and supporting family | Original recommendation superseded by the user’s Education Track pivot: students are primary; topic/lesson curation is deferred and milestones remain general | [PRD scope](../PRD.md) |
 | Moment-of-need positioning | Superseded as the lead promise by interactive student learning: “Know your rights. Learn by doing.” Direct Ask remains supporting help, with no prerequisite lesson or account | FR01, FR05 |
 | Credible statistics or cases | Student civic-literacy problem is a research hypothesis; no invented prevalence. Previous PSA statistic is historical senior-topic context only | [sources](SOURCES.md) |
 | Free users; possible institutional buyers | Free for students; proposed DepEd/Senior High/CHED NSTP and LGU youth/barangay packaging remains a hypothesis | PRD §8; [validation](VALIDATION_PLAN.md) |
@@ -24,6 +24,6 @@ Reviewed November 9, 2026. Source: [uploaded coach feedback PDF](../AIdeathon_Fe
 
 ## Reconciliation with previous decisions
 
-The broad Philippine-rights vision remains. Initial delivery remains one complete topic rather than three paths/approximately nine lessons. The user’s subsequent [Education Track pivot](adr/0004-student-civic-literacy.md) supersedes the earlier senior/family-primary recommendation: Filipino Elementary, High School and College students are the core learners; a medicine-discount household module is only a provisional candidate. The user previously excluded open-ended quizzes; that constraint remains. The coach's suggested new scenarios are implemented through reviewed alternatives, preserving deterministic grading.
+The broad Philippine-rights vision remains. Current milestones are general; topics, lessons and content inventory will be curated later rather than adopting earlier fixed inventories. The user’s subsequent [Education Track pivot](adr/0004-student-civic-literacy.md) supersedes the earlier senior/family-primary recommendation: Filipino Elementary, High School and College students are the core learners; no topic or lesson is selected. The user previously excluded open-ended quizzes; that constraint remains. The coach's suggested new scenarios are implemented through reviewed alternatives, preserving deterministic grading.
 
 Voice input was previously deferred. It is now an explicitly bounded P1 enhancement; voice quality or availability cannot block the complete text experience. Product naming is a reversible working decision, not a trademark-clearance assertion.

@@ -2,7 +2,9 @@
 
 Version 1.1 · 2026-11-09 · Working product name · Implementation specification
 
-Primary learners are Filipino students in Elementary, High School and College. P0 contains one complete civic-literacy topic with a lesson, prepared checks and guided Ask. Topics come from compiled modules rather than statute-specific navigation. Students can explore their own rights and help households/communities; a senior-relative example may be one module without defining the audience. Exact rules, exceptions, documents and referral instructions require source verification and legal review; this specification establishes no entitlement.
+Planning boundary: the [project brief](PROJECT_BRIEF.md) and general roadmap govern current scope. Topics, lessons and content inventory will be curated later. Earlier fixed activity counts and implementation milestone mappings below are provisional design references to revisit during curation, not current delivery commitments.
+
+Primary learners are Filipino students in Elementary, High School and College. The experience connects interactive learning, prepared practice and guided Ask; topics, lessons and inventory will be curated later. Topics come from compiled modules rather than statute-specific navigation. Students can explore their own rights and help households/communities. Exact rules, exceptions, documents and referral instructions require source verification and legal review; this specification establishes no entitlement.
 
 ## Navigation and screens
 
@@ -11,7 +13,7 @@ Use a mobile-first, single-column layout. Lead the home page with interactive le
 | Route | Required content and actions |
 | --- | --- |
 | `/` | Explain the supported audience and topic; primary action “Learn my rights” and supporting action “Ask a question”; prototype and review-state labels. |
-| `/learn` | One available topic module and lesson; purpose, approximate duration, completion/review state; expansion topics clearly unavailable. |
+| `/learn` | Curated learning material when available; purpose, approximate duration, completion/review state; expansion topics clearly unavailable. |
 | `/learn/[lessonId]` | Short authored lesson, two basic checks, prepared application scenario, explanation, retry, reviewed alternate scenario and completion. Source access remains available throughout. |
 | `/ask` | Coverage notice, privacy/provider disclosure, language control, question field, optional related-lesson context, clarification and structured answer cards. |
 | `/sources` | Covered source list with authority, exact locator, version/date where known, last checked date and separate source-check/legal-review states. |

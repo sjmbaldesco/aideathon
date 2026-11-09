@@ -1,5 +1,7 @@
 # Versioned contracts
 
+Planning boundary: the [project brief](../docs/PROJECT_BRIEF.md) and general roadmap govern current scope. Topics, lessons and content inventory will be curated later. Earlier fixed activity counts and implementation milestone mappings below are provisional design references to revisit during curation, not current delivery commitments.
+
 - [OpenAPI 3.1](openapi.json), API v1.1.0. No deployed service is implied.
 - [JSON Schema 2020-12](content.schema.json), release format v1.1.
 - [Fictional fixtures](fixtures/README.md).

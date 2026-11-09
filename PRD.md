@@ -2,9 +2,9 @@
 
 Version 1.1 · November 9, 2026 · Education Track planning baseline
 
-**Know your rights. Learn by doing.** Hakbang is the working product name for an interactive civic-literacy learning platform and source-grounded legal information assistant built for Filipino students in Elementary, High School and College. Students learn their everyday rights and help their households and communities through short lessons, prepared situational practice and guided questions. P0 delivers one complete topic through a topic-agnostic engine, with no single statute defining the product identity.
+**Know your rights. Learn by doing.** Hakbang is the working product name for an interactive civic-literacy learning platform and source-grounded legal information assistant built for Filipino students in Elementary, High School and College. Students learn their everyday rights and help their households and communities through short lessons, prepared situational practice and guided questions. The engine remains topic-agnostic. Topics, laws, lesson titles, content inventory and sequencing will be curated later.
 
-This baseline incorporates [the coach's feedback](docs/COACH_FEEDBACK.md) and the user's subsequent [Education Track pivot](docs/adr/0004-student-civic-literacy.md), which supersedes the senior-only audience decision. It finalizes product decisions and implementation contracts. It does not certify legal correctness or claim that software, interviews, partnerships, or a competition submission already exist. [Current state](docs/CURRENT_STATE.md) separates completed planning from delivery work.
+This baseline incorporates [the coach's feedback](docs/COACH_FEEDBACK.md) and the user's subsequent [Education Track pivot](docs/adr/0004-student-civic-literacy.md), which supersedes the senior-only audience decision. The [six-point project brief](docs/PROJECT_BRIEF.md) is the current concept summary. Implementation contracts remain design references; earlier lesson inventories and fixed practice counts are provisional and must be revisited during later curation. It does not certify legal correctness or claim that software, interviews, partnerships, or a competition submission already exist. [Current state](docs/CURRENT_STATE.md) separates completed planning from delivery work.
 
 ## 1. Problem and value
 
@@ -28,17 +28,17 @@ The intended value is better recognition of relevant facts, improved application
 
 People choose a compiled topic and reading preference without proving age, submitting identification or selecting a permanent demographic profile. Reading level is a presentation preference, not an inferred age, grade or legal eligibility fact. Students may use household examples, including helping an older relative; seniors are not the sole primary persona. No interviews or usability observations have yet validated these personas.
 
-### Release levels
+### General release direction
 
-- **P0, preliminary demonstration:** one topic module, one complete lesson, two basic multiple-choice checks, one prepared situational check, one reviewed alternate scenario, deterministic feedback, local progress, and one real assistant journey with clarification and exact citations. Select the student-relevant module at M0 based on source/review readiness. The existing medicine-discount household example remains a provisional content candidate, not a locked topic or exclusive audience. No branch or document requirement publishes before current official issuances are checked. Reviewed explanations at elementary, high-school and college reading levels, language controls and Read Aloud are P0.
-- **P1, finals candidate:** at most two more student-relevant lessons or compiled law modules, optional voice input, and additional prepared practice, only after P0 works and review capacity is confirmed.
-- **Later:** broader civic topics, additional languages, accounts or sync, institutional administration, document handling, and broader source coverage.
+- **P0:** establish the product concept, accessible learning experience, source-grounded AI assistance and review/privacy foundations. Content is curated in a later phase before any substantive learning material or answers are published.
+- **P1:** refine the experience and consider broader reviewed coverage only after prototype evidence and capacity justify it.
+- **Later:** consider institutional workflows, additional languages and other capabilities based on validated needs.
 
-One complete topic takes priority over the earlier nine-lesson target. Voice input can be omitted without blocking P0; readable text, simplification and read-aloud controls are part of P0.
+No topic, law, lesson title, lesson count, practice-bank size or content sequence is committed at this stage. Milestones remain general; curation will set the eventual content inventory and evaluation instruments. Prepared keys, pre-reviewed retry content, source grounding and release gates remain requirements.
 
 ## 3. Connected journeys
 
-**Learn:** open a lesson → read a short explanation → answer two basic checks → apply the rule to a prepared situation → see feedback and its source → retry a reviewed alternate → optionally ask a follow-up. Completion means attempting all three checks and viewing feedback, not mastery. Mastery is all three correct on the latest attempt; retry scores never substitute for research pre/post measures.
+**Learn:** explore curated learning material → practise with prepared checks and realistic situations → review explanations and sources → retry reviewed practice → optionally ask a follow-up. Content sequence, activity counts and completion/mastery rules will be finalized during curation; participation and research transfer remain distinct.
 
 **Ask:** type a question in Filipino, English or Taglish → answer 1–2 short follow-up questions about missing material facts, one per round at most (skip when facts suffice) → receive a bounded explanation → open the exact source text or practical next step → optionally open the linked lesson. Learning is never a prerequisite for asking.
 
@@ -84,9 +84,9 @@ No backend user database or conversation durability is promised. Content durabil
 
 | Measure | Proposed target | Interpretation |
 | --- | --- | --- |
-| Module completion | Attempt all three teaching checks and view feedback; report completions / starts and denominator by voluntary reading preference | Target set after discovery; no observed rate yet |
+| Module completion | Report completions / starts using definitions set after curation, with the observed denominator and voluntary reading preference | Target set after discovery; no observed rate yet |
 | Observed basic usability | At least 4 of 5 participants finish the core journey without facilitator navigation | Formative target; report actual n and assistance |
-| Transfer understanding | Median paired improvement of at least one correct answer on a three-item parallel pre/post form | Directional only with a small sample; no population claim |
+| Transfer understanding | Paired pre/post performance on reviewed parallel transfer forms; target and form size set after curation | Directional only with a small sample; no population claim |
 | Action comprehension | At least 4 of 5 identify one appropriate next step and one limitation | Coded against prepared rubric |
 | Supported answer quality | At least 90% fully supported answers on the fixed evaluation set; zero critical fabricated entitlements, citations or unsafe action instructions | Critical failure blocks release even if aggregate target passes |
 | Missing-fact / outside coverage | Every mandatory clarification case asks the missing fact; every unsupported case limits or declines | No model confidence score substitutes for evidence |
@@ -99,7 +99,7 @@ The preliminary demo can be **team-source-checked, legal review pending**, in co
 | ID | Decision / assumption | Owner role | Resolution |
 | --- | --- | --- | --- |
 | A01 | Working name Hakbang; naming clearance and permanent branding unvalidated | Product lead | Revisit before public branding |
-| A02 | Primary learners are Filipino Elementary, High School and College students; one topic P0, modular expansion | Product lead | Education Track pivot supersedes senior-only recommendation; validate through discovery |
+| A02 | Primary learners are Filipino Elementary, High School and College students; topic/lesson curation deferred, modular engine | Product lead | Education Track pivot supersedes senior-only recommendation; validate through discovery |
 | A03 | Four students and one adviser required; actual names and ownership assignments not supplied | Team lead | Assign four delivery roles immediately |
 | A04 | Qualified legal reviewer not secured; team checks do not equal professional legal review | Content steward | External dependency; public-pilot blocker |
 | A05 | Next.js/TypeScript modular monolith, repository content, no database, server-side OpenAI adapter | Engineering lead | [Architecture](docs/ARCHITECTURE.md); pin actual versions at implementation |

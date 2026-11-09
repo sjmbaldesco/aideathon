@@ -22,13 +22,13 @@ Checked November 9, 2026. These links support planning. They are **not an approv
 | R08 | [PAO official directory](https://pao.gov.ph/contact-us/) | Referral starting point, not a promise of eligibility or immediate representation. Verify region/contact at release. |
 | R09 | [2024 BNPC discount rules, NCDA](https://ncda.gov.ph/2024-revised-rules-on-granting-special-discounts-to-senior-citizens-and-persons-with-disability-on-purchase-of-basic-necessities-and-prime-commodities-joint-administrative-order-no-24-02-series-of-2/) | Separate commodity-discount regime; do not transfer its amounts, limits or documents to medicine-discount answers. Out of P0 coverage. |
 
-**Student pivot:** functional civic illiteracy is an unvalidated problem hypothesis, not a prevalence claim. Education Curriculum (DepEd, Senior High, CHED NSTP/civic classes) and LGU youth/barangay deployment are proposals; no agency endorsement or curriculum approval exists. Select the first compiled topic at M0. R02–R06/R09 remain optional household-module research, not mandatory P0 scope.
+**Student pivot:** functional civic illiteracy is an unvalidated problem hypothesis, not a prevalence claim. Education Curriculum (DepEd, Senior High, CHED NSTP/civic classes) and LGU youth/barangay deployment are proposals; no agency endorsement or curriculum approval exists. Topic and lesson curation is deferred. R02–R06/R09 remain earlier research references, not selected curriculum or mandatory P0 scope.
 
 **Unresolved source work for the medicine candidate only:** acquire the complete latest applicable DOH issuance, enumerate affected provisions, verify lawful representative conditions and referral channels, check later amendments as of release, and obtain professional review before public pilot. Until then those branches cannot be published as settled current requirements.
 
 ## Technical references
 
-- [Next.js installation and system requirements](https://nextjs.org/docs/app/getting-started/installation): App Router/TypeScript setup; pin actual package/runtime versions when M0 starts.
+- [Next.js installation and system requirements](https://nextjs.org/docs/app/getting-started/installation): App Router/TypeScript setup; pin actual package/runtime versions during foundations work.
 - [OpenAI structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs): schema-constrained generation; structural validity does not prove factual support.
 - [OpenAI GPT-5.6 Terra model](https://developers.openai.com/api/docs/models/gpt-5.6-terra): provisional baseline supports Responses and structured output; account access, quality and costs still require a spike.
 - [OpenAI platform data controls](https://developers.openai.com/api/docs/guides/your-data): `store:false` does not mean no provider retention. Recheck actual account settings and exceptions before publishing the privacy notice.

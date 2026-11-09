@@ -2,6 +2,8 @@
 
 Version 1.1 · November 9, 2026. **Everything below is planned unless an evidence record explicitly states otherwise.** This baseline contains no app test results or user-study results.
 
+Planning boundary: the [project brief](PROJECT_BRIEF.md) and general roadmap govern current scope. Topics, lessons and content inventory will be curated later. Earlier fixed activity counts and implementation milestone mappings below are provisional design references to revisit during curation, not current delivery commitments.
+
 ## 1. Discovery and learning evaluation
 
 Research lead starts with 3–5 short, consented conversations with Filipino students and, where appropriate, guardians/educators. Recruit across elementary, high school and college reading needs where feasible; this small initial sample cannot validate all three cohorts. For minors, establish appropriate guardian consent, learner assent and supervised participation before recruitment; store identifying consent records outside Git. Ask about confusing everyday-rights or household/community situations, which facts they thought mattered, language/device preferences and willingness to use a short interactive lesson. Treat functional civic illiteracy and the limits of rote civic instruction as product hypotheses to investigate, not measured national prevalence. Avoid collecting names, school IDs, exact addresses, diagnoses, prescription details or identifiable disputes. Use fictional scenarios and anonymized paraphrases; quotes require explicit consent. Record sample, recruitment bias and assistance. Convenience participants are not representative market validation.

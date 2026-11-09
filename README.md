@@ -6,15 +6,16 @@ Learn about everyday rights through short lessons, interactive practice and real
 
 Private repository: [jeushdev/aideathon](https://github.com/jeushdev/aideathon).
 
-**Planning baseline v1.1, November 9, 2026.** Education Track: interactive civic literacy for Filipino students in Elementary, High School and College through short lessons, prepared situational practice and a source-grounded legal information assistant. Students learn their own everyday rights and help households and communities. P0 delivers one complete topic through a topic-agnostic engine; no statute defines the product identity. Hakbang is the working name.
+**Planning baseline v1.1, November 9, 2026.** Education Track: interactive civic literacy for Filipino students in Elementary, High School and College through short lessons, prepared situational practice and a source-grounded legal information assistant. Students learn their own everyday rights and help households and communities. Topics, lessons and content inventory will be curated later; current milestones stay general. The engine remains topic-agnostic. Hakbang is the working name.
 
-**Finalized planning/specifications, not an implemented app.** Legal review, approved teaching content, interviews, deployment and submission remain pending. Start with [current state](docs/CURRENT_STATE.md).
+**Product direction documented; implementation details remain provisional.** Legal review, approved teaching content, interviews, deployment and submission remain pending. Start with the [six-point project brief](docs/PROJECT_BRIEF.md) and [current state](docs/CURRENT_STATE.md).
 
 ## Canonical specifications
 
 | Document | Purpose |
 | --- | --- |
-| [PRD](PRD.md) | Scope, requirements, metrics, assumptions and release boundaries |
+| [Project brief](docs/PROJECT_BRIEF.md) | Problem, target users, AI-powered solution, key features, expected impact and value created |
+| [PRD](PRD.md) | Product direction, engineering requirements and provisional implementation references |
 | [Coach feedback](docs/COACH_FEEDBACK.md) | Recommendation dispositions |
 | [UX](docs/UX_SPEC.md) | Screens, states, accessibility and acceptance |
 | [Architecture](docs/ARCHITECTURE.md) | Stack, data, limits, failures and deployment |
@@ -30,7 +31,7 @@ Private repository: [jeushdev/aideathon](https://github.com/jeushdev/aideathon).
 | [Content JSON Schema](specs/content.schema.json) | Content entities and assessment structure |
 | [Fixtures](specs/fixtures/README.md) | Fictional contract examples, not legal content or model outputs |
 
-No app install/build/test commands exist yet. M0 adds pinned tooling and actual commands. [Baseline verification](docs/BASELINE_VERIFICATION.md) records the executed document/contract checks.
+No app install/build/test commands exist yet. The foundations phase adds pinned tooling and actual commands. [Baseline verification](docs/BASELINE_VERIFICATION.md) records the executed document/contract checks.
 
 ## Source material and history
 

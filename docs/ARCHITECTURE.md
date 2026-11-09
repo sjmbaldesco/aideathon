@@ -2,6 +2,8 @@
 
 Version 1.1 · November 9, 2026 · Design, not deployed infrastructure
 
+Planning boundary: the [project brief](PROJECT_BRIEF.md) and general roadmap govern current scope. Topics, lessons and content inventory will be curated later. Earlier fixed activity counts and implementation milestone mappings below are provisional design references to revisit during curation, not current delivery commitments.
+
 ## 1. Decision and tradeoffs
 
 Use a **Next.js App Router / strict TypeScript modular monolith**, with versioned JSON content in Git, server-only assistant routes, and local-only progress. No user database, accounts, public CMS, vector service, background jobs or conversation store. A small shared Redis-compatible counter store holds expiring abuse/budget counters, not user content. The primary learners are Filipino elementary, high school and college students; the same engine supports their own everyday rights and household/community situations.
@@ -12,7 +14,7 @@ Use a **Next.js App Router / strict TypeScript modular monolith**, with versione
 | SPA + separate Python API/database | Useful if substantial ingestion or Python processing is needed | Two deployables and more contracts | Defer; current corpus does not justify it |
 | Hosted chatbot builder | Fast generic Q&A | Limited assessment/review/runtime control | Rejected for core experience and deterministic guarantees |
 
-Choose supported package versions at M0, commit a lockfile, and pin the Node runtime supported by the chosen Next.js version and host. Do not run a floating `latest` install in CI. Initial deployment target: a private/protected Vercel preview or equivalent Node-capable host; platform account and preview protection must be verified. Static export alone cannot serve the secret-bearing API.
+Choose supported package versions during the foundations phase, commit a lockfile, and pin the Node runtime supported by the chosen Next.js version and host. Do not run a floating `latest` install in CI. Initial deployment target: a private/protected Vercel preview or equivalent Node-capable host; platform account and preview protection must be verified. Static export alone cannot serve the secret-bearing API.
 
 ## 2. Components and trust boundaries
 
@@ -58,7 +60,7 @@ flowchart TD
 | `lib/limits/` | Shared atomic request counters and worst-case spend reservations |
 | `lib/privacy/` | Safe telemetry projection, redaction, local storage migration/reset |
 
-Paths describe implementation boundaries, not existing files. Content and UI resolve topic, law, lesson, sources and approved actions from the active release rather than hard-coding a statute or senior-only path. One complete compiled Philippine-law module ships P0; further approved modules use the same contracts in P1. The medicine-discount household example may be selected after source checks, but is not the product identity. No reusable plugin framework or microservices are required.
+Paths describe implementation boundaries, not existing files. Content and UI resolve topic, law, lesson, sources and approved actions from the active release rather than hard-coding a statute or senior-only path. Future curated modules use the same contracts; topics, lessons and inventory are deferred. No earlier example law is selected by this architecture. No reusable plugin framework or microservices are required.
 
 ## 4. Data ownership and integrity
 
@@ -105,7 +107,7 @@ Defaults: 5 model-eligible requests/minute/network bucket, 50/day/network bucket
 
 Use local, protected preview and controlled demo environments; public pilot is a separate release gate. Server-only settings: `OPENAI_API_KEY`, `AI_MODEL`, `AI_INPUT_TOKEN_LIMIT`, `AI_OUTPUT_TOKEN_LIMIT`, counter connection/credential, `LIMIT_KEY_SECRET`, `AI_DAILY_BUDGET_USD`. Non-secret settings: content version, `RELEASE_MODE=controlled_demo|public_pilot`, `AI_ENABLED`, `VOICE_INPUT_ENABLED`. Never expose keys with a client/public prefix. Keep `.env` files excluded; `.env.example` may contain names only when implemented.
 
-`AI_MODEL=gpt-5.6-terra` is the provisional baseline, selected from [current official documentation](https://developers.openai.com/api/docs/models/gpt-5.6-terra); M0 must verify actual account access and M2 quality/latency/cost. Model substitution requires rerunning the fixed evaluation and updating the recorded model configuration. No silent fallback to another model.
+`AI_MODEL=gpt-5.6-terra` is the provisional baseline, selected from [current official documentation](https://developers.openai.com/api/docs/models/gpt-5.6-terra); Foundations work must verify actual account access; prototype evaluation must establish quality/latency/cost. Model substitution requires rerunning the fixed evaluation and updating the recorded model configuration. No silent fallback to another model.
 
 Deployment order: pin runtime/dependencies → validate content/contract → build → protected preview → acceptance evidence → tag content/revision → controlled release. Public promotion additionally needs legal-review and privacy/operator gates. `GET /api/v1/health` returns only readiness and content version; no keys, provider metadata or test provider call.
 
