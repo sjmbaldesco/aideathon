@@ -6,7 +6,7 @@ Checked November 9, 2026. These links support planning. They are **not an approv
 
 - [Coach feedback](../AIdeathon_Feedback.pdf): scope, answer format, accessibility and submission recommendations; two pages.
 - [Competition guidelines](../aideathon_guidelines.md): team composition, deadlines, deliverables, judging and restrictions. The event site could not be retrieved during review; dates below are explicitly attributed to the supplied file.
-- [Original concept](../rights-learning-concept.md) and [original proposal](../proposal.md): historical rationale; superseded where the PRD differs.
+- [Original concept](archive/rights-learning-concept.md) and [original proposal](archive/proposal.md): historical rationale; superseded where the PRD differs.
 
 ## Evidence and legal-source candidates
 

@@ -34,8 +34,8 @@ No app install/build/test commands exist yet. M0 adds pinned tooling and actual 
 
 - [Uploaded coach feedback](AIdeathon_Feedback.pdf), both pages reviewed.
 - [Supplied competition guidelines](aideathon_guidelines.md).
-- [Earlier concept](rights-learning-concept.md), retained as history.
-- [November 8 proposal](proposal.md) and [original PDF](output/pdf/philippine-rights-learning-proposal.pdf), historical; PRD supersedes the three-path target.
-- [PitStop AI](pitstop-ai.md), discarded earlier idea.
+- [Earlier concept](docs/archive/rights-learning-concept.md), retained as history.
+- [November 8 proposal](docs/archive/proposal.md) and [original PDF](docs/archive/output/pdf/philippine-rights-learning-proposal.pdf), historical; PRD supersedes the three-path target.
+- [Historical materials](docs/archive/README.md), including the original proposal renderer; these are outside the active implementation baseline.
 
 The human team must make its own competition deck/video. Do not commit student IDs/COR, secrets or personal stories, including to this private repository.

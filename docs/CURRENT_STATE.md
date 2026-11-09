@@ -10,7 +10,7 @@ Updated November 9, 2026. Canonical entry point: [PRD v1.1](../PRD.md).
 - Proposed free student access and Education Curriculum / LGU youth distribution; no institutional endorsement or deployment is confirmed. [ADR 0004](adr/0004-student-civic-literacy.md) supersedes the senior-only scope.
 - Preserved the original proposal/PDF, guidelines and earlier concept history as source material.
 
-Private repository: [jeushdev/aideathon](https://github.com/jeushdev/aideathon). Git history is the authority for exact document revisions; the task handoff records the verified pushed revision. [Baseline verification](BASELINE_VERIFICATION.md) records actual document checks.
+Private repository: [jeushdev/aideathon](https://github.com/jeushdev/aideathon). Git history is the authority for exact document revisions. The v1.0 baseline was pushed; subsequent local commits do not imply remote synchronization. [Baseline verification](BASELINE_VERIFICATION.md) records actual document checks.
 
 ## Not implemented or externally confirmed
 
@@ -24,7 +24,7 @@ Human-created submission media, private student records, reviewer outreach and o
 
 ## Remaining older framing
 
-No active senior-only persona restriction remains. [ADR 0001](adr/0001-focused-learning-and-assistant.md) and [coach disposition](COACH_FEEDBACK.md) retain the earlier decision as explicitly superseded history. The original [proposal](../proposal.md), [concept](../rights-learning-concept.md), PDFs and feedback are preserved source material, not current scope. Medicine/senior examples in [sources](SOURCES.md) are optional module candidates with unresolved issuance checks, not the product identity. No application files exist; the planned UI strings live in [UX](UX_SPEC.md).
+No active senior-only persona restriction remains. [ADR 0001](adr/0001-focused-learning-and-assistant.md) and [coach disposition](COACH_FEEDBACK.md) retain the earlier decision as explicitly superseded history. The original [proposal](archive/proposal.md), [concept](archive/rights-learning-concept.md), PDFs and feedback are preserved source material, not current scope. Medicine/senior examples in [sources](SOURCES.md) are optional module candidates with unresolved issuance checks, not the product identity. No application files exist; the planned UI strings live in [UX](UX_SPEC.md).
 
 ## Files updated for the student pivot
 
@@ -37,3 +37,7 @@ No active senior-only persona restriction remains. [ADR 0001](adr/0001-focused-l
 | [ADR 0001](adr/0001-focused-learning-and-assistant.md), [ADR 0004](adr/0004-student-civic-literacy.md) | Mark historical scope superseded and record the student pivot and synchronized planning-contract migration. |
 | [Contract README](../specs/README.md), [OpenAPI](../specs/openapi.json), [content schema](../specs/content.schema.json) | API 1.1.0/content 1.1, optional request readingLevel, required reviewed variants/topic ID and mandatory supported-answer lesson link. |
 | [Fixture README](../specs/fixtures/README.md), [Ask request](../specs/fixtures/assistant-request.json), [simplify request](../specs/fixtures/assistant-simplify.json), [feedback request](../specs/fixtures/feedback-request.json), [draft bundle](../specs/fixtures/content-draft-shape.json) | Show all reading preferences and required content shapes using fictional draft examples; preserve prepared assessed keys and no actual approvals. |
+
+## Repository cleanup — November 9, 2026
+
+Moved the old Hakbang concept, coach proposal/PDF and renderer into [historical materials](archive/README.md), keeping current specifications in `docs/` and contracts in `specs/`. Removed the unrelated vehicle-triage concept from the tracked tree while preserving an exact copy outside the repo. Deleted the ignored obsolete contract generator and empty temporary directories. Competition rules, coach feedback, canonical specifications and synthetic contract fixtures remain relevant and retained. Application milestones and release gates are unchanged. Cleanup verification: all 138 local Markdown links resolve; original proposal/PDF/renderer and externally archived concept match their prior Git bytes; contracts are unchanged and Git whitespace checks pass. No app checks were run.

@@ -1,6 +1,6 @@
 # Philippine Rights Learning App — Agreed Direction
 
-> Historical November 8 concept. The [November 9 PRD](PRD.md) governs delivery after coach feedback: seniors/family primary, P0 one complete topic, workers/students expansion, Hakbang working name. Prepared keys and no open-ended grading remain unchanged. Original text below is preserved as history.
+> Historical November 8 concept. The current [PRD v1.1](../../PRD.md) governs delivery: Filipino students are primary learners in the Education Track, with one complete topic P0. The intervening senior/family-first scope was superseded by [ADR 0004](../adr/0004-student-civic-literacy.md). Original concept text below is preserved as history.
 
 Updated: 2026-11-08. Status: selected AIdeathon topic, locked by the team; implementation and validation pending. Product name undecided; Hakbang is a working suggestion.
 
@@ -51,7 +51,7 @@ The distinguishing experience is the connection between practical questions, str
 
 ## Project references
 
-- Competition requirements: [AIdeathon guidelines](aideathon_guidelines.md).
+- Competition requirements: [AIdeathon guidelines](../../aideathon_guidelines.md).
 - Existing PitStop AI material is an earlier idea and is not the specification for this concept.
 
 This document records product decisions and outstanding validation work. The coach proposal is maintained in [proposal.md](proposal.md), with its sendable version at [output/pdf/philippine-rights-learning-proposal.pdf](output/pdf/philippine-rights-learning-proposal.pdf). This is not a competition pitch deck.
