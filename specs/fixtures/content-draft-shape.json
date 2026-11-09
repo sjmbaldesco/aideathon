@@ -95,7 +95,21 @@
           "actionIds": [
             "example-action"
           ],
-          "lessonId": "example-lesson"
+          "lessonId": "example-lesson",
+          "explanationVariants": {
+            "elementary": {
+              "en": "Synthetic structure only; no legal conclusion.",
+              "fil": "Synthetic structure only; no legal conclusion."
+            },
+            "high_school": {
+              "en": "Synthetic structure only; no legal conclusion.",
+              "fil": "Synthetic structure only; no legal conclusion."
+            },
+            "college": {
+              "en": "Synthetic structure only; no legal conclusion.",
+              "fil": "Synthetic structure only; no legal conclusion."
+            }
+          }
         }
       ],
       "passageIds": [
@@ -171,7 +185,70 @@
         "example-basic-one",
         "example-basic-two",
         "example-scenario"
-      ]
+      ],
+      "topicId": "example-topic",
+      "readingVariants": {
+        "elementary": {
+          "blocks": [
+            {
+              "en": "Synthetic block A",
+              "fil": "Synthetic block A"
+            },
+            {
+              "en": "Synthetic block B",
+              "fil": "Synthetic block B"
+            },
+            {
+              "en": "Synthetic block C",
+              "fil": "Synthetic block C"
+            }
+          ],
+          "takeaway": {
+            "en": "Do not publish fixtures.",
+            "fil": "Do not publish fixtures."
+          }
+        },
+        "high_school": {
+          "blocks": [
+            {
+              "en": "Synthetic block A",
+              "fil": "Synthetic block A"
+            },
+            {
+              "en": "Synthetic block B",
+              "fil": "Synthetic block B"
+            },
+            {
+              "en": "Synthetic block C",
+              "fil": "Synthetic block C"
+            }
+          ],
+          "takeaway": {
+            "en": "Do not publish fixtures.",
+            "fil": "Do not publish fixtures."
+          }
+        },
+        "college": {
+          "blocks": [
+            {
+              "en": "Synthetic block A",
+              "fil": "Synthetic block A"
+            },
+            {
+              "en": "Synthetic block B",
+              "fil": "Synthetic block B"
+            },
+            {
+              "en": "Synthetic block C",
+              "fil": "Synthetic block C"
+            }
+          ],
+          "takeaway": {
+            "en": "Do not publish fixtures.",
+            "fil": "Do not publish fixtures."
+          }
+        }
+      }
     }
   ],
   "questions": [
@@ -216,7 +293,21 @@
       "passageIds": [
         "example-passage"
       ],
-      "variantGroup": null
+      "variantGroup": null,
+      "explanationVariants": {
+        "elementary": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        },
+        "high_school": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        },
+        "college": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        }
+      }
     },
     {
       "id": "example-basic-two",
@@ -259,7 +350,21 @@
       "passageIds": [
         "example-passage"
       ],
-      "variantGroup": null
+      "variantGroup": null,
+      "explanationVariants": {
+        "elementary": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        },
+        "high_school": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        },
+        "college": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        }
+      }
     },
     {
       "id": "example-scenario",
@@ -302,7 +407,21 @@
       "passageIds": [
         "example-passage"
       ],
-      "variantGroup": "example-variants"
+      "variantGroup": "example-variants",
+      "explanationVariants": {
+        "elementary": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        },
+        "high_school": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        },
+        "college": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        }
+      }
     },
     {
       "id": "example-alternate",
@@ -345,7 +464,21 @@
       "passageIds": [
         "example-passage"
       ],
-      "variantGroup": "example-variants"
+      "variantGroup": "example-variants",
+      "explanationVariants": {
+        "elementary": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        },
+        "high_school": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        },
+        "college": {
+          "en": "The example key is A; this teaches no legal rule.",
+          "fil": "The example key is A; this teaches no legal rule."
+        }
+      }
     }
   ]
 }

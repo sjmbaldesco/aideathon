@@ -1,12 +1,12 @@
 # Privacy, security and operating policy
 
-Version 1.0 · November 9, 2026 · Required controls, not compliance certification
+Version 1.1 · November 9, 2026 · Required controls, not compliance certification
 
 ## 1. Data minimization and notice
 
-Learning requires no name, account, age proof, identification number, contact, location or uploaded document. Ask accepts a short question; encourage fictional/general facts and warn against names, IDs, prescriptions and detailed private stories. Ask only rule-relevant facts using non-identifying choices where possible.
+Primary learners are Filipino elementary, high school and college students, including minors. Learning requires no name, school ID, account, age proof, identification number, contact, exact address or uploaded document. An optional elementary/high-school/college reading-level selector is a preference, not a request for age, school, classroom or enrollment details. Ask accepts a short question; encourage fictional/general facts and warn against names, IDs, prescriptions and detailed private stories. Ask only rule-relevant facts using non-identifying choices where possible: one or two short material questions total across no more than two rounds, then state any remaining limit. Do not request an identifiable account of a dispute to produce an educational answer.
 
-Before first AI send explain in plain language that the question and bounded prior turns go to the application server and AI provider to prepare a response. Core learning remains available without sending. The UI must accurately name the actual provider, processing purpose, retention limitations and operator privacy contact before pilot. Provider and infrastructure processing require an operator review against [RA 10173](https://privacy.gov.ph/data-privacy-act/); a notice or disclaimer alone does not establish compliance.
+Before first AI send explain in plain language that the question and bounded prior turns go to the application server and AI provider to prepare a response. Core learning remains available without sending. The UI must accurately name the actual provider, processing purpose, retention limitations and operator privacy contact before pilot. Label outputs “Legal information, not legal advice” and explain that complex or serious disputes need qualified human help, including PAO or IBP where appropriate. Provide student-readable Filipino/English notices and a simple explanation on request; Taglish assistance must preserve their meaning. Provider and infrastructure processing require an operator review against [RA 10173](https://privacy.gov.ph/data-privacy-act/); a notice or disclaimer alone does not establish compliance.
 
 Do not promise full anonymity or zero vendor retention. [OpenAI's data-control documentation](https://developers.openai.com/api/docs/guides/your-data) distinguishes application state, abuse monitoring and account-specific controls. Recheck the chosen account's actual policy before launch. No student IDs/COR, interview consent records or participant stories enter this repository, including its private remote.
 
@@ -15,7 +15,7 @@ Do not promise full anonymity or zero vendor retention. [OpenAI's data-control d
 | Data | Location / retention | Deletion / control |
 | --- | --- | --- |
 | Question, clarification facts, model answer | Browser page memory and request processing only; never local/session storage, database or application logs | Clear/new question/reload removes app copy; outbound vendor processing cannot be retroactively undone by reset |
-| Lesson progress/preferences | Device local storage only after opt-in; retain until reset/browser removal; show last update | Clear-data control deletes Hakbang-owned keys and current page state |
+| Lesson progress/preferences, including optional language/reading level | Device local storage only after opt-in; retain until reset/browser removal; show last update | Clear-data control deletes Hakbang-owned keys and current page state |
 | Microphone audio | P1 speech implementation only after vendor/browser processing disclosure; app does not record/upload an audio file | Stop/cancel immediately; do not claim on-device processing unless verified |
 | Speech transcript | Editable page memory; not sent to assistant until explicit Send | Cancel/reset removes it |
 | Quota/network keys | HMAC-pseudonymized shared counter store; at most 24-hour TTL | Automatic expiry; never log key or raw IP |
@@ -28,7 +28,7 @@ Tab closure/reload is not a secure deletion guarantee for operating-system/brows
 
 ## 3. Actors and authorization
 
-Learners access public educational content and the bounded API. Authors edit through private Git access; content steward checks sources; qualified reviewer approves legal meaning; engineering releases checked bundles. No browser-provided role or URL flag changes review eligibility. Private/protected demonstration access covers both pages and API until public-pilot gates pass.
+Learners access public educational content and the bounded API. School/LGU distribution does not introduce teacher dashboards, identifiable class rosters, student tracking or account provisioning in P0. Before involving minors in research or a public pilot, the operator and institution must establish appropriate guardian consent/learner assent, supervision and safeguarding procedures; do not imply that a browser notice alone authorizes participation. Keep consent records outside Git and separate from anonymized observations. Authors edit through private Git access; content steward checks sources; qualified reviewer approves legal meaning; engineering releases checked bundles. No browser-provided role or URL flag changes review eligibility. Private/protected demonstration access covers both pages and API until public-pilot gates pass.
 
 Only the operator controls provider and counter secrets. Use individual team GitHub access, least-privilege deployment accounts and host-provided secret management. Never place secrets in source, static bundles, client-prefixed settings, screenshots or example payloads. A private repo does not make committed secrets safe.
 
@@ -56,4 +56,4 @@ For unintended personal-data capture: restrict affected logs/access, involve the
 
 ## 6. Human review and referrals
 
-Mark team source checks and qualified legal review separately. General information cannot promise a successful claim, lawyer-client relationship or guaranteed PAO/IBP acceptance. Use reviewed official directory links and prompt users to confirm current eligibility/procedure with the office. No automated contact, complaint filing, document submission or outreach occurs in P0.
+Mark team source checks and qualified legal review separately, using “team-source-checked, legal review planned/pending” until qualified Philippine legal review is actually recorded. General information cannot promise a successful claim, lawyer-client relationship or guaranteed PAO/IBP acceptance. Use reviewed official directory links and prompt users to confirm current eligibility/procedure with the office. A minor can be offered a safe, trusted adult or appropriate institutional support alongside reviewed referrals; never instruct a child to confront a respondent or disclose a sensitive story publicly. No automated contact, complaint filing, document submission or outreach occurs in P0.

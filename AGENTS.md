@@ -2,7 +2,7 @@
 
 - Start with `README.md`, `docs/CURRENT_STATE.md` and relevant `PRD.md` sections. Canonical contracts are under `specs/`; earlier proposal/PDF is historical where it differs.
 - Baseline is documentation only. Claim app, review, research, deployment or submission completion only with evidence.
-- P0 is one senior/family topic. Prepared keys grade quizzes; no open-ended grading or runtime generated assessed items.
+- P0 is one complete student civic-literacy topic; the engine and UI stay topic-agnostic. Prepared keys grade quizzes; no open-ended grading or runtime generated assessed items.
 - Separate team source checks from qualified Philippine legal review. Public pilot requires the latter; stale/unsupported branches stay disabled.
 - Never commit secrets, conversations, student IDs/COR or identifiable research. Preserve source files.
 - Human team creates competition deck/video under supplied rules; do not generate submission presentation media.

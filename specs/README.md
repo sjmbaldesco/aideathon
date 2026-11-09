@@ -1,10 +1,16 @@
 # Versioned contracts
 
-- [OpenAPI 3.1](openapi.json), API v1.0.0. No deployed service is implied.
-- [JSON Schema 2020-12](content.schema.json), release format v1.0.
+- [OpenAPI 3.1](openapi.json), API v1.1.0. No deployed service is implied.
+- [JSON Schema 2020-12](content.schema.json), release format v1.1.
 - [Fictional fixtures](fixtures/README.md).
 
 API envelopes reject unknown properties, bound text/arrays, use same-origin JSON, and return a server request ID. IDs in requests must resolve against the active release. No list endpoint exists: the small active curriculum is a versioned static bundle, not an unbounded collection API. No public mutation/auth endpoint exists in P0. Content publication is a repository/release operation.
+
+## Reading-level and module contract
+
+`AssistantRequest` and `FeedbackRequest` accept optional `readingLevel`: `elementary`, `high_school` (default), or `college`. It changes wording only; no age, school, ID or profile is requested. Simplify keeps the original question, clarification replies, branch, citations, actions and prepared grade. Content v1.1 requires lesson `topicId`/`readingVariants` and branch/question `explanationVariants` at all three levels. Parent approval attests every variant; no runtime prompt/choice/key rewriting is allowed. Supported answers require a non-null connected lesson link; limitation states may have none. Authored English/Filipino text remains available without AI; Taglish assistance is grounded and falls back visibly to reviewed text when unavailable.
+
+This synchronized planning revision has no deployed consumers. Existing v1.0 bundles must be re-authored and reviewed; adding fields does not create approval. Do not relabel old approvals as covering new wording.
 
 ## Error registry
 

@@ -2,5 +2,6 @@
   "questionId": "example-prepared-question",
   "selectedOptionId": "option-a",
   "language": "fil",
-  "contentVersion": "example-only-v1"
+  "contentVersion": "example-only-v1",
+  "readingLevel": "high_school"
 }

@@ -1,16 +1,16 @@
 # Hakbang — Product Requirements Document
 
-Version 1.0 · November 9, 2026 · Final planning baseline
+Version 1.1 · November 9, 2026 · Education Track planning baseline
 
-**Know your rights at the moment you need them.** Hakbang is the working product name for a Philippine rights-learning web app. The first release helps senior citizens and family members understand a narrow medicine-discount situation through a short lesson, prepared practice, and a source-grounded assistant.
+**Know your rights at the moment you need them.** Hakbang is the working product name for an interactive civic-literacy learning platform and source-grounded legal information assistant built for Filipino students in Elementary, High School and College. Students learn their everyday rights and help their households and communities through short lessons, prepared situational practice and guided questions. P0 delivers one complete topic through a topic-agnostic engine, with no single statute defining the product identity.
 
-This baseline incorporates [the coach's feedback](docs/COACH_FEEDBACK.md) and the user's instruction to proceed with recommendations. It finalizes product decisions and implementation contracts. It does not certify legal correctness or claim that software, interviews, partnerships, or a competition submission already exist. [Current state](docs/CURRENT_STATE.md) separates completed planning from delivery work.
+This baseline incorporates [the coach's feedback](docs/COACH_FEEDBACK.md) and the user's subsequent [Education Track pivot](docs/adr/0004-student-civic-literacy.md), which supersedes the senior-only audience decision. It finalizes product decisions and implementation contracts. It does not certify legal correctness or claim that software, interviews, partnerships, or a competition submission already exist. [Current state](docs/CURRENT_STATE.md) separates completed planning from delivery work.
 
 ## 1. Problem and value
 
-Reading a legal provision does not necessarily tell someone which facts matter at a pharmacy counter, what to check, or where to ask for help. The product hypothesis is that a short, understandable explanation connected to practice and official sources will improve practical understanding.
+The problem hypothesis is **functional civic illiteracy**: traditional Philippine civic education can teach laws passively as rote trivia—memorizing Republic Act numbers and dates for exams—without helping students recognize legally material facts or apply rights in real situations. This framing needs discovery evidence; it is not a measured prevalence claim or a finding about every school.
 
-The PSA reported 9.22 million people aged 60 and over, representing 8.5% of the **household population in the 2020 census**. This is historical audience context, not a current population estimate or evidence of unmet demand. [PSA source](https://psa.gov.ph/content/age-and-sex-distribution-philippine-population-2020-census-population-and-housing).
+Hakbang turns a rule into an everyday situation, asks students to identify what matters, and connects explanations to exact verified passages. Merely recalling a law number does not demonstrate practical understanding. No statistic from the previous senior-audience framing is used as evidence for student demand.
 
 The intended value is better recognition of relevant facts, improved application to a new situation, and clearer preparation for seeking assistance. Reduced denial of benefits is a later research question; it is not a demonstrated outcome.
 
@@ -18,18 +18,19 @@ The intended value is better recognition of relevant facts, improved application
 
 | Group | Need | Release decision |
 | --- | --- | --- |
-| Senior citizens | Readable explanations and practical next steps at the point of need | Primary |
-| Family members assisting seniors | Understand which person benefits and what a representative needs to check | Primary |
-| Workers and students | Understand other everyday rights | Future expansion; no empty paths in the MVP |
+| Elementary students | Concrete, simple examples, Read Aloud and support from a trusted adult when needed | Primary learner; elementary reading option |
+| High School students, including Senior High | Apply civic principles to everyday school, household and community situations | Primary learner; high-school reading option |
+| College students, including NSTP/civic classes | Practice fact recognition, source use and practical civic action | Primary learner; college reading option |
+| Teachers, families and LGU youth facilitators | Support student learning and safe help-seeking | Supporting users and proposed distribution partners |
 | Content steward and legal reviewer | Review accurate, maintainable source-linked material | Repository workflow; no public admin application |
 
-People choose a topic without proving age, submitting identification, or selecting a permanent demographic profile. Adult family helpers can use the same experience. No interviews or usability observations have yet validated these personas.
+People choose a compiled topic and reading preference without proving age, submitting identification or selecting a permanent demographic profile. Reading level is a presentation preference, not an inferred age, grade or legal eligibility fact. Students may use household examples, including helping an older relative; seniors are not the sole primary persona. No interviews or usability observations have yet validated these personas.
 
 ### Release levels
 
-- **P0, preliminary demonstration:** one path, one complete lesson, two basic multiple-choice checks, one prepared situational check, one reviewed alternate scenario, deterministic feedback, local progress, and one real assistant journey with clarification and exact citations. Topic: understanding medicine-discount personal-use and representative questions. Detailed document requirements are published only after current official issuances are checked.
-- **P1, finals candidate:** at most two more senior-topic lessons, optional voice input, and additional prepared practice, only after P0 works and review capacity is confirmed.
-- **Later:** worker/student paths, additional languages, accounts or sync, institutional administration, document handling, and broader source coverage.
+- **P0, preliminary demonstration:** one topic module, one complete lesson, two basic multiple-choice checks, one prepared situational check, one reviewed alternate scenario, deterministic feedback, local progress, and one real assistant journey with clarification and exact citations. Select the student-relevant module at M0 based on source/review readiness. The existing medicine-discount household example remains a provisional content candidate, not a locked topic or exclusive audience. No branch or document requirement publishes before current official issuances are checked. Reviewed explanations at elementary, high-school and college reading levels, language controls and Read Aloud are P0.
+- **P1, finals candidate:** at most two more student-relevant lessons or compiled law modules, optional voice input, and additional prepared practice, only after P0 works and review capacity is confirmed.
+- **Later:** broader civic topics, additional languages, accounts or sync, institutional administration, document handling, and broader source coverage.
 
 One complete topic takes priority over the earlier nine-lesson target. Voice input can be omitted without blocking P0; readable text, simplification and read-aloud controls are part of P0.
 
@@ -37,9 +38,9 @@ One complete topic takes priority over the earlier nine-lesson target. Voice inp
 
 **Learn:** open a lesson → read a short explanation → answer two basic checks → apply the rule to a prepared situation → see feedback and its source → retry a reviewed alternate → optionally ask a follow-up. Completion means attempting all three checks and viewing feedback, not mastery. Mastery is all three correct on the latest attempt; retry scores never substitute for research pre/post measures.
 
-**Ask:** type a question in Filipino, English or Taglish → answer up to two rounds of material clarification → receive a bounded explanation → open the exact source text or practical next step → optionally open the linked lesson. Learning is never a prerequisite for asking.
+**Ask:** type a question in Filipino, English or Taglish → answer 1–2 short follow-up questions about missing material facts, one per round at most (skip when facts suffice) → receive a bounded explanation → open the exact source text or practical next step → optionally open the linked lesson. Learning is never a prerequisite for asking.
 
-Answers consistently contain: short answer (yes/no/it depends when supported), why, legal basis, what you can do, and learn more. Clarification and insufficient-evidence states use honest alternatives to yes/no. No claim that an answer applies to every pharmacy or factual situation.
+Answers consistently contain: short answer (yes/no/it depends when supported), why, legal basis, what you can do, and learn more. Clarification and insufficient-evidence states use honest alternatives to yes/no. No claim that an answer applies to every factual situation. Every substantive answer is labeled **legal information, not legal advice**; complex or serious disputes use checked PAO or IBP referrals without eligibility promises.
 
 ## 4. Functional requirements
 
@@ -52,13 +53,13 @@ Answers consistently contain: short answer (yes/no/it depends when supported), w
 | FR05 | P0 | Assistant accepts supported languages, obtains material missing facts, and declines unsupported or conflicting-source conclusions. It does not ask names, IDs or exact addresses. |
 | FR06 | P0 | Every substantive assistant answer uses the five-section format; claim citations resolve to exact active source passages; actions and lesson links come from reviewed records. |
 | FR07 | P0 | Source drawer shows law/issuance, exact locator, actual excerpt, original URL, source-check date and legal-review status; unsupported or suspended material is excluded. |
-| FR08 | P0 | User can choose Filipino/English, request simpler explanations and start/stop read-aloud when a suitable device voice exists. Unsupported speech leaves text fully usable. |
+| FR08 | P0 | User can choose Filipino/English or Taglish assistance, select elementary/high-school/college reading level, use “Explain it more simply” and start/stop Read Aloud when a suitable device voice exists. Simplification preserves rules and keys; unavailable reviewed language text has a visible fallback. Unsupported speech leaves text fully usable. |
 | FR09 | P0 | With explicit save permission, only content-versioned progress and preferences persist on device. Clear-data control works; without permission use memory only. Chat text never persists on device. |
 | FR10 | P0 | Human content approval records and separate qualified-legal-review records control release eligibility. Review status is visible. Source changes suspend dependent content until rechecked. |
-| FR11 | P0 | Privacy notice appears before sending a first AI question; limits, processing and reset behavior are explained. Learning remains available if AI processing is declined. |
+| FR11 | P0 | RA 10173-aligned privacy design requires no names, school IDs or exact addresses and zero application persistence of raw chats or sensitive stories; no compliance certification is implied. Privacy notice appears before sending a first AI question; limits, processing and reset behavior are explained. Learning remains available if AI processing is declined. |
 | FR12 | P0 | Timeout, unsupported topic, budget limit and invalid generation have explicit UI states. Prepared fallback is labeled; it is never represented as a live model answer. |
 | FR13 | P1 | Voice input requires deliberate activation, disclosure and permission; transcript is editable before send; failures return to typing. |
-| FR14 | P1 | Additional lessons use the same review and evaluation gates. The product cannot expose unreviewed expansion as supported coverage. |
+| FR14 | P1 | Additional compiled Philippine-law modules plug into the same topic registry, UI, review and evaluation gates without statute-specific navigation or scoring code. The product cannot expose unreviewed expansion as supported coverage. |
 
 ## 5. Non-functional requirements
 
@@ -81,6 +82,7 @@ No backend user database or conversation durability is promised. Content durabil
 
 | Measure | Proposed target | Interpretation |
 | --- | --- | --- |
+| Module completion | Attempt all three teaching checks and view feedback; report completions / starts and denominator by voluntary reading preference | Target set after discovery; no observed rate yet |
 | Observed basic usability | At least 4 of 5 participants finish the core journey without facilitator navigation | Formative target; report actual n and assistance |
 | Transfer understanding | Median paired improvement of at least one correct answer on a three-item parallel pre/post form | Directional only with a small sample; no population claim |
 | Action comprehension | At least 4 of 5 identify one appropriate next step and one limitation | Coded against prepared rubric |
@@ -95,7 +97,7 @@ The preliminary demo can be **team-source-checked, legal review pending**, in co
 | ID | Decision / assumption | Owner role | Resolution |
 | --- | --- | --- | --- |
 | A01 | Working name Hakbang; naming clearance and permanent branding unvalidated | Product lead | Revisit before public branding |
-| A02 | Primary users seniors and assisting family; broad rights vision retained | Product lead | Adopted coach recommendation; validate through discovery |
+| A02 | Primary learners are Filipino Elementary, High School and College students; one topic P0, modular expansion | Product lead | Education Track pivot supersedes senior-only recommendation; validate through discovery |
 | A03 | Four students and one adviser required; actual names and ownership assignments not supplied | Team lead | Assign four delivery roles immediately |
 | A04 | Qualified legal reviewer not secured; team checks do not equal professional legal review | Content steward | External dependency; public-pilot blocker |
 | A05 | Next.js/TypeScript modular monolith, repository content, no database, server-side OpenAI adapter | Engineering lead | [Architecture](docs/ARCHITECTURE.md); pin actual versions at implementation |
@@ -105,9 +107,9 @@ The preliminary demo can be **team-source-checked, legal review pending**, in co
 
 ## 8. Commercial and impact boundaries
 
-The prototype is free to users. OSCA/LGUs and community organizations are possible pilot supporters; schools, labor groups and DOLE/PESO relate to later paths. No buyer, contract, partnership or revenue is confirmed. Interviews should examine staff time saved, content-review ownership and recurring operating costs before proposing institutional pricing. Never sell personal stories or make payment a condition for core prototype learning.
+Free for students. Proposed **Education Curriculum** packaging includes DepEd civic education modules, Senior High and CHED NSTP/civic classes; proposed LGU packaging supports youth and barangay civic-literacy programs. This is a distribution hypothesis, not approved curriculum alignment, agency endorsement or deployment. No buyer, contract, partnership or revenue is confirmed. Interviews should examine staff time saved, content-review ownership and recurring operating costs before proposing institutional pricing. Never sell personal stories or make payment a condition for core prototype learning.
 
-The concept aligns with learning and access-to-justice aims associated with SDGs 4 and 16. Alignment is positioning, not proof of measurable SDG impact or affiliation.
+The concept is positioned around **SDG 4 (Quality Education)** and **SDG 16 (Peace, Justice and Strong Institutions — equal access to justice)**, using pre-quiz/post-quiz transfer scores, module completion and action-step comprehension as proposed measures. Alignment is positioning, not proof of measurable SDG impact or affiliation.
 
 ## 9. Exclusions and specification authority
 

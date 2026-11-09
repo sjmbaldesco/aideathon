@@ -1,8 +1,8 @@
 # Hakbang UX specification
 
-Version 1.0 · 2026-11-09 · Working product name · Implementation specification
+Version 1.1 · 2026-11-09 · Working product name · Implementation specification
 
-Primary users are senior citizens and family members helping them. The P0 experience contains one senior-citizen learning path and one medicine-discount lesson exploring personal use and representative purchasing. Exact rules, exceptions, documents and referral instructions require source verification and legal review; this specification establishes no entitlement. Workers and students are future coverage.
+Primary learners are Filipino students in Elementary, High School and College. P0 contains one complete civic-literacy topic with a lesson, prepared checks and guided Ask. Topics come from compiled modules rather than statute-specific navigation. Students can explore their own rights and help households/communities; a senior-relative example may be one module without defining the audience. Exact rules, exceptions, documents and referral instructions require source verification and legal review; this specification establishes no entitlement.
 
 ## Navigation and screens
 
@@ -11,19 +11,35 @@ Use a mobile-first, single-column layout. Keep Learn and Ask directly reachable;
 | Route | Required content and actions |
 | --- | --- |
 | `/` | Explain the supported audience and topic; two primary actions: “Learn my rights” and “Ask about my situation”; prototype and review-state labels. |
-| `/learn` | One available path and lesson; purpose, approximate duration, completion/review state; expansion topics clearly unavailable. |
+| `/learn` | One available topic module and lesson; purpose, approximate duration, completion/review state; expansion topics clearly unavailable. |
 | `/learn/[lessonId]` | Short authored lesson, two basic checks, prepared application scenario, explanation, retry, reviewed alternate scenario and completion. Source access remains available throughout. |
 | `/ask` | Coverage notice, privacy/provider disclosure, language control, question field, optional related-lesson context, clarification and structured answer cards. |
 | `/sources` | Covered source list with authority, exact locator, version/date where known, last checked date and separate source-check/legal-review states. |
-| `/settings` | English/Filipino preference, optional local progress, read-aloud controls, clear progress and reset preferences. |
+| `/settings` | English/Filipino and Taglish-assistance preferences, elementary/high-school/college reading preference, optional local progress, Read Aloud controls, clear progress and reset preferences. |
 
 On wide screens constrain reading width to 65 characters. Source details preserve task context; closing restores focus and scroll position. Browser Back restores the preceding view without saving a conversation.
+
+## Required application copy (planned; no app scaffold exists)
+
+| Surface | Copy |
+| --- | --- |
+| Home | “Know your rights at the moment you need them.” / “Explore everyday rights, practise real situations, and help your household and community.” |
+| Reading preference | “Choose how you want this explained” / “Elementary”, “High School”, “College”; “This changes the explanation, not the rule or your score.” |
+| Help controls | “Explain it more simply” / “Read Aloud” / “Pause” / “Stop” |
+| Incorrect answer | “Let’s look at the fact that matters.” / “Try another reviewed situation.” |
+| Ask introduction | “I’ll ask about missing facts before explaining what our compiled sources support.” |
+| Privacy | “Do not share names, school IDs, exact addresses or private stories. Questions are not saved by Hakbang. The AI provider processes questions as described in the privacy notice.” |
+| Limit | “Our compiled sources do not cover this yet. I can’t give a supported answer.” |
+
+These are English authoring strings. Reviewed Filipino equivalents are required before release; Taglish is supported in guided assistance without silently generating curriculum translations. “Read Aloud” retains text and shows a device-voice availability message when needed.
 
 ## Learning journey
 
 The lesson states its practical purpose before presenting short sections. Core text and interface copy are authored in English and Filipino; choose language before or during a lesson without changing its assessment key. Taglish is supported in assistant conversation. Missing reviewed translations use a visible language-availability notice rather than silent generation.
 
-The two basic checks and application scenario use prepared choices. Answers and explanations come from versioned content, never model judgment. Incorrect answers receive neutral feedback and a link to the relevant lesson section. “Explain more simply” paraphrases approved feedback; failure retains the authored explanation. Offer a reviewed alternate scenario for retry. Completion means attempting all three checks and viewing feedback; mastery means all three correct on the latest attempt. Retry gains never replace research pre/post measures. Retain first-attempt outcomes only with local-save opt-in. No streak pressure, leaderboard or compulsory demographic assignment.
+Offer elementary, high-school and college explanation preferences without asking age, school, grade or identity. Use reviewed lesson `readingVariants` and question/branch `explanationVariants`; default to `high_school` without implying the learner is in that grade. “Explain it more simply” uses the next simpler level (college → high_school → elementary); at elementary, retain the simplest approved text or a validated paraphrase. Never simplify away conditions or exceptions. Lesson adaptation works without AI; live paraphrase is optional.
+
+The two basic checks and application scenario use prepared choices. Answers and explanations come from versioned content, never model judgment. Incorrect answers receive neutral feedback and a link to the relevant lesson section. “Explain it more simply” paraphrases approved feedback; failure retains the authored explanation. Offer a reviewed alternate scenario for retry. Completion means attempting all three checks and viewing feedback; mastery means all three correct on the latest attempt. Retry gains never replace research pre/post measures. Retain first-attempt outcomes only with local-save opt-in. No streak pressure, leaderboard or compulsory demographic assignment.
 
 | Learning state | User action | Result |
 | --- | --- | --- |
@@ -40,17 +56,17 @@ The two basic checks and application scenario use prepared choices. Answers and 
 
 Before first send, explain that the question is sent to the configured AI service, advise omitting identifying details, and link to processing information. Questions and replies stay in page memory only: no chat history, local storage, URL parameters or raw-story analytics. Refreshing or leaving the page clears conversation state; warn about this when a user deliberately navigates away with an active exchange.
 
-Ask only material missing facts, in at most two clarification rounds, with one or two short questions per round. The user may choose “I don’t know.” If facts or sources remain insufficient, show a limitation and a verified assistance route where available. Do not force clarification when the supplied facts already suffice. “Start a new question” clears page-memory messages before opening a blank exchange.
+Ask only material missing facts, in at most two clarification rounds, with one short question per round (1–2 questions total). The user may choose “I don’t know.” If facts or sources remain insufficient, show a limitation and a verified assistance route where available. Do not force clarification when the supplied facts already suffice. “Start a new question” clears page-memory messages before opening a blank exchange.
 
 Every substantive supported answer uses these labels in order:
 
 1. **Short answer:** Yes, No or It depends, qualified to the supported facts.
-2. **Why:** two or three simple sentences distinguishing supplied facts from assumptions.
+2. **Why:** two or three simple sentences at the selected reading level distinguishing supplied facts from assumptions.
 3. **Legal basis:** tappable source and exact locator.
-4. **What you can do:** sourced, practical options without guaranteed outcomes.
-5. **Learn more:** the related available lesson, or an explicit notice that none exists.
+4. **What you can do:** sourced, practical options: what to say, what to prepare, where to report and when to seek PAO/IBP help, only as covered by reviewed action records; no guaranteed outcomes.
+5. **Learn more:** a direct link to the connected lesson and its prepared practice checks; a supported branch must resolve a reviewed lesson.
 
-Unsupported questions receive a clear limitation rather than a fabricated Yes/No. Show “Explain more simply” and optional read-aloud after a validated answer. Simplification must retain qualifications and citations; failure leaves the original intact.
+Unsupported questions receive a clear limitation rather than a fabricated Yes/No. Show “Explain it more simply” and optional read-aloud after a validated answer. Simplification must retain qualifications and citations; failure leaves the original intact.
 
 | Assistant state | Visible behavior | Recovery |
 | --- | --- | --- |
@@ -67,7 +83,7 @@ Unsupported questions receive a clear limitation rather than a fabricated Yes/No
 
 Opening a citation reveals the authority, title, exact section/subsection locator, relevant excerpt, original link, source version/effective date where known, last checked date, and legal-review status. Identify unknown dates explicitly. Long excerpts scroll without trapping keyboard focus. Closing returns focus to the triggering citation.
 
-Separate “source checked by team” from “reviewed by a qualified Philippine lawyer.” Until the latter actually occurs, display “Prototype — legal review pending”; do not use verified badges that imply legal approval. Draft/restricted content must remain visibly marked. A visible legal-information notice cannot substitute for source support.
+Separate “source checked by team” from “reviewed by a qualified Philippine lawyer.” Until the latter actually occurs, display “Team-source-checked — legal review planned/pending” only for actually checked content (draft content stays disabled); do not use verified badges that imply legal approval. Draft/restricted content must remain visibly marked. Display “Legal information, not legal advice” on substantive answers. A visible notice cannot substitute for source support.
 
 ## Accessibility and device capabilities
 
@@ -77,7 +93,7 @@ Read-aloud is P0 progressive enhancement: start only on request, provide pause/s
 
 Voice input is P1 behind a feature flag. Explain microphone permission and possible browser/service processing before activation. Show recording state, stop/cancel controls and an editable transcript. Never send automatically. Permission denial, unsupported devices and recognition failure return to typing without losing existing text. Store no recordings.
 
-Local progress is off by default. Opt-in explains that lesson IDs, content versions and assessment/completion outcomes stay on this device; shared-device users can decline. “Clear progress” requires a concise confirmation and clears only learning records. “Reset preferences” restores language/storage settings separately. Active chat is cleared through its own reset action.
+Local progress is off by default. Opt-in explains that lesson IDs, content versions and assessment/completion outcomes stay on this device; shared-device users can decline. “Clear progress” requires a concise confirmation and clears only learning records. “Reset preferences” restores language/reading-level/storage settings separately. Active chat is cleared through its own reset action.
 
 ## Manual acceptance
 
@@ -86,8 +102,8 @@ Local progress is off by default. Opt-in explains that lesson IDs, content versi
 | UX01 | From home, reach either learning or direct Ask without an account. |
 | UX02 | Two basic checks plus one scenario use prepared keys; attempted answers plus viewed feedback grant completion, while mastery requires all three latest answers correct. |
 | UX03 | Reviewed retry scenarios work without AI grading; retry gains stay separate from research measures, and content-version changes preserve only historical completion. |
-| UX04 | Switch English/Filipino; approved meaning, navigation and answer keys remain consistent. |
-| UX05 | Assistant asks at most two clarification rounds and limits answers when facts remain missing. |
+| UX04 | Switch English/Filipino, use grounded Taglish assistance, and select all three reading levels; approved meaning, navigation and prepared keys remain consistent. No live rewriting of assessed prompts/choices. |
+| UX05 | Assistant asks 1–2 missing-fact questions total across at most two rounds and limits answers when facts remain missing. |
 | UX06 | Supported answer shows all five sections; exact source drawer opens and restores focus. |
 | UX07 | Unsupported/stale/invalid-source cases show limitations with no invented legal conclusion. |
 | UX08 | Provider failure retains authored learning and offers explicit retry without a fake live answer. |

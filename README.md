@@ -1,10 +1,10 @@
-# Hakbang — Philippine Rights Learning
+# Hakbang — Student Civic Literacy
 
 Know your rights at the moment you need them.
 
 Private repository: [jeushdev/aideathon](https://github.com/jeushdev/aideathon).
 
-**Planning baseline v1.0, November 9, 2026.** Philippine rights learning through short lessons, prepared practice and a source-grounded assistant. Primary users are senior citizens and family helpers; P0 is one complete medicine-related topic. Hakbang is the working name. Worker/student paths are later expansion.
+**Planning baseline v1.1, November 9, 2026.** Education Track: interactive civic literacy for Filipino students in Elementary, High School and College through short lessons, prepared situational practice and a source-grounded legal information assistant. Students learn their own everyday rights and help households and communities. P0 delivers one complete topic through a topic-agnostic engine; no statute defines the product identity. Hakbang is the working name.
 
 **Finalized planning/specifications, not an implemented app.** Legal review, approved teaching content, interviews, deployment and submission remain pending. Start with [current state](docs/CURRENT_STATE.md).
 
@@ -22,6 +22,7 @@ Private repository: [jeushdev/aideathon](https://github.com/jeushdev/aideathon).
 | [Validation](docs/VALIDATION_PLAN.md) | Research, evaluation and requirement acceptance |
 | [Delivery](docs/DELIVERY_PLAN.md) | Backlog, owners, dates and submission checklist |
 | [Sources](docs/SOURCES.md) | Evidence and unresolved source acquisition |
+| [Student pivot ADR](docs/adr/0004-student-civic-literacy.md) | Education Track, grade adaptation and superseded senior-only scope |
 | [Scope ADR](docs/adr/0001-focused-learning-and-assistant.md) | [Architecture ADR](docs/adr/0002-repository-content-stateless-ai.md), [review ADR](docs/adr/0003-review-and-release-boundaries.md) |
 | [OpenAPI](specs/openapi.json) | Request/response/error contract |
 | [Content JSON Schema](specs/content.schema.json) | Content entities and assessment structure |

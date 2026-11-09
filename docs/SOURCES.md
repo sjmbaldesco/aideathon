@@ -12,7 +12,7 @@ Checked November 9, 2026. These links support planning. They are **not an approv
 
 | ID | Primary/authoritative reference | Use and caution |
 | --- | --- | --- |
-| R01 | [PSA: Age and Sex Distribution, 2020 Census](https://psa.gov.ph/content/age-and-sex-distribution-philippine-population-2020-census-population-and-housing) | Historical 9.22 million / 8.5% of household population aged 60+; not present-day demand or legal-literacy evidence. |
+| R01 | [PSA: Age and Sex Distribution, 2020 Census](https://psa.gov.ph/content/age-and-sex-distribution-philippine-population-2020-census-population-and-housing) | Historical senior-topic context from v1.0, not evidence for student civic-literacy demand. No longer used for the current problem statement. |
 | R02 | [RA 9994, Lawphil](https://lawphil.net/statutes/repacts/ra2010/ra_9994_2010.html) | Base legislation; medicine provision is RA 9994 §4, amending RA 7432 §4(a)(1). The page also contains IRR material; do not confuse law sections and IRR articles. |
 | R03 | [RA 9994 implementing rules, Supreme Court E-Library](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/56201) | Interpret alongside subsequent sector issuances, not as a standalone current requirements checklist. |
 | R04 | [FDA advisory 2020-1547](https://www.fda.gov.ph/fda-advisory-no-2020-1547-reiteration-of-doh-administrative-order-no-2012-0007-as-amended/) | Older DOH implementation context; needs amendment/supersession check. |
@@ -22,7 +22,9 @@ Checked November 9, 2026. These links support planning. They are **not an approv
 | R08 | [PAO official directory](https://pao.gov.ph/contact-us/) | Referral starting point, not a promise of eligibility or immediate representation. Verify region/contact at release. |
 | R09 | [2024 BNPC discount rules, NCDA](https://ncda.gov.ph/2024-revised-rules-on-granting-special-discounts-to-senior-citizens-and-persons-with-disability-on-purchase-of-basic-necessities-and-prime-commodities-joint-administrative-order-no-24-02-series-of-2/) | Separate commodity-discount regime; do not transfer its amounts, limits or documents to medicine-discount answers. Out of P0 coverage. |
 
-**Unresolved source work:** acquire the complete latest applicable DOH issuance, enumerate affected provisions, verify lawful representative conditions and referral channels, check later amendments as of release, and obtain professional review before public pilot. Until then those branches cannot be published as settled current requirements.
+**Student pivot:** functional civic illiteracy is an unvalidated problem hypothesis, not a prevalence claim. Education Curriculum (DepEd, Senior High, CHED NSTP/civic classes) and LGU youth/barangay deployment are proposals; no agency endorsement or curriculum approval exists. Select the first compiled topic at M0. R02–R06/R09 remain optional household-module research, not mandatory P0 scope.
+
+**Unresolved source work for the medicine candidate only:** acquire the complete latest applicable DOH issuance, enumerate affected provisions, verify lawful representative conditions and referral channels, check later amendments as of release, and obtain professional review before public pilot. Until then those branches cannot be published as settled current requirements.
 
 ## Technical references
 

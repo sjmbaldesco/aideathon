@@ -1,10 +1,10 @@
 # Architecture specification
 
-Version 1.0 · November 9, 2026 · Design, not deployed infrastructure
+Version 1.1 · November 9, 2026 · Design, not deployed infrastructure
 
 ## 1. Decision and tradeoffs
 
-Use a **Next.js App Router / strict TypeScript modular monolith**, with versioned JSON content in Git, server-only assistant routes, and local-only progress. No user database, accounts, public CMS, vector service, background jobs or conversation store. A small shared Redis-compatible counter store holds expiring abuse/budget counters, not user content.
+Use a **Next.js App Router / strict TypeScript modular monolith**, with versioned JSON content in Git, server-only assistant routes, and local-only progress. No user database, accounts, public CMS, vector service, background jobs or conversation store. A small shared Redis-compatible counter store holds expiring abuse/budget counters, not user content. The primary learners are Filipino elementary, high school and college students; the same engine supports their own everyday rights and household/community situations.
 
 | Option | Delivery fit | Operating overhead | Decision |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ flowchart LR
     S --> U
 ```
 
-Learning is static and client-side deterministic. API requests synchronously perform bounds checks, quota reservation, retrieval, optional model calls and response validation. No durable asynchronous work or dual writes. Editorial extraction happens offline under human control. Browser-supplied content, topic IDs, selected choices and prior facts remain untrusted.
+Learning is static and client-side deterministic. API requests synchronously perform bounds checks, quota reservation, retrieval, optional model calls and response validation. No durable asynchronous work or dual writes. Editorial extraction and AI drafting of lessons/scenarios happen offline under human control; every published lesson, assessment key and retry variant requires human approval. Runtime AI may simplify a supported explanation, but never author or grade an assessed item. Browser-supplied content, topic IDs, selected choices and prior facts remain untrusted.
 
 ```mermaid
 flowchart TD
@@ -50,29 +50,29 @@ flowchart TD
 | --- | --- |
 | `app/`, `components/` | Six public screens and accessible components defined in [UX](UX_SPEC.md) |
 | `content/releases/` | Immutable checked release bundles; default public bundles require legal-reviewed status |
-| `lib/content/` | Schema validation, active-version selection, source/dependency checks |
+| `lib/content/` | Schema validation, active-version selection, source/dependency checks, module/topic lookup and reviewed reading-level variants |
 | `lib/quiz/` | Pure scoring, fill-in normalization, completion/mastery, variant selection |
 | `lib/retrieval/` | Curated topic/synonym index over at most 200 active passages; deterministic rule selection |
-| `lib/assistant/` | Fact extraction, clarification state, approved branch matching, answer validation |
+| `lib/assistant/` | Fact extraction, at most two material follow-up questions across at most two rounds, approved branch matching, five-part answer validation and grounded reading-level simplification |
 | `lib/providers/` | Server-only provider adapter, timeout and usage normalization |
 | `lib/limits/` | Shared atomic request counters and worst-case spend reservations |
 | `lib/privacy/` | Safe telemetry projection, redaction, local storage migration/reset |
 
-Paths describe implementation boundaries, not existing files. No reusable plugin framework or microservices are required.
+Paths describe implementation boundaries, not existing files. Content and UI resolve topic, law, lesson, sources and approved actions from the active release rather than hard-coding a statute or senior-only path. One complete compiled Philippine-law module ships P0; further approved modules use the same contracts in P1. The medicine-discount household example may be selected after source checks, but is not the product identity. No reusable plugin framework or microservices are required.
 
 ## 4. Data ownership and integrity
 
 The deployment is single-product, with a shared public corpus, not multi-tenant. No per-user server rows or public object mutations exist. Stable opaque content IDs are non-secret; versions are immutable strings and content checksums SHA-256. Review records use UTC ISO timestamps and repository review identity, not legal-user identities.
 
-Relations: `Source → Passage → Rule/Action → Lesson → Question → Variant`. All references must resolve inside the release. A source suspension disables dependent rules, lessons, questions and cached bundles; no partial mixed-version content. Build rejects dangling IDs, duplicate IDs, citation locator gaps and a lower review state than its release mode permits. [Content specification](CONTENT_SPEC.md) defines lifecycle and checks.
+Relations within each topic/module: `Source → Passage → Rule/Action → Lesson → Question → Variant`. Reading-level choices are `elementary`, `high_school` and `college`; they control reviewed explanation variants and bounded simplification, never rule eligibility, item identity, answer keys or scoring. The selector expresses a reading preference, not verified age, grade enrollment or a stored learner profile. Content v1.1 requires all three reviewed reading variants; missing variants block publication. A failed live paraphrase falls back to the reviewed text for the requested level, with a visible reviewed-language fallback for Taglish. All references must resolve inside the release. A source suspension disables dependent rules, lessons, questions and cached bundles; no partial mixed-version content. Build rejects dangling IDs, duplicate IDs, citation locator gaps and a lower review state than its release mode permits. [Content specification](CONTENT_SPEC.md) defines lifecycle and checks.
 
-Device progress key: `hakbang:progress:v1`; value contains content release, lesson version, question attempt summaries and last updated timestamp. Preferences use `hakbang:preferences:v1`. No question free text, inferred eligibility, transcript, source documents or sensitive story. Old-version progress is historical, never silently carried forward as current mastery. Storage errors fall back to page memory.
+Device progress key: `hakbang:progress:v1`; value contains content release, lesson version, question attempt summaries and last updated timestamp. Preferences use `hakbang:preferences:v1`; opt-in preferences may include language and chosen reading level, never inferred age or school enrollment. No question free text, inferred eligibility, transcript, source documents or sensitive story. Old-version progress is historical, never silently carried forward as current mastery. Storage errors fall back to page memory.
 
 Concurrent content edits use Git review and conflict resolution; CI validates the resulting bundle, and deployment switches atomically. There is no mutable CMS race or database migration in P0. Counter keys use atomic increments/reservations with TTL; budget reset occurs on UTC calendar day and is shown clearly to operators. Deploy rollback must not reset counters.
 
 ## 5. API and validation
 
-[OpenAPI 3.1 contract](../specs/openapi.json) is the external contract. All JSON objects reject unexpected properties, bound string/array lengths and validate referenced IDs. UI query params never select draft content or override review gates. Untrusted URLs are not fetched. Output links and source text resolve through the active server registry; model-supplied URLs are discarded.
+[OpenAPI 3.1 contract](../specs/openapi.json) is the external contract. All JSON objects reject unexpected properties, bound string/array lengths and validate referenced IDs. UI query params never select draft content or override review gates. Assistant simplification receives the original question, validated slot replies, content version, language and optional `readingLevel`; feedback receives question/answer references and the same version/language/preference. The server revalidates guards, resolves approved explanation/source IDs from the registry and preserves qualifications/citations and prepared grades. All substantive Ask answers retain Short answer, Why (2–3 simple sentences at the chosen reading level), Legal basis, What you can do and Learn more in order. Missing material facts trigger one or two short clarifying questions before a conclusion; complete facts need no redundant intake, and exhausted clarification produces a limitation. Untrusted URLs are not fetched. Output links and source text resolve through the active server registry; model-supplied URLs are discarded.
 
 No authentication for intended public read/ask routes. Controlled demonstrations require host-level protection over **both pages and API**. No public admin, ingestion or publish endpoints. Restrict POST to JSON and same-origin browser calls; reject foreign origins, oversized bodies and executable markup. API uses no ambient user authentication cookies. CORS remains same-origin; CORS alone is not abuse protection.
 
@@ -95,7 +95,7 @@ Only retrieval plus one fact extraction plus one explanation call is permitted; 
 
 ## 7. Observability and cost control
 
-Generate a random request ID at the server and return `X-Request-ID`. Structured events contain UTC timestamp, level, request ID, route, content version, mode, status/error code, duration, model ID, token counts and cost estimate. Do not include raw IP, prompts, outputs, extracted personal facts or user IDs. There is no tenant identifier because no tenants exist. No full request-body tracing, session replay or analytics scripts in P0.
+Generate a random request ID at the server and return `X-Request-ID`. Structured events contain UTC timestamp, level, request ID, route, content version, mode, status/error code, duration, model ID, token counts and cost estimate. Do not include raw IP, prompts, outputs, extracted personal facts or user IDs. There is no tenant identifier because no tenants exist. No full request-body tracing, session replay or analytics scripts in P0. Classroom/shared-network pilots must evaluate quota fairness without collecting student identities.
 
 Shared counters use rotating HMAC-derived network keys (not raw IP), at most 24-hour TTL, plus a random in-memory-tab quota token if desired; the IP bucket remains authoritative against token rotation. Operator metrics use aggregate counts and timing only; infrastructure access-log retention requires vendor review.
 

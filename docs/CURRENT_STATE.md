@@ -1,12 +1,13 @@
 # Current state
 
-Updated November 9, 2026. Canonical entry point: [PRD v1.0](../PRD.md).
+Updated November 9, 2026. Canonical entry point: [PRD v1.1](../PRD.md).
 
 ## Completed in this planning baseline
 
 - Read both pages of the uploaded coach feedback and reconciled it with the agreed concept and supplied competition guidelines.
-- Locked the senior/family P0 focus, one complete topic, prepared grading, reviewed scenario variants, source-grounded assistant and separate review states.
-- Defined UX, architecture, data contracts, content lifecycle, AI behavior, privacy, validation and delivery milestones.
+- Pivoted to the Education Track: Filipino Elementary, High School and College students as core learners; functional civic literacy for everyday, household and community situations. P0 remains one complete topic through a topic-agnostic module engine, with prepared grading, reviewed retries and separate source/legal-review states.
+- Updated UX copy, architecture, content/API v1.1 contracts, offline drafting, grade-adaptive simplification, AI intake, privacy, student validation and delivery plans. Runtime assessment remains strictly prepared and deterministic.
+- Proposed free student access and Education Curriculum / LGU youth distribution; no institutional endorsement or deployment is confirmed. [ADR 0004](adr/0004-student-civic-literacy.md) supersedes the senior-only scope.
 - Preserved the original proposal/PDF, guidelines and earlier concept history as source material.
 
 Private repository: [jeushdev/aideathon](https://github.com/jeushdev/aideathon). Git history is the authority for exact document revisions; the task handoff records the verified pushed revision. [Baseline verification](BASELINE_VERIFICATION.md) records actual document checks.
@@ -17,6 +18,22 @@ There is no application scaffold, runnable product, live AI evaluation, deployme
 
 ## Next executable work
 
-Start [M0 and M1](DELIVERY_PLAN.md): assign the four team roles, verify current medicine-discount sources, prepare one checked lesson and question bank, and build the lesson-to-quiz vertical slice. Then add and evaluate a real cited assistant journey before recording. Registration materials are due November 10, 2026, 11:59 PM Asia/Manila according to the supplied guidelines. The [public event site](https://techconnect-zeta.vercel.app/) could not be fetched during this review; team lead must check for organizer updates.
+Start [M0 and M1](DELIVERY_PLAN.md): assign the four team roles, select a student-relevant module based on source/review readiness, acquire current passages, prepare one checked lesson and question bank with reviewed elementary/high-school/college explanation variants, and build the lesson-to-quiz vertical slice. Then add and evaluate a real cited assistant journey before recording. Registration materials are due November 10, 2026, 11:59 PM Asia/Manila according to the supplied guidelines. The [public event site](https://techconnect-zeta.vercel.app/) could not be fetched during this review; team lead must check for organizer updates.
 
 Human-created submission media, private student records, reviewer outreach and organizer submission require the human team's participation. They are delivery dependencies, not completed work.
+
+## Remaining older framing
+
+No active senior-only persona restriction remains. [ADR 0001](adr/0001-focused-learning-and-assistant.md) and [coach disposition](COACH_FEEDBACK.md) retain the earlier decision as explicitly superseded history. The original [proposal](../proposal.md), [concept](../rights-learning-concept.md), PDFs and feedback are preserved source material, not current scope. Medicine/senior examples in [sources](SOURCES.md) are optional module candidates with unresolved issuance checks, not the product identity. No application files exist; the planned UI strings live in [UX](UX_SPEC.md).
+
+## Files updated for the student pivot
+
+| Files | Change |
+| --- | --- |
+| [README](../README.md), [PRD](../PRD.md), [AGENTS](../AGENTS.md) | Education Track positioning, functional civic-literacy problem, student personas, modular P0, education/LGU packaging and preserved guardrails. |
+| [Current state](CURRENT_STATE.md), [UX](UX_SPEC.md), [AI](AI_SPEC.md), [content](CONTENT_SPEC.md) | Honest delivery status, planned student UI copy, three reading preferences, offline drafting/human approval, bounded guided intake and deterministic checks/retries. |
+| [Architecture](ARCHITECTURE.md), [privacy](PRIVACY_SECURITY.md), [validation](VALIDATION_PLAN.md), [delivery](DELIVERY_PLAN.md) | Shared module engine, student/minor privacy and research boundaries, reading-level evaluation, learning metrics and updated milestones. |
+| [Coach disposition](COACH_FEEDBACK.md), [sources](SOURCES.md), [verification](BASELINE_VERIFICATION.md) | Mark superseded audience recommendation, keep optional source research separate, and record checks actually executed. |
+| [ADR 0001](adr/0001-focused-learning-and-assistant.md), [ADR 0004](adr/0004-student-civic-literacy.md) | Mark historical scope superseded and record the student pivot and synchronized planning-contract migration. |
+| [Contract README](../specs/README.md), [OpenAPI](../specs/openapi.json), [content schema](../specs/content.schema.json) | API 1.1.0/content 1.1, optional request readingLevel, required reviewed variants/topic ID and mandatory supported-answer lesson link. |
+| [Fixture README](../specs/fixtures/README.md), [Ask request](../specs/fixtures/assistant-request.json), [simplify request](../specs/fixtures/assistant-simplify.json), [feedback request](../specs/fixtures/feedback-request.json), [draft bundle](../specs/fixtures/content-draft-shape.json) | Show all reading preferences and required content shapes using fictional draft examples; preserve prepared assessed keys and no actual approvals. |

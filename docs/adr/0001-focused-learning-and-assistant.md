@@ -1,6 +1,6 @@
 # ADR 0001: One senior topic with deterministic assessment
 
-Status: accepted for planning baseline · November 9, 2026
+Status: audience/topic decision superseded by [ADR 0004](0004-student-civic-literacy.md) · November 9, 2026. Retained as history; deterministic assessment and one-topic scope remain active.
 
 ## Context
 

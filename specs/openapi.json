@@ -3,8 +3,8 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "Hakbang API",
-    "version": "1.0.0",
-    "description": "Planning contract, not deployed service. Same-origin JSON; controlled previews also require host-level protection. No public auth/admin/conversation storage. Compatible additive v1 changes; breaking changes need v2 and synchronized client."
+    "version": "1.1.0",
+    "description": "Education Track planning contract, not deployed service. Student civic literacy; topic-agnostic compiled modules. Same-origin JSON; controlled previews require host-level protection. No public auth/admin/conversation storage. Planning v1.1 synchronizes content and clients before any implementation; future breaking deployed changes require v2."
   },
   "servers": [
     {
@@ -532,7 +532,8 @@
             "enum": [
               "ask",
               "simplify"
-            ]
+            ],
+            "description": "ask gathers missing material facts before answering; simplify retains original question, slot replies, branch, citations and actions and changes explanation wording only."
           },
           "lessonId": {
             "anyOf": [
@@ -585,6 +586,9 @@
             "minItems": 0,
             "maxItems": 2,
             "description": "Untrusted replies tied to prepared slots; server revalidates rule, slot, unique slot IDs, literal evidence and all branch guards."
+          },
+          "readingLevel": {
+            "$ref": "#/components/schemas/ReadingLevel"
           }
         },
         "required": [
@@ -686,38 +690,31 @@
             "maxItems": 3
           },
           "learnMore": {
-            "anyOf": [
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 80,
-                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-                  },
-                  "title": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 200
-                  },
-                  "href": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 200,
-                    "pattern": "^/learn/[a-z0-9-]+$"
-                  }
-                },
-                "required": [
-                  "id",
-                  "title",
-                  "href"
-                ]
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
               },
-              {
-                "type": "null"
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "href": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^/learn/[a-z0-9-]+$"
               }
+            },
+            "required": [
+              "id",
+              "title",
+              "href"
             ]
           }
         },
@@ -1130,6 +1127,9 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 80
+          },
+          "readingLevel": {
+            "$ref": "#/components/schemas/ReadingLevel"
           }
         },
         "required": [
@@ -1158,7 +1158,8 @@
               ]
             }
           }
-        ]
+        ],
+        "description": "Score with the prepared key before optional reading-level simplification of its reviewed rationale. Never generate new graded items, regrade or change prompts/options."
       },
       "FeedbackResponse": {
         "type": "object",
@@ -1322,6 +1323,16 @@
           "status",
           "contentVersion"
         ]
+      },
+      "ReadingLevel": {
+        "type": "string",
+        "enum": [
+          "elementary",
+          "high_school",
+          "college"
+        ],
+        "default": "high_school",
+        "description": "Optional self-selected reading preference, never inferred age, school grade or legal fact. Omitted means high_school. No identifying profile is collected."
       }
     }
   },
