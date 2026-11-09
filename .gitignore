@@ -1,0 +1,25 @@
+# Secrets and private participant/student records
+.env
+.env.*
+!.env.example
+credentials*
+secrets/
+private/
+research/raw/
+student-records/
+*.pem
+*.key
+
+# Local build/runtime/editor output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+.vercel/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+tmp/
+*.log

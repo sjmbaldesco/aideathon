@@ -1,0 +1,1329 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Hakbang API",
+    "version": "1.0.0",
+    "description": "Planning contract, not deployed service. Same-origin JSON; controlled previews also require host-level protection. No public auth/admin/conversation storage. Compatible additive v1 changes; breaking changes need v2 and synchronized client."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Same-origin host; no live endpoint promised."
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Readiness without provider calls or secret metadata",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Active content loaded and deployment ready.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "CONTENT_UNAVAILABLE: release cannot serve safely.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assistant": {
+      "post": {
+        "operationId": "askAssistant",
+        "summary": "askAssistant",
+        "description": "Stateless POST; no domain persistence. Maximum 16 KB JSON body. May incur provider cost: no automatic retry, idempotency or exactly-once billing guarantee. Responses use Cache-Control: no-store.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result; honest limitations are successful application responses.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BAD_JSON: invalid JSON.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ORIGIN_DENIED: foreign browser origin.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "CONTENT_NOT_FOUND: ID absent from active release.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE: body exceeds 16 KB.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "UNSUPPORTED_MEDIA_TYPE: JSON required.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_FAILED: schema or enum/reference mismatch.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED or BUDGET_LIMITED.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds before another attempt.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR: safe generic failure.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "AI_UNAVAILABLE, COUNTER_UNAVAILABLE or CONTENT_UNAVAILABLE.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CONTENT_VERSION_MISMATCH: caller content differs from active release. Refresh before resubmission; no scoring or model call performed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feedback": {
+      "post": {
+        "operationId": "simplifyFeedback",
+        "summary": "simplifyFeedback",
+        "description": "Stateless POST; no domain persistence. Maximum 16 KB JSON body. May incur provider cost: no automatic retry, idempotency or exactly-once billing guarantee. Responses use Cache-Control: no-store.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result; honest limitations are successful application responses.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BAD_JSON: invalid JSON.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ORIGIN_DENIED: foreign browser origin.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "CONTENT_NOT_FOUND: ID absent from active release.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE: body exceeds 16 KB.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "UNSUPPORTED_MEDIA_TYPE: JSON required.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "VALIDATION_FAILED: schema or enum/reference mismatch.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED or BUDGET_LIMITED.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds before another attempt.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR: safe generic failure.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "AI_UNAVAILABLE, COUNTER_UNAVAILABLE or CONTENT_UNAVAILABLE.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server-generated non-personal request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CONTENT_VERSION_MISMATCH: caller content differs from active release. Refresh before resubmission; no scoring or model call performed.",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Server request ID.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssistantRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200,
+            "description": "Original user question, retained unchanged for clarification and simplification."
+          },
+          "language": {
+            "enum": [
+              "en",
+              "fil",
+              "tl-en"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "ask",
+              "simplify"
+            ]
+          },
+          "lessonId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "clarifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ruleId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "slotId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "reply": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1200
+                }
+              },
+              "required": [
+                "ruleId",
+                "slotId",
+                "reply"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 2,
+            "description": "Untrusted replies tied to prepared slots; server revalidates rule, slot, unique slot IDs, literal evidence and all branch guards."
+          }
+        },
+        "required": [
+          "question",
+          "contentVersion",
+          "clarifications",
+          "language",
+          "mode"
+        ]
+      },
+      "Answer": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "contentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "language": {
+            "enum": [
+              "en",
+              "fil",
+              "tl-en"
+            ]
+          },
+          "reviewStatus": {
+            "enum": [
+              "source_checked",
+              "legal_reviewed"
+            ]
+          },
+          "state": {
+            "const": "answer"
+          },
+          "generation": {
+            "enum": [
+              "ai",
+              "prepared"
+            ]
+          },
+          "shortAnswer": {
+            "enum": [
+              "yes",
+              "no",
+              "depends"
+            ]
+          },
+          "why": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "citationIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 6
+                }
+              },
+              "required": [
+                "text",
+                "citationIds"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 3
+          },
+          "legalBasis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "minItems": 1,
+            "maxItems": 6
+          },
+          "whatYouCanDo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "learnMore": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "href": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "^/learn/[a-z0-9-]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "href"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "contentVersion",
+          "language",
+          "reviewStatus",
+          "state",
+          "generation",
+          "shortAnswer",
+          "why",
+          "legalBasis",
+          "whatYouCanDo",
+          "learnMore"
+        ]
+      },
+      "Clarification": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "contentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "language": {
+            "enum": [
+              "en",
+              "fil",
+              "tl-en"
+            ]
+          },
+          "reviewStatus": {
+            "anyOf": [
+              {
+                "enum": [
+                  "source_checked",
+                  "legal_reviewed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "const": "clarify"
+          },
+          "generation": {
+            "const": "prepared"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "slotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 12
+          },
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "ruleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "required": [
+          "requestId",
+          "contentVersion",
+          "language",
+          "reviewStatus",
+          "state",
+          "generation",
+          "question",
+          "slotId",
+          "choices",
+          "round",
+          "ruleId"
+        ]
+      },
+      "Limitation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "contentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "language": {
+            "enum": [
+              "en",
+              "fil",
+              "tl-en"
+            ]
+          },
+          "reviewStatus": {
+            "anyOf": [
+              {
+                "enum": [
+                  "source_checked",
+                  "legal_reviewed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "insufficient_evidence",
+              "out_of_scope"
+            ]
+          },
+          "generation": {
+            "const": "prepared"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "missingFacts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "minItems": 0,
+            "maxItems": 8
+          },
+          "whatYouCanDo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "learnMore": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "href": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "^/learn/[a-z0-9-]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "href"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "contentVersion",
+          "language",
+          "reviewStatus",
+          "state",
+          "generation",
+          "message",
+          "missingFacts",
+          "whatYouCanDo",
+          "learnMore"
+        ]
+      },
+      "AssistantResponse": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Answer"
+          },
+          {
+            "$ref": "#/components/schemas/Clarification"
+          },
+          {
+            "$ref": "#/components/schemas/Limitation"
+          }
+        ]
+      },
+      "Citation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "authority": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "sourceVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "effectiveAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reviewStatus": {
+            "enum": [
+              "source_checked",
+              "legal_reviewed"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sourceId",
+          "title",
+          "authority",
+          "locator",
+          "excerpt",
+          "url",
+          "sourceVersion",
+          "effectiveAt",
+          "checkedAt",
+          "reviewStatus"
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "citationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "url",
+          "citationIds"
+        ]
+      },
+      "FeedbackRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "selectedOptionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "answerText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "language": {
+            "enum": [
+              "en",
+              "fil",
+              "tl-en"
+            ]
+          },
+          "contentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "questionId",
+          "language",
+          "contentVersion"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "selectedOptionId"
+            ],
+            "not": {
+              "required": [
+                "answerText"
+              ]
+            }
+          },
+          {
+            "required": [
+              "answerText"
+            ],
+            "not": {
+              "required": [
+                "selectedOptionId"
+              ]
+            }
+          }
+        ]
+      },
+      "FeedbackResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "contentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "language": {
+            "enum": [
+              "en",
+              "fil",
+              "tl-en"
+            ]
+          },
+          "reviewStatus": {
+            "enum": [
+              "source_checked",
+              "legal_reviewed"
+            ]
+          },
+          "questionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "correct": {
+            "type": "boolean"
+          },
+          "generation": {
+            "enum": [
+              "ai",
+              "prepared"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          },
+          "legalBasis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "minItems": 1,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "requestId",
+          "contentVersion",
+          "language",
+          "reviewStatus",
+          "questionId",
+          "correct",
+          "generation",
+          "explanation",
+          "legalBasis"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "BAD_JSON",
+                  "ORIGIN_DENIED",
+                  "CONTENT_NOT_FOUND",
+                  "PAYLOAD_TOO_LARGE",
+                  "UNSUPPORTED_MEDIA_TYPE",
+                  "VALIDATION_FAILED",
+                  "RATE_LIMITED",
+                  "BUDGET_LIMITED",
+                  "INTERNAL_ERROR",
+                  "AI_UNAVAILABLE",
+                  "COUNTER_UNAVAILABLE",
+                  "CONTENT_UNAVAILABLE",
+                  "CONTENT_VERSION_MISMATCH"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "requestId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "message"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 10
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "requestId",
+              "retryable",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "ready"
+          },
+          "contentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "status",
+          "contentVersion"
+        ]
+      }
+    }
+  },
+  "security": []
+}

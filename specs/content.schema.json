@@ -1,0 +1,860 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hakbang:content:1.0",
+  "title": "Hakbang content release v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "releaseVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "releaseMode": {
+      "enum": [
+        "controlled_demo",
+        "public_pilot"
+      ]
+    },
+    "builtAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "passages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Passage"
+      },
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Rule"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Lesson"
+      },
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Question"
+      },
+      "minItems": 4,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "releaseVersion",
+    "releaseMode",
+    "builtAt",
+    "expiresAt",
+    "sources",
+    "passages",
+    "rules",
+    "actions",
+    "lessons",
+    "questions"
+  ],
+  "$defs": {
+    "Localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "fil": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        }
+      },
+      "required": [
+        "en",
+        "fil"
+      ]
+    },
+    "ReviewEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Immutable releaseVersion that this approval attests; validator must require equality with the containing release."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "by",
+        "at",
+        "version",
+        "note"
+      ]
+    },
+    "Review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "source_checked",
+            "legal_reviewed",
+            "suspended"
+          ]
+        },
+        "sourceCheck": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReviewEvent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "legalReview": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReviewEvent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewDueAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "authoredBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "status",
+        "sourceCheck",
+        "legalReview",
+        "reviewDueAt",
+        "authoredBy"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "source_checked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sourceCheck": {
+                "$ref": "#/$defs/ReviewEvent"
+              },
+              "legalReview": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "legal_reviewed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sourceCheck": {
+                "$ref": "#/$defs/ReviewEvent"
+              },
+              "legalReview": {
+                "$ref": "#/$defs/ReviewEvent"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "draft"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sourceCheck": {
+                "type": "null"
+              },
+              "legalReview": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "effectiveAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "id",
+        "review",
+        "title",
+        "authority",
+        "url",
+        "version",
+        "effectiveAt",
+        "retrievedAt",
+        "notes"
+      ]
+    },
+    "Passage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "topicTags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "id",
+        "review",
+        "sourceId",
+        "locator",
+        "text",
+        "sha256",
+        "topicTags"
+      ]
+    },
+    "Slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "allowedValues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 2,
+          "maxItems": 12
+        },
+        "question": {
+          "$ref": "#/$defs/Localized"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Localized"
+          },
+          "minProperties": 2,
+          "maxProperties": 12
+        }
+      },
+      "required": [
+        "id",
+        "allowedValues",
+        "question",
+        "labels"
+      ]
+    },
+    "Branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minProperties": 1,
+          "maxProperties": 8
+        },
+        "outcome": {
+          "enum": [
+            "yes",
+            "no",
+            "depends"
+          ]
+        },
+        "explanation": {
+          "$ref": "#/$defs/Localized"
+        },
+        "passageIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "actionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "id",
+        "when",
+        "outcome",
+        "explanation",
+        "passageIds",
+        "actionIds",
+        "lessonId"
+      ]
+    },
+    "Rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "synonyms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 1,
+          "maxItems": 40
+        },
+        "requiredSlots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Slot"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Branch"
+          },
+          "minItems": 1,
+          "maxItems": 24
+        },
+        "passageIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "id",
+        "review",
+        "topicId",
+        "synonyms",
+        "requiredSlots",
+        "branches",
+        "passageIds"
+      ]
+    },
+    "Action": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        },
+        "text": {
+          "$ref": "#/$defs/Localized"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000,
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "passageIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "id",
+        "review",
+        "text",
+        "url",
+        "passageIds"
+      ]
+    },
+    "Lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "pathId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "$ref": "#/$defs/Localized"
+        },
+        "objective": {
+          "$ref": "#/$defs/Localized"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Localized"
+          },
+          "minItems": 3,
+          "maxItems": 5
+        },
+        "takeaway": {
+          "$ref": "#/$defs/Localized"
+        },
+        "ruleIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "passageIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "questionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "id",
+        "review",
+        "version",
+        "pathId",
+        "title",
+        "objective",
+        "blocks",
+        "takeaway",
+        "ruleIds",
+        "passageIds",
+        "questionIds"
+      ]
+    },
+    "Option": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "label": {
+          "$ref": "#/$defs/Localized"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ]
+    },
+    "Question": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        },
+        "kind": {
+          "enum": [
+            "single_choice",
+            "scenario",
+            "fill_blank"
+          ]
+        },
+        "role": {
+          "enum": [
+            "teaching",
+            "retry",
+            "transfer_pre",
+            "transfer_post"
+          ]
+        },
+        "prompt": {
+          "$ref": "#/$defs/Localized"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "minItems": 0,
+          "maxItems": 6
+        },
+        "correctOptionId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "acceptedAnswers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "explanation": {
+          "$ref": "#/$defs/Localized"
+        },
+        "ruleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "passageIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "variantGroup": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "review",
+        "kind",
+        "role",
+        "prompt",
+        "options",
+        "correctOptionId",
+        "acceptedAnswers",
+        "explanation",
+        "ruleId",
+        "passageIds",
+        "variantGroup"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "fill_blank"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "maxItems": 0
+              },
+              "correctOptionId": {
+                "type": "null"
+              },
+              "acceptedAnswers": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "options": {
+                "minItems": 2
+              },
+              "correctOptionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "acceptedAnswers": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

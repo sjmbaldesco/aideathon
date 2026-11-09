@@ -1,0 +1,12 @@
+{
+  "requestId": "example-request-not-a-real-run",
+  "contentVersion": "example-only-v1",
+  "language": "en",
+  "reviewStatus": null,
+  "state": "insufficient_evidence",
+  "generation": "prepared",
+  "message": "The active source library does not establish the current representative requirements for this situation.",
+  "missingFacts": [],
+  "whatYouCanDo": [],
+  "learnMore": null
+}

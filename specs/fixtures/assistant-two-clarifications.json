@@ -1,0 +1,18 @@
+{
+  "question": "Synthetic fixture question, not legal content.",
+  "contentVersion": "example-only-v1",
+  "clarifications": [
+    {
+      "ruleId": "example-rule",
+      "slotId": "example-slot-one",
+      "reply": "Yes"
+    },
+    {
+      "ruleId": "example-rule",
+      "slotId": "example-slot-two",
+      "reply": "Value B"
+    }
+  ],
+  "language": "en",
+  "mode": "ask"
+}

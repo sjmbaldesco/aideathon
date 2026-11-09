@@ -1,0 +1,53 @@
+{
+  "requestId": "example-request-not-a-real-run",
+  "contentVersion": "example-only-v1",
+  "language": "en",
+  "reviewStatus": "source_checked",
+  "state": "answer",
+  "generation": "prepared",
+  "shortAnswer": "depends",
+  "why": [
+    {
+      "text": "This is a synthetic response-shape example, not an entitlement determination.",
+      "citationIds": [
+        "example-passage"
+      ]
+    },
+    {
+      "text": "It demonstrates citation membership without establishing real legal support.",
+      "citationIds": [
+        "example-passage"
+      ]
+    }
+  ],
+  "legalBasis": [
+    {
+      "id": "example-passage",
+      "sourceId": "example-source",
+      "title": "Synthetic fixture: not Philippine law",
+      "authority": "Fictional example, no legal authority",
+      "locator": "Example section A",
+      "excerpt": "This text is a synthetic schema fixture and establishes no legal right.",
+      "url": "https://example.org/hakbang-fixture",
+      "sourceVersion": "example-only-v1",
+      "effectiveAt": null,
+      "checkedAt": "2026-11-09T00:00:00Z",
+      "reviewStatus": "source_checked"
+    }
+  ],
+  "whatYouCanDo": [
+    {
+      "id": "example-action",
+      "text": "Open the synthetic source to inspect the example structure.",
+      "url": "https://example.org/hakbang-fixture",
+      "citationIds": [
+        "example-passage"
+      ]
+    }
+  ],
+  "learnMore": {
+    "id": "example-lesson",
+    "title": "Synthetic fixture lesson",
+    "href": "/learn/example-lesson"
+  }
+}
