@@ -1,18 +1,43 @@
-# Hakbang — Student Civic Literacy
+# LoLaw — Student Civic Literacy
 
 **Know your rights. Learn by doing.**
 
-Hakbang is a proposed education-focused platform for Filipino high school and college students to learn civic rights interactively, practise applying principles to situations, and ask source-grounded questions through text or voice, with written and spoken answers.
+LoLaw (said "Lolo") is an education-focused app for Filipino high school and college students to learn civic rights interactively, practise applying principles to situations, and ask source-grounded questions by text or voice, with written and spoken answers. It gives legal information, not legal advice.
 
-**Current stage: proposal preparation. Qualification is not yet confirmed.** Focus on the concept and preliminary submission first. Building, technology decisions and curriculum curation come after confirmed qualification. The brief includes a sourced proposal illustration without selecting a lesson inventory.
+**Current stage: MVP under construction. Qualification is not yet confirmed.** See [current status](docs/CURRENT_STATE.md) for exactly what works today.
 
 | File | Purpose |
 | --- | --- |
 | [Project brief](docs/PROJECT_BRIEF.md) | Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created |
-| [Current status](docs/CURRENT_STATE.md) | Proposal priorities, qualification gate and outstanding work |
+| [Current status](docs/CURRENT_STATE.md) | What is built, what is not, and what is waiting on whom |
+| [Architecture](docs/ARCHITECTURE.md) | How a question flows, what the model may and may not do, privacy |
+| [Content guide](content/release/modules/README.md) | How to add a sourced module and record a review |
 | [Competition guidelines](aideathon_guidelines.md) | Supplied submission requirements and schedule |
 | [Coach feedback](AIdeathon_Feedback.pdf) | Original feedback; the current brief governs the student-focused direction |
 
-Features and outcomes are proposed. No application, approved curriculum, completed legal review, measured impact, partnership or submission is claimed.
+## Run it
 
-The human team creates its own competition deck/video. Keep school IDs/COR, secrets and personal stories outside Git.
+Needs Node.js 22 or newer.
+
+```bash
+npm install
+cp .env.example .env.local   # then add your keys to .env.local
+npm run dev                  # http://localhost:3000
+```
+
+The app runs without keys: lessons and scoring work, Ask reports that it is unavailable, and the microphone is hidden. `.env.example` lists every setting. Keys go in `.env.local` locally and in the host's environment variables when deployed. Never commit them.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the app locally |
+| `npm test` | Run the unit tests |
+| `npm run typecheck` | Check types |
+| `npm run lint` | Lint |
+| `npm run content:check` | Validate the content bundle |
+| `npm run build` | Validate content, then build for production |
+
+## Honest limits
+
+- No lesson content has been source-checked by the team or reviewed by a lawyer. Until it is, the app labels it "AI-drafted. Team source check pending. Legal review pending."
+- No measured impact, partnership, submission or qualification is claimed.
+- The human team creates its own competition deck and video. Keep school IDs/COR, secrets and personal stories outside Git.

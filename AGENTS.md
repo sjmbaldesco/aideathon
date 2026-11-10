@@ -1,10 +1,18 @@
 # Project guidance
 
-- Start with `README.md`, `docs/PROJECT_BRIEF.md` and `docs/CURRENT_STATE.md`.
-- Current stage is proposal and qualification. Do not scaffold or build the app, install app dependencies, or create implementation specifications before qualification is confirmed. Keep this repo focused on the proposal.
-- Center the six-point brief: Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created. Primary learners are Filipino high school and college students; voice questions and spoken answers are part of the proposed experience alongside text. Keep milestones general; curriculum topics, lessons, counts and technology choices are deferred. Source research and a clearly labeled worked proposal example are permitted; neither implies approved content or a built demo.
-- Present features and impact as proposed. Do not claim an app, research, legal review, partnerships, submission or qualification without evidence.
-- Preserve proposed AI safeguards: human-reviewed content, prepared grading/retries, grounded explanations, honest limits/review labels, no stored raw chats or identifying student profiles. Public pilot requires qualified Philippine legal review.
-- Preserve supplied source files. Never commit secrets, student IDs/COR, conversations or identifiable research.
-- Human team creates competition deck/video under the supplied rules; do not generate submission presentation media. Flag conflicts with supplied requirements without inventing a waiver.
-- Validate changed document links and make focused Conventional Commits. Archived technical plans are history, not current implementation instructions.
+- Start with `README.md`, `docs/PROJECT_BRIEF.md`, `docs/CURRENT_STATE.md` and `docs/ARCHITECTURE.md`. The app is **LoLaw** (said "Lolo"); "Hakbang" was the earlier working name.
+- Current stage is building the MVP. The team lifted the earlier no-build rule on November 10, 2026, before the finalist announcement. Qualification is still not confirmed; never write that it is.
+- Primary learners are Filipino high school and college students. Voice questions and spoken answers accompany text.
+- Present what exists accurately. Do not claim legal review, a team source check, measured impact, partnerships, submission or qualification without evidence in the repo. Label anything scripted or mocked as such.
+- Preserve the AI safeguards, which the code enforces: people write and review all legal content; scores come from prepared answer keys; the model only routes a question to a prepared rule and rewords reviewed text; every answer shows its source passage and its review label; no accounts, and no stored or logged questions, transcripts or audio. Public pilot requires qualified Philippine legal review.
+- Legal content: copy passage text exactly from the official source, never from memory or a model. New content starts as `draft` and is shown as "AI-drafted. Team source check pending. Legal review pending." Only a person's check changes a review status. See `content/release/modules/README.md`.
+- Preserve supplied source files. Never commit secrets, student IDs/COR, conversations or identifiable research. API keys live in environment variables only; `.env.example` lists names, never values.
+- The human team creates the competition deck and video under the supplied rules; do not generate submission presentation media. Flag conflicts with supplied requirements without inventing a waiver.
+- Before pushing, run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. Make focused Conventional Commits and ship through pull requests, not direct pushes to `main`.
+- Build screens only from mockups the team has approved (`design/`).
+
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
+
+This version has breaking changes. APIs, conventions and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->
