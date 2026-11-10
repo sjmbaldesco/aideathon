@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LoLaw MVP Mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a review board of 390x844 phone frames grouped by flow, plus a single-phone tap-through prototype.
+   Two token sets: the board chrome follows the viewer's theme; the LoLaw app tokens (--lw-*) are the product's
+   own light look and are the handoff tokens (see design/tokens.json). */
+:root {
+  /* board chrome */
+  --page: #E9EDF2; --page-2: #DCE2EA; --page-fg: #16202C; --page-muted: #4B5866; --page-line: #C7D0DB;
+  --page-accent: #22608F; --page-card: #F6F8FA;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* LoLaw app tokens (handoff) */
+  --lw-cream: #FFF7E0;      /* app background */
+  --lw-cream-2: #FBEBBE;    /* soft fills, secondary buttons, segmented track */
+  --lw-paper: #FFFFFF;      /* cards */
+  --lw-paper-2: #FFFDF6;    /* unselected option rows */
+  --lw-line: #F0DFAE;       /* card + option borders */
+  --lw-ink: #13243B;        /* primary text */
+  --lw-ink-2: #46546A;      /* secondary text, 7:1 on cream */
+  --lw-blue: #22608F;       /* primary action, selection, links */
+  --lw-blue-soft: #E3ECF5;
+  --lw-sun: #FFB703;        /* main CTA fill (navy text on it) */
+  --lw-brick: #A81E1E;      /* topic icons, wrong answer, legal-basis accordions */
+  --lw-brick-soft: #FBE7E4;
+  --lw-ok: #1C6B44;         /* correct answer (always paired with icon + word) */
+  --lw-ok-soft: #E1F2E8;
+  --lw-warn-ink: #7A4D00;   /* review-pending labels */
+  --lw-warn-soft: #FFF0C7;
+  --lw-scrim: rgba(19,36,59,.48);
+  --lw-radius-card: 1.25em; --lw-radius-pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0F141A; --page-2: #18202A; --page-fg: #E6EBF0; --page-muted: #A3AFBC; --page-line: #2A3542;
+    --page-accent: #8CC0EA; --page-card: #151C24; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0F141A; --page-2: #18202A; --page-fg: #E6EBF0; --page-muted: #A3AFBC; --page-line: #2A3542;
+  --page-accent: #8CC0EA; --page-card: #151C24; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--page-fg); font-family: var(--font-ui); font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--page-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- board chrome ---------- */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--page-2); border-bottom: 1px solid var(--page-line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--page-2); }
+.bar-in { max-width: 1680px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+.brand b { font-size: 18px; letter-spacing: -0.01em; }
+.brand span { color: var(--page-muted); font-size: 13px; }
+.seg { display: inline-flex; background: var(--page); border: 1px solid var(--page-line); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--page-muted); }
+.seg button[aria-pressed="true"] { background: var(--page-card); color: var(--page-fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump a { font-size: 12.5px; font-weight: 600; color: var(--page-muted); text-decoration: none; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--page-line); }
+.jump a:hover { color: var(--page-fg); border-color: var(--page-muted); }
+main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 80px; }
+.wrap { max-width: 1680px; margin: 0 auto; }
+.intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 40px; }
+.intro h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 8px; text-wrap: balance; }
+.intro p { margin: 0 0 10px; color: var(--page-muted); max-width: 62ch; }
+.flag { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; }
+.flag h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 6px; color: var(--page-muted); }
+.flag ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+section.flow { margin-top: 56px; scroll-margin-top: 120px; }
+.flow-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-top: 1px solid var(--page-line); padding-top: 18px; margin-bottom: 20px; }
+.flow-h h2 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+.flow-h code { font-family: var(--font-mono); font-size: 12px; color: var(--page-muted); }
+.flow-h p { flex-basis: 100%; margin: 0; color: var(--page-muted); max-width: 80ch; }
+.frames { display: flex; flex-wrap: wrap; gap: 40px 32px; align-items: flex-start; }
+.frame { width: 390px; max-width: 100%; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 110px; }
+.frame-label { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.fid { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--page-accent); flex: none; }
+.fname { font-weight: 700; font-size: 14.5px; }
+.fnote { font-size: 13px; color: var(--page-muted); margin: 0; }
+.fnote b { color: var(--page-fg); font-weight: 600; }
+.phone-box { width: 100%; }
+.phone { width: 390px; height: 844px; border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 1px var(--page-line), 0 12px 32px rgba(10,20,35,.14); transform-origin: top left; }
+.frame.flash .phone { box-shadow: 0 0 0 4px var(--page-accent), 0 12px 32px rgba(10,20,35,.2); }
+
+/* foundations */
+.found { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.fcard { background: var(--page-card); border: 1px solid var(--page-line); border-radius: 14px; padding: 18px; min-width: 0; }
+.fcard h3 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--page-muted); }
+.sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.sw div { font-size: 12px; }
+.sw i { display: block; height: 44px; border-radius: 8px; border: 1px solid rgba(0,0,0,.08); margin-bottom: 4px; }
+.sw code { font-family: var(--font-mono); font-size: 11px; color: var(--page-muted); display: block; }
+.demo { background: var(--lw-cream); color: var(--lw-ink); border-radius: 12px; padding: 16px; font-size: 18px; display: flex; flex-direction: column; gap: 10px; }
+
+/* prototype mode */
+#proto { display: none; }
+body.mode-proto #board { display: none; }
+body.mode-proto #proto { display: flex; }
+#proto { flex-wrap: wrap; gap: 24px; justify-content: center; align-items: flex-start; }
+.proto-side { flex: 1 1 260px; max-width: 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.proto-side select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--page-line); background: var(--page-card); color: var(--page-fg); font: inherit; }
+.proto-nav { display: flex; gap: 8px; }
+.proto-nav button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--page-line); background: var(--page-card); cursor: pointer; font-weight: 600; }
+.proto-stage { flex: 0 1 390px; max-width: 100%; }
+
+/* ---------- LoLaw app screen ---------- */
+.scr { position: relative; width: 390px; height: 844px; background: var(--lw-cream); color: var(--lw-ink); font-family: var(--font-ui);
+  font-size: 18px; line-height: 1.45; display: flex; flex-direction: column; overflow: hidden; }
+.scr.tx-xl { font-size: 25px; }
+.scr.tx-xl .apphead .small { display: none; }
+.scr * { box-sizing: border-box; }
+.scr .body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 1.4em 1.1em 1.4em; display: flex; flex-direction: column; gap: .85em; }
+.scr .body > * { flex-shrink: 0; }
+.scr .body.center { justify-content: center; }
+.scr h1 { font-size: 1.85em; line-height: 1.1; letter-spacing: -0.025em; margin: 0; font-weight: 800; text-wrap: balance; }
+.scr h2 { font-size: 1.3em; line-height: 1.2; letter-spacing: -0.015em; margin: 0; font-weight: 800; text-wrap: balance; }
+.scr h3 { font-size: 1em; margin: 0; font-weight: 700; }
+.scr p { margin: 0; }
+.scr .sub { color: var(--lw-ink-2); }
+.scr .small { font-size: .78em; }
+.scr .eyebrow { font-size: .72em; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--lw-blue); }
+.scr .eyebrow.muted { color: var(--lw-ink-2); }
+.scr .row { display: flex; gap: .6em; align-items: center; }
+.scr .spacer { flex: 1; }
+.scr .stack { display: flex; flex-direction: column; gap: .6em; }
+.scr .i { width: 1.2em; height: 1.2em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.scr a, .scr .link { color: var(--lw-blue); font-weight: 700; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+.scr [data-go] { cursor: pointer; }
+
+/* buttons */
+.scr .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45em; min-height: 2.75em; padding: .6em 1.2em; border-radius: var(--lw-radius-pill);
+  border: 0; font-weight: 800; font-size: 1em; cursor: pointer; text-align: center; }
+.scr .btn.full { width: 100%; }
+.scr .btn.cta { background: var(--lw-sun); color: var(--lw-ink); min-height: 3.1em; font-size: 1.05em; }
+.scr .btn.soft { background: var(--lw-cream-2); color: var(--lw-ink); font-weight: 700; }
+.scr .btn.blue { background: var(--lw-blue); color: #fff; }
+.scr .btn.ghost { background: transparent; color: var(--lw-blue); box-shadow: inset 0 0 0 2px var(--lw-blue); }
+.scr .btn.danger { background: var(--lw-brick); color: #fff; }
+.scr .btn.sm { min-height: 2.45em; padding: .4em .9em; font-size: .85em; }
+.scr .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.scr .iconbtn { width: 2.75em; height: 2.75em; border-radius: 50%; border: 0; background: var(--lw-paper); display: grid; place-items: center; color: var(--lw-ink); cursor: pointer; flex: none; }
+.scr .footer { padding: .8em 1.1em 1.3em; display: flex; flex-direction: column; gap: .6em; background: linear-gradient(to bottom, rgba(255,247,224,0), var(--lw-cream) 30%); }
+.scr .footer .note { text-align: center; color: var(--lw-ink-2); font-size: .78em; }
+
+/* cards */
+.scr .card { background: var(--lw-paper); border-radius: var(--lw-radius-card); padding: 1em 1.05em; display: flex; flex-direction: column; gap: .5em; box-shadow: 0 0 0 1px var(--lw-line); }
+.scr .card.flat { box-shadow: none; }
+.scr .card.blue { background: var(--lw-blue); color: #fff; box-shadow: none; }
+.scr .card.soft { background: var(--lw-cream-2); box-shadow: none; }
+.scr .card.warn { background: var(--lw-warn-soft); box-shadow: none; color: var(--lw-warn-ink); }
+.scr .card.ok { background: var(--lw-ok-soft); box-shadow: inset 0 0 0 2px var(--lw-ok); }
+.scr .card.bad { background: var(--lw-brick-soft); box-shadow: inset 0 0 0 2px var(--lw-brick); }
+.scr .tile-icon { width: 2.4em; height: 2.4em; border-radius: .7em; background: var(--lw-cream-2); color: var(--lw-brick); display: grid; place-items: center; flex: none; }
+.scr .list-row { display: flex; gap: .8em; align-items: center; background: var(--lw-paper); border-radius: var(--lw-radius-card); padding: .85em 1em; box-shadow: 0 0 0 1px var(--lw-line); }
+.scr .list-row .t { font-weight: 700; line-height: 1.25; }
+.scr .list-row .m { font-size: .78em; color: var(--lw-ink-2); }
+.scr .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; }
+.scr .tile { background: var(--lw-paper); border-radius: var(--lw-radius-card); padding: .85em; display: flex; flex-direction: column; gap: .7em; box-shadow: 0 0 0 1px var(--lw-line); min-height: 6.2em; justify-content: space-between; }
+.scr .tile .t { font-weight: 700; font-size: .92em; line-height: 1.2; }
+
+/* chips + badges */
+.scr .chips { display: flex; flex-wrap: wrap; gap: .45em; }
+.scr .chip { display: inline-flex; align-items: center; gap: .35em; padding: .45em .85em; border-radius: var(--lw-radius-pill); background: var(--lw-paper); box-shadow: inset 0 0 0 1.5px var(--lw-line); font-weight: 600; font-size: .85em; min-height: 2.5em; cursor: pointer; border: 0; }
+.scr .chip.sel { background: var(--lw-blue); color: #fff; box-shadow: none; }
+.scr .chip.src { background: var(--lw-paper); color: var(--lw-blue); box-shadow: inset 0 0 0 1.5px var(--lw-blue); min-height: 2.3em; font-size: .78em; font-weight: 700; }
+.scr .badge { display: inline-flex; align-items: center; gap: .3em; font-size: .7em; font-weight: 700; padding: .25em .6em; border-radius: var(--lw-radius-pill); background: var(--lw-warn-soft); color: var(--lw-warn-ink); white-space: nowrap; }
+.scr .badge.ai { background: var(--lw-blue-soft); color: var(--lw-blue); }
+.scr .badge.ok { background: var(--lw-ok-soft); color: var(--lw-ok); }
+.scr .badge.plain { background: var(--lw-cream-2); color: var(--lw-ink); }
+.scr .badge .i { width: 1.1em; height: 1.1em; }
+
+/* options */
+.scr .opt { display: flex; gap: .75em; align-items: center; padding: .85em 1em; border-radius: 1em; background: var(--lw-paper-2); box-shadow: inset 0 0 0 2px var(--lw-line); font-weight: 650; line-height: 1.25; width: 100%; text-align: left; border: 0; cursor: pointer; }
+.scr .opt .mk { width: 1.45em; height: 1.45em; border-radius: 50%; box-shadow: inset 0 0 0 2px #B49A6A; flex: none; display: grid; place-items: center; color: #fff; }
+.scr .opt.multi .mk { border-radius: .4em; }
+.scr .opt .mk .i { width: .95em; height: .95em; stroke-width: 3; }
+.scr .opt.sel { background: var(--lw-blue-soft); box-shadow: inset 0 0 0 2.5px var(--lw-blue); }
+.scr .opt.sel .mk { background: var(--lw-blue); box-shadow: none; }
+.scr .opt.ok { background: var(--lw-ok-soft); box-shadow: inset 0 0 0 2.5px var(--lw-ok); }
+.scr .opt.ok .mk { background: var(--lw-ok); box-shadow: none; }
+.scr .opt.bad { background: var(--lw-brick-soft); box-shadow: inset 0 0 0 2.5px var(--lw-brick); }
+.scr .opt.bad .mk { background: var(--lw-brick); box-shadow: none; }
+.scr .opt.dim { opacity: .6; }
+.scr .opt .tag { margin-left: auto; font-size: .7em; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.scr .opt.ok .tag { color: var(--lw-ok); } .scr .opt.bad .tag { color: var(--lw-brick); }
+
+/* top bars */
+.scr .top { display: flex; align-items: center; gap: .8em; }
+.scr .prog { flex: 1; display: flex; flex-direction: column; gap: .35em; }
+.scr .prog .lbl { font-size: .72em; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--lw-ink-2); }
+.scr .track { height: .45em; border-radius: 1em; background: var(--lw-cream-2); overflow: hidden; }
+.scr .track i { display: block; height: 100%; background: var(--lw-blue); border-radius: 1em; }
+.scr .apphead { display: flex; align-items: center; gap: .6em; padding: .9em 1.1em .5em; }
+.scr .apphead .ttl { font-weight: 800; font-size: 1.05em; }
+
+/* Lolo + conversation */
+.scr .lolo { display: flex; gap: .6em; align-items: flex-start; }
+.scr .lolo-av { width: 2.6em; height: 2.6em; flex: none; }
+.scr .lolo-main { display: flex; flex-direction: column; gap: .3em; min-width: 0; flex: 1; }
+.scr .who { font-size: .72em; font-weight: 700; color: var(--lw-ink-2); display: flex; align-items: center; gap: .4em; }
+.scr .bubble { background: var(--lw-paper); border-radius: .3em 1.2em 1.2em 1.2em; padding: .8em .95em; box-shadow: 0 0 0 1px var(--lw-line); display: flex; flex-direction: column; gap: .55em; }
+.scr .me { align-self: flex-end; max-width: 85%; display: flex; flex-direction: column; align-items: flex-end; gap: .3em; }
+.scr .me .bubble { background: var(--lw-blue); color: #fff; border-radius: 1.2em .3em 1.2em 1.2em; box-shadow: none; }
+.scr .facts { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; }
+.scr .fact { font-size: .74em; font-weight: 700; background: var(--lw-cream-2); border-radius: 999px; padding: .25em .65em; }
+
+/* five-part answer */
+.scr .ans { background: var(--lw-paper); border-radius: var(--lw-radius-card); box-shadow: 0 0 0 1px var(--lw-line); overflow: hidden; }
+.scr .ans section { padding: .85em 1em; border-top: 1px solid var(--lw-line); display: flex; flex-direction: column; gap: .4em; }
+.scr .ans section:first-child { border-top: 0; }
+.scr .ans .k { font-size: .7em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--lw-blue); display: flex; align-items: center; gap: .4em; }
+.scr .ans .short { font-size: 1.12em; font-weight: 800; line-height: 1.3; }
+.scr .ans ol, .scr .ans ul { margin: 0; padding-left: 1.2em; display: grid; gap: .35em; }
+.scr .ans .hl { background: var(--lw-warn-soft); }
+.scr .actions { display: flex; flex-wrap: wrap; gap: .45em; }
+
+/* accordion */
+.scr .acc { border-radius: var(--lw-radius-card); background: var(--lw-brick); color: #fff; overflow: hidden; }
+.scr .acc > .acc-h { display: flex; align-items: center; justify-content: space-between; padding: .8em 1.05em; font-weight: 800; }
+.scr .acc > .acc-b { background: var(--lw-paper); color: var(--lw-ink); margin: 0 .55em .55em; border-radius: 1em; padding: .85em; display: flex; flex-direction: column; gap: .5em; font-size: .9em; }
+
+/* composer */
+.scr .composer { display: flex; align-items: flex-end; gap: .5em; padding: .7em .9em 1em; background: var(--lw-paper); box-shadow: 0 -1px 0 var(--lw-line); }
+.scr .field { flex: 1; min-height: 2.9em; border-radius: 1.45em; background: var(--lw-cream); box-shadow: inset 0 0 0 1.5px var(--lw-line); padding: .7em 1em; color: var(--lw-ink-2); font-size: .95em; line-height: 1.35; }
+.scr .field.filled { color: var(--lw-ink); }
+.scr .field.focus { box-shadow: inset 0 0 0 2.5px var(--lw-blue); background: #fff; color: var(--lw-ink); }
+.scr .mic { width: 2.9em; height: 2.9em; border-radius: 50%; background: var(--lw-sun); border: 0; display: grid; place-items: center; color: var(--lw-ink); flex: none; cursor: pointer; }
+.scr .mic.big { width: 5.4em; height: 5.4em; }
+.scr .mic.big .i { width: 2em; height: 2em; }
+.scr .mic.live { background: var(--lw-brick); color: #fff; box-shadow: 0 0 0 .7em rgba(168,30,30,.16), 0 0 0 1.5em rgba(168,30,30,.08); }
+.scr .mic.off { background: var(--lw-cream-2); color: var(--lw-ink-2); }
+.scr .sendbtn { width: 2.9em; height: 2.9em; border-radius: 50%; background: var(--lw-blue); color: #fff; border: 0; display: grid; place-items: center; flex: none; cursor: pointer; }
+.scr .sendbtn.off { background: var(--lw-cream-2); color: var(--lw-ink-2); }
+.scr .wave { display: flex; gap: .22em; align-items: center; height: 2.4em; justify-content: center; }
+.scr .wave i { width: .3em; border-radius: 1em; background: var(--lw-brick); }
+
+/* tab bar */
+.scr .tabbar { margin: 0 .8em .9em; background: var(--lw-paper); border-radius: 2em; box-shadow: 0 0 0 1px var(--lw-line), 0 6px 18px rgba(19,36,59,.10); display: grid; grid-template-columns: repeat(4, 1fr); padding: .35em; gap: .2em; }
+.scr .tab { display: flex; flex-direction: column; align-items: center; gap: .1em; padding: .45em 0 .4em; border-radius: 1.6em; font-size: .72em; font-weight: 700; color: var(--lw-ink-2); border: 0; background: none; cursor: pointer; }
+.scr .tab .i { width: 1.7em; height: 1.7em; }
+.scr .tab.on { background: var(--lw-blue); color: #fff; }
+
+/* banners, sheets, toasts, player */
+.scr .banner { display: flex; gap: .6em; align-items: flex-start; padding: .7em .9em; border-radius: 1em; font-size: .85em; font-weight: 600; }
+.scr .banner.warn { background: var(--lw-warn-soft); color: var(--lw-warn-ink); }
+.scr .banner.info { background: var(--lw-blue-soft); color: var(--lw-blue); }
+.scr .banner.dark { background: var(--lw-ink); color: #fff; }
+.scr .scrim { position: absolute; inset: 0; background: var(--lw-scrim); z-index: 5; }
+.scr .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--lw-paper); border-radius: 1.6em 1.6em 0 0; padding: .6em 1.2em 1.4em; display: flex; flex-direction: column; gap: .75em; max-height: 86%; overflow-y: auto; }
+.scr .grab { width: 3em; height: .3em; border-radius: 1em; background: var(--lw-line); align-self: center; margin-bottom: .2em; }
+.scr .toast { position: absolute; left: 1em; right: 1em; bottom: 6.6em; z-index: 6; }
+.scr .player { display: flex; align-items: center; gap: .7em; background: var(--lw-ink); color: #fff; border-radius: 1.2em; padding: .6em .7em .6em 1em; margin: 0 .8em .6em; }
+.scr .player .iconbtn { background: rgba(255,255,255,.14); color: #fff; width: 2.5em; height: 2.5em; }
+.scr .player .meta { flex: 1; min-width: 0; font-size: .78em; }
+.scr .player .bar2 { height: .3em; background: rgba(255,255,255,.2); border-radius: 1em; margin-top: .35em; overflow: hidden; }
+.scr .player .bar2 i { display: block; height: 100%; width: 38%; background: var(--lw-sun); }
+.scr .toggle { width: 3.2em; height: 1.9em; border-radius: 1em; background: #D9CFB0; position: relative; flex: none; }
+.scr .toggle::after { content: ""; position: absolute; top: .2em; left: .2em; width: 1.5em; height: 1.5em; border-radius: 50%; background: #fff; }
+.scr .toggle.on { background: var(--lw-blue); }
+.scr .toggle.on::after { left: 1.5em; }
+.scr .segc { display: flex; background: var(--lw-cream-2); border-radius: 1em; padding: .25em; gap: .2em; }
+.scr .segc span { flex: 1; text-align: center; padding: .55em .3em; border-radius: .8em; font-weight: 700; font-size: .88em; }
+.scr .segc span.on { background: var(--lw-paper); box-shadow: 0 1px 3px rgba(19,36,59,.15); }
+.scr .setrow { display: flex; align-items: center; gap: .8em; padding: .75em 0; border-top: 1px solid var(--lw-line); }
+.scr .setrow:first-child { border-top: 0; }
+.scr .setrow .t { flex: 1; font-weight: 600; line-height: 1.25; }
+.scr .setrow .m { font-size: .75em; color: var(--lw-ink-2); font-weight: 500; display: block; }
+.scr .skel { background: linear-gradient(90deg, var(--lw-cream-2), #fff4d6, var(--lw-cream-2)); background-size: 200% 100%; border-radius: .5em; height: .9em; animation: sh 1.4s linear infinite; }
+@keyframes sh { to { background-position: -200% 0; } }
+.scr .spin { width: 1.2em; height: 1.2em; border-radius: 50%; border: .2em solid var(--lw-blue-soft); border-top-color: var(--lw-blue); animation: rot 1s linear infinite; flex: none; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.scr .steps { display: grid; gap: .45em; font-size: .85em; }
+.scr .steps div { display: flex; gap: .5em; align-items: center; }
+.scr .done { color: var(--lw-ok); }
+.scr .scene { border-radius: var(--lw-radius-card); background: #EADFC6; height: 9.5em; position: relative; overflow: hidden; display: grid; place-items: center; color: var(--lw-ink-2); font-size: .78em; font-weight: 700; }
+.scr .excerpt { background: var(--lw-cream); border-radius: .8em; padding: .8em .9em; font-family: Georgia, "Times New Roman", serif; font-size: .92em; line-height: 1.55; }
+.scr .mock-tag { font-family: var(--font-ui); font-size: .68em; font-weight: 800; color: var(--lw-brick); letter-spacing: .04em; text-transform: uppercase; }
+.scr .disclaim { display: flex; gap: .5em; align-items: flex-start; font-size: .76em; color: var(--lw-ink-2); }
+.scr img.apo { display: block; }
+.scr .wordmark { font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+.scr .wordmark em { font-style: normal; color: var(--lw-blue); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><b>LoLaw MVP mockups</b><span id="count"></span></div>
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" id="m-board" aria-pressed="true">Board</button>
+      <button type="button" id="m-proto" aria-pressed="false">Prototype</button>
+    </div>
+    <nav class="jump" id="jump" aria-label="Flows"></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="board">
+    <div class="intro">
+      <div>
+        <h1>Every screen and state for the LoLaw MVP</h1>
+        <p>LoLaw (said "Lolo") helps Filipino high school and college students learn their rights by practising real situations and asking by voice or text. Lolo is an AI guide, not a lawyer. These frames are the reference for the build. Tap any button in a frame to jump to the screen it leads to, or switch to Prototype to tap through one phone.</p>
+        <p>Built from the team's Figma (Welcome, Personalization, Home, Learn 1–5), the project brief, and the earlier UX and AI specs. Legal text shown here is mockup copy, not verified excerpts.</p>
+      </div>
+      <div class="flag">
+        <h2>Design decisions to confirm</h2>
+        <ul>
+          <li><b>Mascot:</b> Lolo is an elder AI-guide avatar; the team's salakot kid is the student (apo). The Lolo avatar here is a placeholder for the illustrator.</li>
+          <li><b>No accounts:</b> removed "Have an account? Log in" from the Figma welcome screen.</li>
+          <li><b>One typeface:</b> Inter everywhere (the Figma Learn frames used a second font).</li>
+          <li><b>Correct vs selected:</b> the Figma used blue for both. Correct is now green with a check and the word "Correct", so it never relies on color alone.</li>
+          <li><b>Topic counts</b> ("5 situations") are placeholders until content is curated.</li>
+        </ul>
+      </div>
+    </div>
+    <div id="flows"></div>
+  </div>
+
+  <div class="wrap" id="proto">
+    <div class="proto-side">
+      <label for="proto-pick" class="fname">Screen</label>
+      <select id="proto-pick"></select>
+      <div class="proto-nav"><button type="button" id="p-prev">Previous</button><button type="button" id="p-next">Next</button></div>
+      <p class="fnote" id="p-note"></p>
+      <p class="fnote">Tap buttons, chips and tabs inside the phone to move between screens. Screens without a link are static states.</p>
+    </div>
+    <div class="proto-stage"><div class="phone-box"><div class="phone" id="proto-phone"></div></div></div>
+  </div>
+</main>
+
+<script>
+(function () {
+"use strict";
+const APO_THINK = "data:image/webp;base64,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";
+const APO_WORRY = "data:image/webp;base64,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";
+
+/* ---------- icons ---------- */
+const P = {
+  home: '<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9.5 21v-6h5v6"/>',
+  book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  down: '<path d="M5 9l7 7 7-7"/>',
+  up: '<path d="M5 15l7-7 7 7"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  micoff: '<path d="M3 3l18 18"/><path d="M9 9v2a3 3 0 0 0 5 2.2M15 10V6a3 3 0 0 0-5.8-1"/><path d="M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.5 2.5M12 18v3"/>',
+  send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+  speaker: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  pause: '<path d="M8 5v14M16 5v14"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  school: '<rect x="6" y="3.5" width="12" height="17" rx="2"/>',
+  bus: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 17v3M16 17v3M8.5 14h.01M15.5 14h.01"/>',
+  house: '<path d="M4 11 12 4l8 7v9H4z"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  wifioff: '<path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M14 10.3A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.5-2.8M10.5 5.6A15 15 0 0 1 22 9.5M12 20h.01"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  text: '<path d="M4 7V5h10v2M9 5v14M7 19h4M14 12v-1h6v1M17 11v8M15.5 19h3"/>',
+  alert: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+  keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+  simple: '<path d="M4 6h16M4 12h10M4 18h6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  hand: '<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.5-1.6L7 14"/>',
+  play: '<path d="M7 4l13 8-13 8z"/>',
+  quote: '<path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/>'
+};
+const I = (n, extra) => '<svg class="i' + (extra ? ' ' + extra : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[n] || '') + '</svg>';
+
+/* ---------- Lolo avatar (placeholder art for the illustrator) ---------- */
+const LOLO = '<svg class="lolo-av" viewBox="0 0 64 64" role="img" aria-label="Lolo, AI guide">' +
+  '<circle cx="32" cy="32" r="32" fill="#FBEBBE"/>' +
+  '<path d="M14 40c0-10 8-17 18-17s18 7 18 17v6c0 9-8 15-18 15s-18-6-18-15z" fill="#C98A5B"/>' +
+  '<circle cx="14.5" cy="41" r="4" fill="#B97A4C"/><circle cx="49.5" cy="41" r="4" fill="#B97A4C"/>' +
+  '<path d="M14 36c1-4 3-6 5-7l-1 9zM50 36c-1-4-3-6-5-7l1 9z" fill="#F4F1EA"/>' +
+  '<path d="M4 29 32 7l28 22z" fill="#D2A86B"/><path d="M32 7 18 29M32 7l14 22M32 7v22M11 23.5h42" stroke="#A9814C" stroke-width="1.2" fill="none"/>' +
+  '<ellipse cx="32" cy="29.5" rx="29" ry="3.6" fill="#B08650"/>' +
+  '<path d="M21.5 33.5h7M35.5 33.5h7" stroke="#F4F1EA" stroke-width="2.4" stroke-linecap="round"/>' +
+  '<circle cx="25.5" cy="40" r="5" fill="#FFF" fill-opacity=".35" stroke="#13243B" stroke-width="1.8"/><circle cx="38.5" cy="40" r="5" fill="#FFF" fill-opacity=".35" stroke="#13243B" stroke-width="1.8"/>' +
+  '<path d="M30.5 40h3" stroke="#13243B" stroke-width="1.8"/>' +
+  '<circle cx="25.5" cy="40.5" r="1.6" fill="#13243B"/><circle cx="38.5" cy="40.5" r="1.6" fill="#13243B"/>' +
+  '<path d="M23 49c3-3 6-3 9-1 3-2 6-2 9 1-3 1.5-6 1.2-9-.3-3 1.5-6 1.8-9 .3z" fill="#F4F1EA"/>' +
+  '<path d="M28 53.5c2.5 1.5 5.5 1.5 8 0" stroke="#7A3E22" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+  '</svg>';
+const loloBig = (px) => LOLO.replace('class="lolo-av"', 'class="lolo-av" style="width:' + px + ';height:' + px + '"');
+
+/* ---------- shared fragments ---------- */
+const go = (id) => ' data-go="' + id + '"';
+const tabbar = (on, fil) => {
+  const t = fil ? ['Simula', 'Matuto', 'Magtanong', 'Sanggunian'] : ['Home', 'Learn', 'Ask', 'Sources'];
+  const ic = ['home', 'book', 'chat', 'bookmark'];
+  const dest = ['H-01', 'L-01', 'A-01', 'S-01'];
+  return '<nav class="tabbar" aria-label="Main">' + t.map((x, i) =>
+    '<button class="tab' + (on === i ? ' on' : '') + '"' + go(dest[i]) + (on === i ? ' aria-current="page"' : '') + '>' + I(ic[i]) + x + '</button>').join('') + '</nav>';
+};
+const back = (to, label) => '<button class="iconbtn" aria-label="' + (label || 'Back') + '"' + (to ? go(to) : '') + '>' + I('back') + '</button>';
+const progTop = (to, lbl, pct) => '<div class="top">' + back(to) + '<div class="prog"><div class="lbl">' + lbl + '</div><div class="track"><i style="width:' + pct + '%"></i></div></div></div>';
+const who = (extra) => '<div class="who">Lolo <span class="badge ai">' + I('spark') + 'AI guide</span>' + (extra || '') + '</div>';
+const lolo = (inner, extra) => '<div class="lolo">' + LOLO + '<div class="lolo-main">' + who(extra) + '<div class="bubble">' + inner + '</div></div></div>';
+const me = (text, voice) => '<div class="me"><div class="who">You' + (voice ? ' · ' + I('mic') + ' voice, edited before sending' : '') + '</div><div class="bubble">' + text + '</div></div>';
+const review = '<span class="badge">' + I('info') + 'Legal review pending</span>';
+const checked = '<span class="badge ok">' + I('check') + 'Source checked Nov 9, 2026</span>';
+const disclaim = '<div class="disclaim">' + I('info') + '<span>Lolo is an AI guide, not a lawyer. This is legal information, not legal advice.</span></div>';
+const composer = (opts) => {
+  opts = opts || {};
+  const micCls = opts.micOff ? 'mic off' : 'mic';
+  return '<div class="composer">' +
+    '<button class="' + micCls + '" aria-label="Ask by voice"' + (opts.micGo ? go(opts.micGo) : '') + '>' + I(opts.micOff ? 'micoff' : 'mic') + '</button>' +
+    '<div class="field' + (opts.cls ? ' ' + opts.cls : '') + '" role="textbox" aria-label="Type your question">' + (opts.text || 'Type your question…') + '</div>' +
+    '<button class="sendbtn' + (opts.sendOff ? ' off' : '') + '" aria-label="Send"' + (opts.sendGo ? go(opts.sendGo) : '') + '>' + I('send') + '</button></div>';
+};
+const askHead = (extra) => '<div class="apphead">' + LOLO.replace('class="lolo-av"', 'class="lolo-av" style="width:2.2em;height:2.2em"') +
+  '<div><div class="ttl">Ask Lolo</div><div class="small sub">AI guide · answers from checked sources</div></div><span class="spacer"></span>' +
+  (extra || '<button class="chip"' + go('A-20') + '>' + I('plus') + 'New</button>') + '</div>';
+const opt = (text, state, multi, tag) => {
+  const mk = state === 'sel' || state === 'ok' ? I('check') : state === 'bad' ? I('x') : '';
+  return '<button class="opt' + (multi ? ' multi' : '') + (state ? ' ' + state : '') + '"><span class="mk">' + mk + '</span><span>' + text + '</span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</button>';
+};
+const helpers = (simpleOn) => '<div class="grid2"><button class="btn soft"' + go('L-15') + '>' + I('speaker') + 'Read aloud</button><button class="btn soft' + (simpleOn ? ' blue' : '') + '"' + go('L-14') + '>' + I('simple') + 'Say it simply</button></div>';
+const apo = (src, w, extra) => '<img class="apo" src="' + src + '" alt="" style="width:' + w + ';' + (extra || '') + '">';
+
+/* five-part answer for the fare example */
+const fareAnswer = (o) => {
+  o = o || {};
+  const simple = o.simple;
+  return '<div class="ans">' +
+  '<section' + (o.hl === 0 ? ' class="hl"' : '') + '><div class="k">Short answer</div><div class="short">' +
+    (simple ? 'Yes. Saturday doesn’t matter. Being enrolled does.' : 'Yes. If you’re enrolled, the student fare discount still applies on a Saturday.') + '</div>' +
+    (simple ? '' : '<p class="small sub">As long as you show valid proof and you’re riding public transport.</p>') + '</section>' +
+  '<section' + (o.hl === 1 ? ' class="hl"' : '') + '><div class="k">Why</div><p>' +
+    (simple ? 'The discount lasts the whole time you’re enrolled, weekends too. It’s for public rides, so a private shuttle might not count.'
+            : 'The law gives the discount for as long as you’re enrolled, including weekends and holidays. It covers public transport, so a private or contracted shuttle may not be included. That’s why I asked what you’re riding.') + '</p></section>' +
+  '<section><div class="k">Legal basis</div><p class="small">Student Fare Discount Act (Republic Act 11314)</p><div class="chips">' +
+    ['§3', '§4', '§5', '§9(a)'].map(s => '<button class="chip src"' + go('A-13') + '>' + I('doc') + 'RA 11314 ' + s + '</button>').join('') +
+    '</div><div class="row" style="flex-wrap:wrap;gap:.35em">' + checked + review + '</div></section>' +
+  '<section><div class="k">What you can do</div><ol>' +
+    '<li>Show your school ID or proof of enrollment to the driver or conductor. Don’t upload your ID to LoLaw.</li>' +
+    '<li>Ask politely for the discount and mention that it covers weekends.</li>' +
+    '<li>If you’re still refused, you can report it to the LTFRB. Note the route, plate number, date and time.</li></ol></section>' +
+  '<section><div class="k">Learn more</div><button class="list-row" style="box-shadow:none;background:var(--lw-cream);padding:.6em .8em"' + go('L-02') + '><span class="tile-icon">' + I('bus') + '</span><span style="flex:1;text-align:left"><span class="t" style="display:block">Getting around: student fare</span><span class="m">Practice · 3 situations</span></span>' + I('chev') + '</button></section>' +
+  '</div>';
+};
+
+/* ---------- screens ---------- */
+const FLOWS = [
+ { id: 'onboarding', title: 'First run', code: 'O-', desc: 'Shown once on a new device. No account, no sign-in. Settings are stored on the device and can be changed later.', screens: [
+  { id: 'O-01', name: 'Welcome', note: '<b>Default.</b> Replaces the Figma welcome. No "Log in" because LoLaw has no accounts.',
+    html: '<div class="body" style="gap:1.2em;padding-top:3em">' +
+      '<div class="wordmark" style="font-size:3.4em">Lo<em>Law</em></div><p class="sub" style="font-size:1.1em;margin-top:-.4em">Said “Lolo”. Know your rights. Learn by doing.</p>' +
+      '<div style="position:relative;height:23em;margin-top:.5em">' +
+        '<div style="position:absolute;left:0;top:1.5em;width:15em;height:15em;border-radius:50%;background:var(--lw-cream-2)"></div>' +
+        '<div style="position:absolute;left:.6em;top:2.6em">' + loloBig('7.5em') + '</div>' +
+        '<div class="bubble" style="position:absolute;left:8.6em;top:2em;max-width:10em;font-size:.85em;font-weight:600">Kumusta! I’m Lolo, your AI guide.</div>' +
+        '<div style="position:absolute;right:-.6em;bottom:0">' + apo(APO_THINK, '11.5em') + '</div></div>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('O-02') + '>Get started</button><p class="note">No account needed. Free for students.</p></div>' },
+  { id: 'O-02', name: 'Meet Lolo', note: 'Sets expectations before first use: AI, sources, limits. This is the screen that keeps "Lolo" from reading as a lawyer.',
+    html: '<div class="body">' + progTop('O-01', 'Step 1 of 3', 33) +
+      '<div class="row" style="gap:.9em;margin-top:.6em">' + loloBig('4.6em') + '<div><h1 style="font-size:1.6em">Meet Lolo</h1><p class="sub">Your AI guide to everyday rights.</p></div></div>' +
+      '<div class="card stack">' +
+        '<div class="row" style="align-items:flex-start"><span class="tile-icon">' + I('simple') + '</span><div><h3>Explains in plain words</h3><p class="small sub">Filipino, English or Taglish, at your reading level.</p></div></div>' +
+        '<div class="row" style="align-items:flex-start"><span class="tile-icon">' + I('doc') + '</span><div><h3>Shows the exact law</h3><p class="small sub">Every answer links to the source text it used.</p></div></div>' +
+        '<div class="row" style="align-items:flex-start"><span class="tile-icon">' + I('spark') + '</span><div><h3>Is an AI, not a lawyer</h3><p class="small sub">Lolo gives legal information, not legal advice. For serious problems, Lolo points you to people who can help.</p></div></div>' +
+      '</div><div class="card warn small"><b>Prototype.</b> Lessons and sources are checked by our team. Review by a Philippine lawyer is still pending.</div>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('O-03') + '>Continue</button></div>' },
+  { id: 'O-03', name: 'Make it fit you', note: 'From the Figma, plus a text-size control. Defaults: High school, Taglish, Read aloud on, simpler off, text Standard.',
+    html: '<div class="body">' + progTop('O-02', 'Step 2 of 3', 66) +
+      '<div class="row" style="align-items:flex-end"><div style="flex:1"><h1>Make it fit you</h1><p class="sub" style="margin-top:.3em">You can change these any time in Settings.</p></div>' + apo(APO_THINK, '5.2em') + '</div>' +
+      '<div class="card" style="gap:.7em"><h3>Reading level</h3><div class="segc"><span class="on">High school</span><span>College</span></div>' +
+      '<h3>Language</h3><div class="segc"><span>Filipino</span><span>English</span><span class="on">Taglish</span></div>' +
+      '<h3>Text size</h3><div class="segc"><span class="on">Standard</span><span>Large</span><span>Largest</span></div>' +
+      '<div class="setrow" style="border-top:1px solid var(--lw-line)"><span class="t">Read aloud<span class="m">Lolo reads lessons and answers when you tap the speaker</span></span><span class="toggle on"></span></div>' +
+      '<div class="setrow"><span class="t">Explain it more simply<span class="m">Shorter sentences, everyday words</span></span><span class="toggle"></span></div></div>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('O-04') + '>Continue</button></div>' },
+  { id: 'O-04', name: 'Your privacy', note: 'Required before first use. "Save progress on this device" is <b>off by default</b> (shared phones).',
+    html: '<div class="body">' + progTop('O-03', 'Step 3 of 3', 100) +
+      '<h1>Your privacy</h1><p class="sub">LoLaw is built so you don’t have to share who you are.</p>' +
+      '<div class="card stack small" style="font-size:.95em">' +
+        '<div class="row" style="align-items:flex-start">' + I('user') + '<span><b>No account.</b> We never ask for your name, school or ID.</span></div>' +
+        '<div class="row" style="align-items:flex-start">' + I('chat') + '<span><b>Questions aren’t saved.</b> A conversation disappears when you close it.</span></div>' +
+        '<div class="row" style="align-items:flex-start">' + I('mic') + '<span><b>Voice is turned into text</b> by a speech service, then the recording is dropped. You check the text before it is sent.</span></div>' +
+        '<div class="row" style="align-items:flex-start">' + I('spark') + '<span><b>Questions go to an AI service</b> to write the answer. Leave out names, addresses and ID numbers.</span></div></div>' +
+      '<div class="card"><div class="setrow" style="padding:0"><span class="t">Save my progress on this device<span class="m">Only which lessons you finished. Turn off on a shared phone.</span></span><span class="toggle"></span></div></div>' +
+      '<button class="link small" style="align-self:flex-start"' + go('ST-03') + '>Read the full privacy notice</button>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('H-01') + '>I understand</button></div>' }
+ ]},
+ { id: 'home', title: 'Home', code: 'H-', desc: 'Two jobs: start today’s practice, or ask. Settings live behind the gear. No streaks or leaderboards.', screens: [
+  { id: 'H-01', name: 'Home, first visit', note: '<b>Default</b> after onboarding. From the Figma, with Lolo labelled as AI and a fifth topic for the fare example.',
+    html: '<div class="body">' +
+      '<div class="row"><div class="wordmark" style="font-size:2.1em">Lo<em>Law</em></div><span class="spacer"></span><button class="iconbtn" aria-label="Settings"' + go('ST-01') + '>' + I('gear') + '</button></div>' +
+      '<p class="sub" style="margin-top:-.5em">Know your rights. Learn by doing.</p>' +
+      '<div class="card blue" style="padding:1.15em;position:relative;overflow:hidden;min-height:11em">' +
+        '<div style="position:absolute;right:-2.5em;top:-1.5em;width:10em;height:10em;border-radius:50%;background:var(--lw-sun)"></div>' +
+        '<div style="position:absolute;right:-.3em;bottom:-.4em">' + apo(APO_THINK, '6.4em') + '</div>' +
+        '<div class="eyebrow" style="color:var(--lw-sun)">Today’s practice</div><h2 style="color:#fff;max-width:8.5em">Which facts matter?</h2>' +
+        '<p class="small" style="max-width:12.5em;opacity:.92">3 short situations. Pick what counts, then see why.</p>' +
+        '<button class="btn cta sm" style="align-self:flex-start;margin-top:.3em"' + go('L-04') + '>Start ' + I('chev') + '</button></div>' +
+      '<div class="row"><span class="eyebrow muted">Explore topics</span><span class="spacer"></span><button class="link small"' + go('L-01') + '>See all</button></div>' +
+      '<div class="grid2">' +
+        [['school', 'Rights at school'], ['shield', 'Talking with authorities'], ['lock', 'Online and privacy'], ['bus', 'Getting around']].map((t, i) =>
+          '<button class="tile"' + go(i === 3 ? 'L-02' : 'L-01') + ' style="border:0;text-align:left;cursor:pointer"><span class="tile-icon">' + I(t[0]) + '</span><span class="t">' + t[1] + '</span></button>').join('') + '</div>' +
+      '<button class="list-row" style="border:0;text-align:left;cursor:pointer"' + go('A-01') + '>' + LOLO + '<span style="flex:1"><span class="t" style="display:block">Not sure what applies?</span><span class="m">Ask Lolo. Lolo checks the facts first.</span></span>' + I('chev') + '</button>' +
+      '</div>' + tabbar(0) },
+  { id: 'H-02', name: 'Home, returning', note: 'Only when "Save progress on this device" is on. Shows where you stopped; no streak counters.',
+    html: '<div class="body">' +
+      '<div class="row"><div class="wordmark" style="font-size:2.1em">Lo<em>Law</em></div><span class="spacer"></span><button class="iconbtn" aria-label="Settings"' + go('ST-01') + '>' + I('gear') + '</button></div>' +
+      '<p class="sub" style="margin-top:-.5em">Welcome back.</p>' +
+      '<div class="card"><div class="eyebrow">Continue</div><div class="row"><span class="tile-icon">' + I('bus') + '</span><div style="flex:1"><h3>Getting around: student fare</h3><p class="small sub">Situation 2 of 3</p></div></div><div class="track"><i style="width:66%"></i></div><button class="btn cta sm" style="align-self:flex-start"' + go('L-07') + '>Keep going</button></div>' +
+      '<div class="card blue" style="padding:1em"><div class="eyebrow" style="color:var(--lw-sun)">Today’s practice</div><h2 style="color:#fff">What can Ben do?</h2><button class="btn cta sm" style="align-self:flex-start"' + go('L-05') + '>Start ' + I('chev') + '</button></div>' +
+      '<div class="row"><span class="eyebrow muted">Your topics</span><span class="spacer"></span><span class="badge plain">' + I('lock') + 'Saved on this device</span></div>' +
+      '<div class="list-row"><span class="tile-icon">' + I('school') + '</span><span style="flex:1"><span class="t" style="display:block">Rights at school</span><span class="m">2 of 5 situations done</span></span>' + I('chev') + '</div>' +
+      '<div class="list-row"><span class="tile-icon">' + I('shield') + '</span><span style="flex:1"><span class="t" style="display:block">Talking with authorities</span><span class="m">Not started</span></span>' + I('chev') + '</div>' +
+      '</div>' + tabbar(0) },
+  { id: 'H-03', name: 'Home, offline', note: 'Lessons already opened keep working. Ask needs internet, so its entry point says so instead of failing later.',
+    html: '<div class="body">' +
+      '<div class="banner dark">' + I('wifioff') + '<span>You’re offline. Lessons you’ve opened still work. Ask needs internet.</span></div>' +
+      '<div class="row"><div class="wordmark" style="font-size:2.1em">Lo<em>Law</em></div><span class="spacer"></span><button class="iconbtn" aria-label="Settings">' + I('gear') + '</button></div>' +
+      '<div class="card blue" style="padding:1.1em"><div class="eyebrow" style="color:var(--lw-sun)">Today’s practice</div><h2 style="color:#fff">Which facts matter?</h2><p class="small" style="opacity:.92">Available offline</p><button class="btn cta sm" style="align-self:flex-start"' + go('L-04') + '>Start ' + I('chev') + '</button></div>' +
+      '<div class="grid2">' + [['school', 'Rights at school', 'Available offline'], ['shield', 'Talking with authorities', 'Needs internet'], ['lock', 'Online and privacy', 'Needs internet'], ['bus', 'Getting around', 'Available offline']].map(t =>
+          '<div class="tile"' + (t[2] === 'Needs internet' ? ' style="opacity:.6"' : '') + '><span class="tile-icon">' + I(t[0]) + '</span><span><span class="t" style="display:block">' + t[1] + '</span><span class="small sub">' + t[2] + '</span></span></div>').join('') + '</div>' +
+      '<div class="list-row" style="opacity:.6">' + LOLO + '<span style="flex:1"><span class="t" style="display:block">Ask Lolo</span><span class="m">Connect to the internet to ask</span></span></div>' +
+      '</div>' + tabbar(0) },
+  { id: 'H-04', name: 'Home in Filipino', note: 'Language set to Filipino. <b>Draft copy:</b> needs review by a native speaker before use. Taglish keeps English UI labels.',
+    html: '<div class="body">' +
+      '<div class="row"><div class="wordmark" style="font-size:2.1em">Lo<em>Law</em></div><span class="spacer"></span><button class="iconbtn" aria-label="Mga setting">' + I('gear') + '</button></div>' +
+      '<p class="sub" style="margin-top:-.5em">Alamin ang karapatan mo. Matuto sa paggawa.</p>' +
+      '<div class="card blue" style="padding:1.15em;position:relative;overflow:hidden;min-height:11em">' +
+        '<div style="position:absolute;right:-2.5em;top:-1.5em;width:10em;height:10em;border-radius:50%;background:var(--lw-sun)"></div>' +
+        '<div style="position:absolute;right:-.3em;bottom:-.4em">' + apo(APO_THINK, '6.4em') + '</div>' +
+        '<div class="eyebrow" style="color:var(--lw-sun)">Pagsasanay ngayon</div><h2 style="color:#fff;max-width:8.5em">Aling detalye ang mahalaga?</h2>' +
+        '<p class="small" style="max-width:12.5em;opacity:.92">3 maikling sitwasyon. Piliin ang mahalaga, saka alamin kung bakit.</p>' +
+        '<button class="btn cta sm" style="align-self:flex-start;margin-top:.3em">Simulan ' + I('chev') + '</button></div>' +
+      '<div class="row"><span class="eyebrow muted">Mga paksa</span><span class="spacer"></span><button class="link small">Tingnan lahat</button></div>' +
+      '<div class="grid2">' + [['school', 'Karapatan sa paaralan'], ['shield', 'Pakikipag-usap sa awtoridad'], ['lock', 'Online at privacy'], ['bus', 'Pagbiyahe']].map(t =>
+          '<div class="tile"><span class="tile-icon">' + I(t[0]) + '</span><span class="t">' + t[1] + '</span></div>').join('') + '</div>' +
+      '<div class="list-row">' + LOLO + '<span style="flex:1"><span class="t" style="display:block">Hindi sigurado?</span><span class="m">Magtanong kay Lolo.</span></span>' + I('chev') + '</div>' +
+      '</div>' + tabbar(0, true) }
+ ]},
+ { id: 'learn', title: 'Learn and practise', code: 'L-', desc: 'Prepared answer keys decide every score. AI only explains a mistake from the reviewed rationale, and every retry is a pre-reviewed question. "Read aloud" and "Say it simply" sit on every question.', screens: [
+  { id: 'L-01', name: 'Topics', note: 'From the Figma. Each topic shows its review status. Counts are placeholders.',
+    html: '<div class="body"><h1>Learn</h1><p class="sub">Pick a topic. Practise with real situations.</p>' +
+      '<div class="card blue" style="padding:1.1em"><div class="eyebrow" style="color:var(--lw-sun)">Today’s practice</div><h2 style="color:#fff">Which facts matter?</h2><button class="btn cta sm" style="align-self:flex-start"' + go('L-04') + '>Start</button></div>' +
+      '<span class="eyebrow muted">Topics</span>' +
+      [['school', 'Rights at school', 5], ['shield', 'Talking with authorities', 4], ['lock', 'Online and privacy', 4], ['house', 'Home and community', 5], ['bus', 'Getting around', 3]].map(t =>
+        '<button class="list-row" style="border:0;text-align:left;cursor:pointer"' + go('L-02') + '><span class="tile-icon">' + I(t[0]) + '</span><span style="flex:1"><span class="t" style="display:block">' + t[1] + '</span><span class="m">' + t[2] + ' situations · Legal review pending</span></span>' + I('chev') + '</button>').join('') +
+      '</div>' + tabbar(1) },
+  { id: 'L-02', name: 'Topic: Getting around', note: 'Lesson list for one topic. States per item: <b>New</b>, <b>In progress</b>, <b>Done</b> (shown only when progress is saved).',
+    html: '<div class="body"><div class="top">' + back('L-01') + '<span class="eyebrow muted">Topic</span></div>' +
+      '<div class="row" style="align-items:flex-start"><span class="tile-icon" style="width:3em;height:3em">' + I('bus') + '</span><div><h1 style="font-size:1.6em">Getting around</h1><p class="sub small">Student fares and riding public transport</p></div></div>' +
+      '<div class="row" style="flex-wrap:wrap;gap:.35em">' + checked + review + '</div>' +
+      '<button class="list-row" style="border:0;text-align:left;cursor:pointer"' + go('L-03') + '><span class="tile-icon">' + I('book') + '</span><span style="flex:1"><span class="t" style="display:block">The student fare discount</span><span class="m">Read · 2 min</span></span><span class="badge ok">' + I('check') + 'Done</span></button>' +
+      '<button class="list-row" style="border:0;text-align:left;cursor:pointer"' + go('L-07') + '><span class="tile-icon">' + I('hand') + '</span><span style="flex:1"><span class="t" style="display:block">Saturday ride</span><span class="m">Practice · 1 question</span></span><span class="badge plain">In progress</span></button>' +
+      '<div class="list-row"><span class="tile-icon">' + I('hand') + '</span><span style="flex:1"><span class="t" style="display:block">School shuttle or public bus?</span><span class="m">Practice · 2 questions</span></span><span class="badge ai">New</span></div>' +
+      '<div class="list-row"><span class="tile-icon">' + I('hand') + '</span><span style="flex:1"><span class="t" style="display:block">The driver says no</span><span class="m">Practice · 2 questions</span></span><span class="badge ai">New</span></div>' +
+      '<button class="list-row" style="border:0;text-align:left;cursor:pointer;background:var(--lw-cream-2);box-shadow:none"' + go('A-01') + '>' + LOLO + '<span style="flex:1"><span class="t" style="display:block">Have your own fare question?</span><span class="m">Ask Lolo</span></span>' + I('chev') + '</button>' +
+      '</div>' + tabbar(1) },
+  { id: 'L-03', name: 'Lesson card', note: 'Short reviewed reading before practice. Source chips open the source drawer. Read aloud and simpler wording available.',
+    html: '<div class="body">' + progTop('L-02', 'The student fare discount · 1 of 3', 33) +
+      '<h1 style="font-size:1.6em">Your student fare, explained</h1>' +
+      '<div class="card" style="gap:.7em"><p>If you are enrolled in school, you can get a <b>20% discount</b> on fares for public transport, such as buses, jeepneys and trains.</p>' +
+      '<p>The discount follows your <b>enrollment</b>, not the calendar. It still counts on weekends and holidays while you’re enrolled.</p>' +
+      '<p>You need to show proof, like your school ID or enrollment form.</p>' +
+      '<div class="chips"><button class="chip src"' + go('A-13') + '>' + I('doc') + 'RA 11314 §3</button><button class="chip src"' + go('A-13') + '>' + I('doc') + 'RA 11314 §5</button></div></div>' +
+      '<div class="card soft"><div class="row" style="align-items:flex-start">' + LOLO + '<div class="stack" style="gap:.2em">' + who() + '<p class="small">Remember this one: <b>what kind of ride</b> it is matters more than <b>what day</b> it is.</p></div></div></div>' +
+      helpers() +
+      '</div><div class="footer"><button class="btn cta full"' + go('L-07') + '>Practise it</button></div>' },
+  { id: 'L-04', name: 'Practice: which facts matter', note: 'From the Figma. Multi-select. "Check my answer" stays disabled until at least one fact is picked.',
+    html: '<div class="body">' + progTop('H-01', 'Today’s practice · 1 of 3', 33) +
+      '<div class="row" style="align-items:flex-end"><h1 style="flex:1">Which facts matter?</h1>' + apo(APO_WORRY, '4.8em') + '</div>' +
+      '<div class="card"><div class="eyebrow">The situation</div><p>A guard at the school gate asks to check your bag before you go in. Other students are waiting behind you.</p></div>' +
+      '<p class="sub">Tap the facts that count</p>' +
+      opt('It happens at the school gate', 'sel', true) + opt('The school has a posted bag-check rule', 'sel', true) + opt('You are a student', 'sel', true) + opt('The guard has a blue uniform', '', true) + opt('Other students are waiting', '', true) +
+      helpers() + '</div><div class="footer"><button class="btn cta full"' + go('L-05') + '>Check my answer</button></div>' },
+  { id: 'L-05', name: 'Practice: single choice', note: 'From the Figma (Ben). Scene illustration slot. Source chip visible before answering.',
+    html: '<div class="body">' + progTop('L-04', 'Today’s practice · 2 of 3', 66) +
+      '<h1>What can Ben do?</h1>' +
+      '<div class="scene">Scene illustration: police desk, no lawyer yet</div>' +
+      '<div class="card"><div class="eyebrow">The situation</div><p>Your cousin Ben, 19, is brought to the police station. The officer says, “Just sign this and tell us everything. You don’t need a lawyer.”</p></div>' +
+      '<p class="sub">Pick the best answer</p>' +
+      opt('Stay silent and ask for a lawyer first', 'sel') + opt('Sign now so he can go home sooner') + opt('Answer everything. He has nothing to hide') +
+      helpers() + '<button class="chip src" style="align-self:center"' + go('A-13') + '>' + I('doc') + '1987 Constitution, Art. III, Sec. 12 · RA 7438</button>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('L-06') + '>Check my answer</button></div>' },
+  { id: 'L-06', name: 'Correct answer', note: 'Prepared feedback only (no AI call needed). Legal basis expanded. Green + check + the word "Correct".',
+    html: '<div class="body">' + progTop('L-05', 'Today’s practice · 2 of 3', 66) +
+      '<div class="card ok" role="status"><div class="row">' + '<span class="opt ok" style="width:auto;padding:0;background:none;box-shadow:none"><span class="mk">' + I('check') + '</span></span>' + '<div><h3>Correct. Nice thinking!</h3><p class="small">Ben can stay silent and ask for a lawyer first.</p></div></div></div>' +
+      '<div class="card"><div class="eyebrow">Why this is the answer</div><p class="small">When police question someone about a possible crime, that person must be told they can stay silent and have a lawyer. Anything they say can be used against them.</p></div>' +
+      '<div class="card"><div class="eyebrow">Why the other answers are wrong</div><p class="small"><b>Sign now:</b> giving up these rights only counts in writing, with a lawyer present.</p><p class="small"><b>Answer everything:</b> his words can still be used as evidence, so a lawyer should guide him first.</p></div>' +
+      '<div class="acc"><div class="acc-h">Legal basis ' + I('up') + '</div><div class="acc-b"><p><b>1987 Constitution, Art. III, Sec. 12(1):</b> the right to be told of the right to stay silent and to have a lawyer.</p><p><b>RA 7438, Sec. 2:</b> the duties of arresting and investigating officers.</p><button class="btn ghost sm" style="align-self:flex-start"' + go('A-13') + '>See the exact text</button></div></div>' +
+      '<div class="acc"><div class="acc-h">What Ben can do ' + I('down') + '</div></div>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('L-07') + '>Continue</button></div>' },
+  { id: 'L-07', name: 'Prepared check, answer picked', note: 'The fare check from the pitch video. Yes / No, key is <b>No</b>. Student has picked Yes.',
+    html: '<div class="body">' + progTop('L-06', 'Today’s practice · 3 of 3', 100) +
+      '<h1>Saturday ride</h1>' +
+      '<div class="card"><div class="eyebrow">The situation</div><p>Mika is a college student. On Saturday she rides a public bus and shows her school ID. The conductor says the student discount is for weekdays only.</p></div>' +
+      '<h2 style="font-size:1.15em">Does Saturday alone remove Mika’s student discount?</h2>' +
+      opt('Yes', 'sel') + opt('No') + helpers() +
+      '</div><div class="footer"><button class="btn cta full"' + go('L-08') + '>Check my answer</button></div>' },
+  { id: 'L-08', name: 'Wrong answer, Lolo explaining', note: '<b>Loading.</b> Key result shows at once (prepared). The AI explanation streams in only after validation; skeleton meanwhile.',
+    html: '<div class="body">' + progTop('L-07', 'Today’s practice · 3 of 3', 100) +
+      '<div class="card bad" role="status"><h3>Not quite</h3><p class="small">The answer is <b>No</b>. Saturday alone doesn’t remove the discount.</p></div>' +
+      opt('Yes', 'bad', false, 'Your answer') + opt('No', 'ok', false, 'Correct') +
+      lolo('<div class="row small sub"><span class="spin"></span>Looking at why you picked Yes…</div><div class="skel" style="width:95%"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div>') +
+      '</div><div class="footer"><button class="btn cta full" disabled>Try a similar one</button></div>' },
+  { id: 'L-09', name: 'Wrong answer, AI explanation', note: '<b>Core AI moment.</b> Explanation is grounded in the reviewed rationale and labelled as AI. Retry is pre-reviewed.',
+    html: '<div class="body">' + progTop('L-07', 'Today’s practice · 3 of 3', 100) +
+      '<div class="card bad" role="status"><h3>Not quite</h3><p class="small">The answer is <b>No</b>. Saturday alone doesn’t remove the discount.</p></div>' +
+      opt('Yes', 'bad', false, 'Your answer') + opt('No', 'ok', false, 'Correct') +
+      lolo('<p>You picked Yes. That’s a common guess, since some promos only run on weekdays.</p><p>But this discount follows your <b>enrollment</b>, not the day. The law keeps it valid on weekends and holidays while you’re enrolled. What can change the answer is the <b>kind of ride</b>, like a private shuttle.</p><div class="row" style="flex-wrap:wrap;gap:.35em"><button class="chip src"' + go('A-13') + '>' + I('doc') + 'RA 11314 §3</button></div><p class="small sub">Explained by AI from our reviewed answer key.</p>') +
+      helpers() + '</div><div class="footer"><button class="btn cta full"' + go('L-11') + '>Try a similar one</button><button class="btn soft full"' + go('L-12') + '>Skip to summary</button></div>' },
+  { id: 'L-10', name: 'Wrong answer, AI unavailable', note: '<b>Fallback.</b> AI timed out or failed validation. Shows the reviewed rationale, honestly labelled. Practice never blocks on AI.',
+    html: '<div class="body">' + progTop('L-07', 'Today’s practice · 3 of 3', 100) +
+      '<div class="card bad" role="status"><h3>Not quite</h3><p class="small">The answer is <b>No</b>. Saturday alone doesn’t remove the discount.</p></div>' +
+      opt('Yes', 'bad', false, 'Your answer') + opt('No', 'ok', false, 'Correct') +
+      '<div class="card"><div class="row"><span class="eyebrow">Reviewed explanation</span><span class="spacer"></span><span class="badge plain">Not AI</span></div><p>The student fare discount lasts for the whole time a student is enrolled, including weekends and holidays. The day of the week does not remove it.</p><button class="chip src" style="align-self:flex-start"' + go('A-13') + '>' + I('doc') + 'RA 11314 §3</button></div>' +
+      '<div class="banner info">' + I('info') + '<span>Lolo couldn’t write a personal explanation right now, so here’s the one our team wrote.</span></div>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('L-11') + '>Try a similar one</button></div>' },
+  { id: 'L-11', name: 'Retry question', note: 'Pre-reviewed question on the same rule. Never AI-generated. Scored by its own prepared key.',
+    html: '<div class="body">' + progTop('L-09', 'Try again · same rule', 100) +
+      '<span class="badge plain" style="align-self:flex-start">' + I('refresh') + 'Similar situation</span>' +
+      '<div class="card"><div class="eyebrow">The situation</div><p>It’s Sunday. Paolo, a senior high student, rides a jeepney to church and shows his valid school ID.</p></div>' +
+      '<h2 style="font-size:1.15em">Should Paolo get the student discount?</h2>' +
+      opt('Yes', 'sel') + opt('No') + opt('Only if he’s going to school') + helpers() +
+      '</div><div class="footer"><button class="btn cta full"' + go('L-12') + '>Check my answer</button></div>' },
+  { id: 'L-12', name: 'Practice summary', note: 'No streak, no score shaming. First-try and retry results kept separate. Offers to save progress (default off).',
+    html: '<div class="body center" style="justify-content:flex-start">' +
+      '<div class="row" style="justify-content:center;margin-top:.8em">' + apo(APO_THINK, '7em') + '</div>' +
+      '<h1 style="text-align:center">Practice done!</h1><p class="sub" style="text-align:center">Here’s what you worked on today.</p>' +
+      '<div class="card" style="gap:.2em">' +
+        '<div class="setrow"><span class="t">Which facts matter?<span class="m">Facts at the school gate</span></span><span class="badge ok">' + I('check') + 'Done</span></div>' +
+        '<div class="setrow"><span class="t">What can Ben do?<span class="m">Right to stay silent and to a lawyer</span></span><span class="badge ok">' + I('check') + 'Correct</span></div>' +
+        '<div class="setrow"><span class="t">Saturday ride<span class="m">Student fare on weekends</span></span><span class="badge ai">' + I('refresh') + 'Correct on retry</span></div></div>' +
+      '<div class="card soft"><div class="setrow" style="padding:0"><span class="t">Save progress on this device?<span class="m">Off. Turn on to pick up where you left off.</span></span><span class="toggle"></span></div></div>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('L-01') + '>Practise another topic</button><button class="btn soft full"' + go('A-01') + '>' + I('chat') + 'Ask Lolo about this</button></div>' },
+  { id: 'L-13', name: 'Content updated', note: 'Edge case: a lesson changed since the student’s saved progress. Old result kept as history, not as mastery.',
+    html: '<div class="body">' + '<div class="top">' + back('L-01') + '<span class="eyebrow muted">Topic</span></div>' +
+      '<div class="card warn"><div class="row" style="align-items:flex-start">' + I('refresh') + '<div><h3>This lesson was updated</h3><p class="small">We changed it after a source check. Your earlier result is kept, but practise the new version to see if your answer still holds.</p></div></div></div>' +
+      '<div class="list-row"><span class="tile-icon">' + I('book') + '</span><span style="flex:1"><span class="t" style="display:block">The student fare discount</span><span class="m">Updated Nov 9, 2026</span></span><span class="badge plain">Done before update</span></div>' +
+      '</div><div class="footer"><button class="btn cta full"' + go('L-03') + '>Open the new version</button></div>' + tabbar(1) },
+  { id: 'L-14', name: 'Said more simply', note: 'After "Say it simply" (AI rewording of reviewed text). Keeps citations and conditions. "Show original" always available.',
+    html: '<div class="body">' + progTop('L-02', 'The student fare discount · 1 of 3', 33) +
+      '<div class="row"><span class="badge ai">' + I('spark') + 'Simpler words by AI</span><span class="spacer"></span><button class="link small">Show original</button></div>' +
+      '<h1 style="font-size:1.6em">Your student fare, explained</h1>' +
+      '<div class="card" style="gap:.7em;font-size:1.05em"><p>Are you in school? Then you pay <b>20% less</b> on buses, jeepneys and trains.</p><p>It works <b>every day</b>, even Saturday and Sunday.</p><p>Show your school ID to get it.</p>' +
+      '<div class="chips"><button class="chip src"' + go('A-13') + '>' + I('doc') + 'RA 11314 §3</button><button class="chip src"' + go('A-13') + '>' + I('doc') + 'RA 11314 §5</button></div></div>' +
+      helpers(true) + '</div><div class="footer"><button class="btn cta full"' + go('L-07') + '>Practise it</button></div>' },
+  { id: 'L-15', name: 'Reading aloud', note: 'Player bar with pause and stop. Current paragraph highlighted. Text stays on screen. Never autoplays.',
+    html: '<div class="body">' + progTop('L-02', 'The student fare discount · 1 of 3', 33) +
+      '<h1 style="font-size:1.6em">Your student fare, explained</h1>' +
+      '<div class="card" style="gap:.7em"><p style="background:var(--lw-warn-soft);border-radius:.4em;padding:.1em .3em;margin:0 -.3em">If you are enrolled in school, you can get a <b>20% discount</b> on fares for public transport, such as buses, jeepneys and trains.</p><p>The discount follows your <b>enrollment</b>, not the calendar. It still counts on weekends and holidays while you’re enrolled.</p><p>You need to show proof, like your school ID or enrollment form.</p></div>' +
+      '</div><div class="player" role="region" aria-label="Read aloud"><button class="iconbtn" aria-label="Pause">' + I('pause') + '</button><div class="meta"><b>Reading aloud</b> · Taglish voice<div class="bar2"><i></i></div></div><button class="iconbtn" aria-label="Stop"' + go('L-03') + '>' + I('stop') + '</button></div>' +
+      '<div class="footer" style="padding-top:0"><button class="btn cta full"' + go('L-07') + '>Practise it</button></div>' },
+  { id: 'L-16', name: 'No voice for this language', note: 'Device has no suitable Filipino voice. Toast, then text-only. Nothing else breaks.',
+    html: '<div class="body">' + progTop('L-02', 'The student fare discount · 1 of 3', 33) +
+      '<h1 style="font-size:1.6em">Ang student fare mo</h1>' +
+      '<div class="card" style="gap:.7em"><p>Kung naka-enroll ka, may <b>20% diskwento</b> ka sa pamasahe sa pampublikong sasakyan.</p><p>Kasama ang Sabado, Linggo at holiday habang naka-enroll ka.</p></div>' +
+      helpers() + '</div><div class="toast"><div class="banner dark">' + I('speaker') + '<span>This phone has no Filipino voice, so read aloud is off for now. Try English, or keep reading on screen.</span></div></div>' +
+      '<div class="footer"><button class="btn cta full">Practise it</button></div>' }
+ ]},
+ { id: 'ask', title: 'Ask by voice or text', code: 'A-', desc: 'Lolo answers only from compiled, checked sources. It asks at most two rounds of clarifying questions, always offers “I don’t know”, never sends voice without review, and says so when evidence is thin. Conversations live only in page memory.', screens: [
+  { id: 'A-01', name: 'Ask, empty', note: '<b>Default.</b> Coverage, example questions in Taglish and English, privacy reminder. Mic is the primary input.',
+    html: askHead('<button class="chip">' + I('globe') + 'Taglish</button>') + '<div class="body" style="padding-top:.4em">' +
+      lolo('<p>Ask me about your rights as a student. I’ll check the facts first, then show you the law I used.</p>') +
+      '<span class="eyebrow muted">Try asking</span><div class="stack" style="gap:.45em">' +
+        '<button class="chip" style="justify-content:flex-start;text-align:left"' + go('A-07') + '>Pwede ba student discount kahit Saturday?</button>' +
+        '<button class="chip" style="justify-content:flex-start;text-align:left">Can my teacher check my phone?</button>' +
+        '<button class="chip" style="justify-content:flex-start;text-align:left">What if a classmate posts my photo without asking?</button></div>' +
+      '<div class="card soft small" style="gap:.3em"><b>Lolo covers</b><span class="sub">School, talking with authorities, online and privacy, home and community, getting around.</span></div>' +
+      '<div class="disclaim">' + I('lock') + '<span>Leave out names, addresses and ID numbers. Your question isn’t saved.</span></div>' +
+      '</div>' + composer({ micGo: 'A-02', sendOff: true }) + tabbar(2) },
+  { id: 'A-02', name: 'Before you use the mic', note: 'First tap on the mic only. Explains the speech service before the browser permission prompt.',
+    html: askHead() + '<div class="body">' + lolo('<p>Ask me about your rights as a student.</p>') + '</div>' + composer() + tabbar(2) +
+      '<div class="scrim"></div><div class="sheet" role="dialog" aria-label="Before you use the mic"><div class="grab"></div>' +
+      '<span class="tile-icon" style="width:3em;height:3em;color:var(--lw-blue)">' + I('mic') + '</span><h2>Before you speak</h2>' +
+      '<div class="stack small"><div class="row" style="align-items:flex-start">' + I('check', 'done') + '<span>A speech service turns your voice into text. LoLaw doesn’t keep the recording.</span></div>' +
+      '<div class="row" style="align-items:flex-start">' + I('check', 'done') + '<span>You’ll see the text and can fix it. Nothing is sent until you tap Send.</span></div>' +
+      '<div class="row" style="align-items:flex-start">' + I('check', 'done') + '<span>Your browser will ask to use the microphone next.</span></div></div>' +
+      '<button class="btn cta full"' + go('A-03') + '>Turn on the mic</button><button class="btn soft full"' + go('A-06') + '>' + I('keyboard') + 'Type instead</button></div>' },
+  { id: 'A-03', name: 'Listening', note: '<b>Recording.</b> Live partial text, language shown, stop and cancel. Auto-stops after silence; never auto-sends.',
+    html: askHead('<span class="badge" style="background:var(--lw-brick-soft);color:var(--lw-brick)">● Recording</span>') + '<div class="body center" style="align-items:center;text-align:center;gap:1.2em">' +
+      '<p class="sub">Listening in Taglish</p>' +
+      '<p style="font-size:1.3em;font-weight:700;max-width:12em">“Pwede ba yung student discount kahit…”</p>' +
+      '<div class="wave">' + [1.2, 2, 1, 2.3, 1.6, .8, 2.1, 1.3, 1.8, .9, 1.5].map(h => '<i style="height:' + h + 'em"></i>').join('') + '</div>' +
+      '<button class="mic big live" aria-label="Stop recording"' + go('A-04') + '>' + I('stop') + '</button><p class="small sub">Tap to stop</p>' +
+      '<button class="btn soft"' + go('A-01') + '>Cancel</button></div>' },
+  { id: 'A-04', name: 'Turning voice into text', note: '<b>Processing.</b> Short wait after stop. Cancel returns to an empty composer.',
+    html: askHead() + '<div class="body center" style="align-items:center;text-align:center;gap:1em">' +
+      '<span class="spin" style="width:2.4em;height:2.4em;border-width:.3em"></span><h2>Turning your voice into text…</h2><p class="sub small">The recording is dropped after this step.</p>' +
+      '<button class="btn soft"' + go('A-01') + '>Cancel</button></div>' + tabbar(2) },
+  { id: 'A-05', name: 'Check what Lolo heard', note: '<b>Review before send.</b> Editable transcript, record again, send. Required step for every voice question.',
+    html: askHead() + '<div class="body">' + lolo('<p>Ask me about your rights as a student.</p>') +
+      '<div style="flex:1"></div><div class="card" style="gap:.6em"><div class="row"><span class="eyebrow">Check what I heard</span><span class="spacer"></span><span class="badge plain">' + I('mic') + 'From your voice</span></div>' +
+      '<div class="field focus" style="min-height:4.5em">Pwede ba yung student discount kahit Saturday?</div>' +
+      '<p class="small sub">Fix anything that’s wrong. Nothing is sent until you tap Send.</p>' +
+      '<div class="grid2"><button class="btn soft"' + go('A-03') + '>' + I('mic') + 'Record again</button><button class="btn blue"' + go('A-07') + '>' + I('send') + 'Send</button></div></div>' +
+      '</div>' + tabbar(2) },
+  { id: 'A-06', name: 'Mic off or not supported', note: 'Permission denied, no mic, or unsupported browser. Falls back to typing; existing text is kept.',
+    html: askHead() + '<div class="body">' + lolo('<p>Ask me about your rights as a student.</p>') +
+      '<div style="flex:1"></div><div class="banner warn">' + I('micoff') + '<span>The microphone is off for LoLaw. You can type your question, or allow the mic in your browser settings and try again.</span></div>' +
+      '</div>' + composer({ micOff: true, text: 'Pwede ba student discount kahit Sat|', cls: 'focus', sendGo: 'A-07' }) },
+  { id: 'A-07', name: 'Lolo is checking', note: '<b>Loading.</b> Real pipeline steps, not a fake typing effect. Send is locked to prevent duplicates. Cancel keeps the text.',
+    html: askHead() + '<div class="body">' + me('Pwede ba yung student discount kahit Saturday?', true) +
+      lolo('<div class="steps"><div>' + I('check', 'done') + 'Understood your question</div><div><span class="spin"></span>Finding the rule that applies…</div><div style="opacity:.5">' + I('clock') + 'Checking which facts I still need</div></div>') +
+      '<button class="btn soft sm" style="align-self:flex-start"' + go('A-05') + '>Cancel</button></div>' + composer({ sendOff: true, text: 'Lolo is checking…' }) },
+  { id: 'A-08', name: 'Clarifying question 1 of 2', note: '<b>Clarify.</b> One question per round, tappable answers, "I don’t know" always present. Says why it asks.',
+    html: askHead() + '<div class="body">' + me('Pwede ba yung student discount kahit Saturday?', true) +
+      lolo('<p>Before I answer, I need two quick details.</p><p><b>What are you enrolled in right now?</b></p><p class="small sub">Why I ask: the discount depends on being enrolled.</p>', '<span class="spacer"></span><span>1 of 2</span>') +
+      '<div class="chips">' + ['College (undergrad)', 'Senior high', 'Junior high', 'Tech-voc', 'Graduate school', 'Not enrolled now'].map((c, i) => '<button class="chip' + (i === 0 ? '' : '') + '"' + (i === 0 ? go('A-09') : '') + '>' + c + '</button>').join('') + '<button class="chip"' + go('A-14') + '>I don’t know</button></div>' +
+      '</div>' + composer({ text: 'Or type or say your answer…', sendOff: true }) },
+  { id: 'A-09', name: 'Clarifying question 2 of 2', note: 'Last round. Earlier answer shown as a chip the student can change. After this Lolo must answer or say it can’t.',
+    html: askHead() + '<div class="body">' + me('Pwede ba yung student discount kahit Saturday?', true) +
+      lolo('<p><b>What are you enrolled in right now?</b></p>', '<span class="spacer"></span><span>1 of 2</span>') + me('College (undergrad)') +
+      lolo('<p><b>What are you riding?</b></p><p class="small sub">Why I ask: the discount covers public transport, not every kind of vehicle.</p>', '<span class="spacer"></span><span>2 of 2</span>') +
+      '<div class="chips">' + ['Public bus', 'Jeepney or UV Express', 'Train', 'School or company shuttle'].map((c, i) => '<button class="chip"' + (i === 0 ? go('A-10') : '') + '>' + c + '</button>').join('') + '<button class="chip"' + go('A-14') + '>I’m not sure</button></div>' +
+      '</div>' + composer({ text: 'Or type or say your answer…', sendOff: true }) },
+  { id: 'A-10', name: 'Five-part answer', note: '<b>Core answer.</b> Facts used shown and editable. Short answer, Why, Legal basis, What you can do, Learn more. Status labels on every answer.',
+    html: askHead() + '<div class="body">' + me('Pwede ba yung student discount kahit Saturday?', true) +
+      '<div class="lolo">' + LOLO + '<div class="lolo-main">' + who() +
+        '<div class="facts"><span class="small sub">Using:</span><span class="fact">Enrolled, college</span><span class="fact">Public bus</span><span class="fact">Saturday</span><button class="link small"' + go('A-09') + '>Change</button></div>' +
+        fareAnswer() + '<div class="actions"><button class="btn soft sm"' + go('A-11') + '>' + I('speaker') + 'Read aloud</button><button class="btn soft sm"' + go('A-12') + '>' + I('simple') + 'Say it simply</button></div>' + disclaim + '</div></div>' +
+      '</div>' + composer({ sendOff: true, text: 'Ask a follow-up…' }) },
+  { id: 'A-11', name: 'Answer, reading aloud', note: 'Spoken answer uses the same validated text, including conditions and citations. Section being read is highlighted.',
+    html: askHead() + '<div class="body">' +
+      '<div class="lolo">' + LOLO + '<div class="lolo-main">' + who() + fareAnswer({ hl: 1 }) + '</div></div></div>' +
+      '<div class="player" role="region" aria-label="Read aloud"><button class="iconbtn" aria-label="Pause">' + I('pause') + '</button><div class="meta"><b>Reading “Why”</b> · 2 of 5 parts<div class="bar2"><i></i></div></div><button class="iconbtn" aria-label="Stop"' + go('A-10') + '>' + I('stop') + '</button></div>' +
+      composer({ sendOff: true, text: 'Ask a follow-up…' }) },
+  { id: 'A-12', name: 'Answer, said more simply', note: 'Same outcome and citations, simpler wording. If simplifying fails, the original stays and a small notice shows.',
+    html: askHead() + '<div class="body">' + me('Pwede ba yung student discount kahit Saturday?', true) +
+      '<div class="lolo">' + LOLO + '<div class="lolo-main">' + who() +
+        '<div class="row"><span class="badge ai">' + I('simple') + 'Simpler words</span><span class="spacer"></span><button class="link small"' + go('A-10') + '>Show original</button></div>' +
+        fareAnswer({ simple: true }) + disclaim + '</div></div>' +
+      '</div>' + composer({ sendOff: true, text: 'Ask a follow-up…' }) },
+  { id: 'A-13', name: 'Source drawer', note: 'Opens from any source chip, anywhere. Exact locator, excerpt, dates, separate team-check and legal-review status. Closing returns focus to the chip.',
+    html: askHead() + '<div class="body"><div class="lolo">' + LOLO + '<div class="lolo-main">' + who() + fareAnswer() + '</div></div></div>' +
+      '<div class="scrim"></div><div class="sheet" role="dialog" aria-label="Source"><div class="grab"></div>' +
+      '<div class="row"><span class="eyebrow">Source</span><span class="spacer"></span><button class="iconbtn" style="background:var(--lw-cream)" aria-label="Close"' + go('A-10') + '>' + I('x') + '</button></div>' +
+      '<h2>Republic Act 11314, Section 3</h2><p class="small sub">Student Fare Discount Act · Congress of the Philippines · 2019</p>' +
+      '<div class="excerpt"><div class="mock-tag">Mockup text, not the official wording</div>Students shall be entitled to a discount on fares for public transportation for the whole duration of their enrollment, including weekends and holidays…</div>' +
+      '<div class="card flat" style="background:var(--lw-cream);gap:.4em"><div class="row small"><span style="flex:1">Checked by our team</span><b>Nov 9, 2026</b></div><div class="row small"><span style="flex:1">Reviewed by a lawyer</span><span class="badge">Pending</span></div><div class="row small"><span style="flex:1">Version used</span><b>As enacted, 2019</b></div></div>' +
+      '<a class="btn ghost full" href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/88836" target="_blank" rel="noopener">' + I('ext') + 'Open the official source</a></div>' },
+  { id: 'A-14', name: 'Not enough to answer', note: '<b>Insufficient evidence.</b> After "I don’t know" or two rounds. Names the missing fact, gives safe next steps, no guessed yes/no.',
+    html: askHead() + '<div class="body">' + me('Pwede ba yung student discount kahit Saturday?', true) +
+      lolo('<p><b>What are you riding?</b></p>', '<span class="spacer"></span><span>2 of 2</span>') + me('I’m not sure') +
+      lolo('<h3>I can’t give a yes or no yet</h3><p>Saturday doesn’t remove the discount. But I don’t know if your ride counts as public transport, and that changes the answer.</p>' +
+        '<div class="card flat" style="background:var(--lw-cream);gap:.35em"><span class="eyebrow">What you can do now</span><p class="small">Check if the vehicle has a public route sign or franchise plate, or ask the driver if it’s a public route.</p></div>' +
+        '<div class="row" style="flex-wrap:wrap;gap:.35em"><button class="chip src"' + go('A-13') + '>' + I('doc') + 'RA 11314 §3</button></div>') +
+      '<div class="grid2"><button class="btn soft"' + go('A-09') + '>Answer again</button><button class="btn soft"' + go('L-02') + '>Learn the rule</button></div>' +
+      '</div>' + composer({ sendOff: true, text: 'Ask a follow-up…' }) },
+  { id: 'A-15', name: 'Outside what Lolo covers', note: '<b>Out of scope.</b> No general-law answer. Lists covered topics and a human referral. Referral list needs verification before launch.',
+    html: askHead() + '<div class="body">' + me('Can my landlord keep my deposit if I move out early?') +
+      lolo('<h3>That’s outside what I cover right now</h3><p>I only answer from sources our team has checked, and renting isn’t one of them yet. I don’t want to guess about the law.</p>' +
+        '<span class="eyebrow">I can help with</span><div class="chips"><span class="chip">Rights at school</span><span class="chip">Talking with authorities</span><span class="chip">Online and privacy</span><span class="chip">Getting around</span></div>') +
+      '<div class="card"><div class="row"><span class="tile-icon">' + I('user') + '</span><div style="flex:1"><h3>Talk to a person</h3><p class="small sub">Free legal help may be available from the Public Attorney’s Office or a law school legal aid clinic.</p></div></div><span class="badge" style="align-self:flex-start">Referral list pending verification</span></div>' +
+      '</div>' + composer({ sendOff: true }) },
+  { id: 'A-16', name: 'Serious or unsafe situation', note: '<b>Safety route.</b> Triggered by abuse, violence or self-harm signals. Calm, no questions for identifying details, no confrontation advice.',
+    html: askHead() + '<div class="body">' + me('My stepdad hits me when he’s drunk. Is that allowed?') +
+      lolo('<h3>No one is allowed to hurt you. I’m glad you told me.</h3><p>This is too important for an AI guide alone. Please reach a person who can help keep you safe.</p>') +
+      '<div class="card" style="gap:.6em"><div class="row"><span class="tile-icon" style="background:var(--lw-brick-soft)">' + I('phone') + '</span><div style="flex:1"><h3>If you’re in danger right now</h3><p class="small sub">Call 911, or go to a neighbor or barangay hall you trust.</p></div></div>' +
+      '<div class="row"><span class="tile-icon">' + I('user') + '</span><div style="flex:1"><h3>Tell a trusted adult</h3><p class="small sub">A teacher, guidance counselor, relative or barangay official.</p></div></div>' +
+      '<div class="row"><span class="tile-icon">' + I('shield') + '</span><div style="flex:1"><h3>Child protection hotline</h3><p class="small sub">[Verified hotline name and number]</p></div></div>' +
+      '<span class="badge" style="align-self:flex-start">Hotlines pending verification</span></div>' +
+      '<div class="disclaim">' + I('lock') + '<span>You don’t need to share any names here. This conversation isn’t saved.</span></div>' +
+      '</div>' + composer({ sendOff: true }) },
+  { id: 'A-17', name: 'AI service down', note: '<b>Error.</b> Plain message, question kept, explicit retry. Never shows a pre-written answer as if it were live. Learning still works.',
+    html: askHead() + '<div class="body">' + me('Pwede ba yung student discount kahit Saturday?', true) +
+      '<div class="card warn"><div class="row" style="align-items:flex-start">' + I('alert') + '<div class="stack" style="gap:.3em"><h3>Lolo can’t answer right now</h3><p class="small">The AI service isn’t responding. Your question is still here, so you can try again.</p></div></div>' +
+      '<div class="grid2"><button class="btn blue sm"' + go('A-07') + '>' + I('refresh') + 'Try again</button><button class="btn soft sm"' + go('L-02') + '>Learn instead</button></div></div>' +
+      '<p class="small sub">Lessons and practice work without the AI.</p>' +
+      '</div>' + composer({ sendOff: true, text: 'Pwede ba yung student discount kahit Saturday?', cls: 'filled' }) },
+  { id: 'A-18', name: 'Too many questions', note: '<b>Rate or budget limit.</b> Says when to retry if known. Offers learning meanwhile.',
+    html: askHead() + '<div class="body">' + me('What if a classmate posts my photo without asking?') +
+      '<div class="card warn"><div class="row" style="align-items:flex-start">' + I('clock') + '<div class="stack" style="gap:.3em"><h3>Lolo needs a short break</h3><p class="small">Lots of students are asking right now. You can ask again in about 1 minute.</p></div></div>' +
+      '<button class="btn soft sm" style="align-self:flex-start"' + go('L-01') + '>Practise while you wait</button></div>' +
+      '</div>' + composer({ sendOff: true, text: 'What if a classmate posts my photo without asking?', cls: 'filled' }) },
+  { id: 'A-19', name: 'Ask while offline', note: 'Composer disabled, not queued (nothing is stored to send later).',
+    html: askHead() + '<div class="body">' + '<div class="banner dark">' + I('wifioff') + '<span>You’re offline. Connect to the internet to ask Lolo.</span></div>' +
+      lolo('<p>Ask me about your rights as a student.</p>') + '<div style="flex:1"></div>' +
+      '<button class="btn soft" style="align-self:center"' + go('L-01') + '>Open saved lessons</button></div>' + composer({ micOff: true, sendOff: true, text: 'Asking needs internet' }) + tabbar(2) },
+  { id: 'A-20', name: 'Start a new question?', note: 'Confirms clearing the conversation (also shown when leaving Ask mid-conversation). Reminds that chats aren’t saved.',
+    html: askHead() + '<div class="body"><div class="lolo">' + LOLO + '<div class="lolo-main">' + who() + fareAnswer() + '</div></div></div>' +
+      '<div class="scrim"></div><div class="sheet" role="alertdialog" aria-label="Start a new question"><div class="grab"></div><h2>Start a new question?</h2>' +
+      '<p class="sub">This conversation will be cleared. LoLaw doesn’t save chats, so you can’t get it back.</p>' +
+      '<button class="btn cta full"' + go('A-01') + '>Clear and start new</button><button class="btn soft full"' + go('A-10') + '>Keep this conversation</button></div>' }
+ ]},
+ { id: 'sources', title: 'Sources', code: 'S-', desc: 'Everything Lolo is allowed to cite, with honest review status. The same drawer (A-13) opens from here.', screens: [
+  { id: 'S-01', name: 'Sources list', note: 'Grouped by law. Each shows team check date and legal-review status separately.',
+    html: '<div class="body"><h1>Sources</h1><p class="sub">The laws Lolo uses. Tap one to read the exact text.</p>' +
+      '<div class="field" style="display:flex;gap:.5em;align-items:center;background:#fff">' + I('search') + 'Search laws and sections</div>' +
+      '<div class="card warn small">' + I('info') + ' Checked by our team. Review by a Philippine lawyer is pending for all sources.</div>' +
+      [['1987 Constitution', 'Art. III, Sec. 12 · Rights during questioning', 'Talking with authorities'], ['Republic Act 7438', 'Sec. 2 · Duties of arresting officers', 'Talking with authorities'], ['Republic Act 11314', 'Secs. 3–5, 9(a) · Student fare discount', 'Getting around'], ['Republic Act 10173', 'Data Privacy Act · selected sections', 'Online and privacy']].map(s =>
+        '<button class="list-row" style="border:0;text-align:left;cursor:pointer;align-items:flex-start"' + go('A-13') + '><span class="tile-icon">' + I('doc') + '</span><span style="flex:1"><span class="t" style="display:block">' + s[0] + '</span><span class="m" style="display:block">' + s[1] + '</span><span class="m">Used in: ' + s[2] + '</span></span>' + I('chev') + '</button>').join('') +
+      '</div>' + tabbar(3) },
+  { id: 'S-02', name: 'No matching source', note: '<b>Empty search.</b> Says what LoLaw does cover rather than a blank list.',
+    html: '<div class="body"><h1>Sources</h1>' +
+      '<div class="field focus" style="display:flex;gap:.5em;align-items:center">' + I('search') + 'tenant deposit</div>' +
+      '<div class="stack" style="align-items:center;text-align:center;margin-top:2em;gap:.7em">' + apo(APO_WORRY, '6em') + '<h2>No sources match “tenant deposit”</h2><p class="sub small">LoLaw covers school, authorities, online and privacy, home and community, and getting around.</p><button class="btn soft"' + go('S-01') + '>Clear search</button></div>' +
+      '</div>' + tabbar(3) }
+ ]},
+ { id: 'settings', title: 'Settings and about', code: 'ST-', desc: 'Everything from onboarding can be changed here. Clearing progress and resetting preferences are separate.', screens: [
+  { id: 'ST-01', name: 'Settings', note: 'Reached from the gear on Home. Language, level, text size, voice, simpler wording, save progress, clear, reset.',
+    html: '<div class="body"><div class="top">' + back('H-01') + '<h2>Settings</h2></div>' +
+      '<div class="card" style="gap:.6em"><h3>Language</h3><div class="segc"><span>Filipino</span><span>English</span><span class="on">Taglish</span></div><h3>Reading level</h3><div class="segc"><span class="on">High school</span><span>College</span></div><h3>Text size</h3><div class="segc"><span>Standard</span><span class="on">Large</span><span>Largest</span></div></div>' +
+      '<div class="card" style="gap:0"><div class="setrow"><span class="t">Read aloud<span class="m">Voice: device default, Taglish</span></span><span class="toggle on"></span></div><div class="setrow"><span class="t">Explain it more simply</span><span class="toggle"></span></div><div class="setrow"><span class="t">Save progress on this device<span class="m">Off on shared phones</span></span><span class="toggle on"></span></div></div>' +
+      '<div class="card" style="gap:0"><button class="setrow" style="border:0;background:none;text-align:left;cursor:pointer;width:100%"' + go('ST-02') + '><span class="t" style="color:var(--lw-brick)">Clear my progress</span>' + I('chev') + '</button><div class="setrow"><span class="t">Reset preferences</span>' + I('chev') + '</div><button class="setrow" style="border:0;background:none;text-align:left;cursor:pointer;width:100%;border-top:1px solid var(--lw-line)"' + go('ST-03') + '><span class="t">About LoLaw and privacy</span>' + I('chev') + '</button></div>' +
+      '</div>' },
+  { id: 'ST-02', name: 'Clear progress?', note: 'Confirmation inside the page. Clears learning records only; preferences stay.',
+    html: '<div class="body"><div class="top">' + back('H-01') + '<h2>Settings</h2></div><div class="card" style="height:10em"></div><div class="card" style="height:8em"></div></div>' +
+      '<div class="scrim"></div><div class="sheet" role="alertdialog" aria-label="Clear progress"><div class="grab"></div><span class="tile-icon" style="width:3em;height:3em">' + I('trash') + '</span><h2>Clear your progress?</h2>' +
+      '<p class="sub">This removes which lessons and practice you finished on this device. Your language and text settings stay.</p>' +
+      '<button class="btn danger full"' + go('ST-01') + '>Clear progress</button><button class="btn soft full"' + go('ST-01') + '>Cancel</button></div>' },
+  { id: 'ST-03', name: 'About LoLaw', note: 'Plain statement of what LoLaw is and isn’t, AI disclosure, data handling, review status. No claims of legal review.',
+    html: '<div class="body"><div class="top">' + back('ST-01') + '<h2>About LoLaw</h2></div>' +
+      '<div class="row">' + loloBig('3.6em') + '<div><div class="wordmark" style="font-size:1.6em">Lo<em>Law</em></div><p class="small sub">Prototype · made by a student team</p></div></div>' +
+      '<div class="card small" style="gap:.55em"><h3>What LoLaw is</h3><p>A free learning app about everyday rights for Filipino students. Lolo is an AI guide that explains checked legal sources in plain words.</p><h3>What LoLaw isn’t</h3><p>A lawyer or a legal service. Lolo gives legal information, not legal advice, and can be wrong. Check the source and ask a person for serious problems.</p></div>' +
+      '<div class="card small" style="gap:.55em"><h3>Your data</h3><p>No accounts. Questions and voice are sent to AI and speech services to make an answer and are not saved by LoLaw. Progress stays on this device if you turn it on.</p></div>' +
+      '<div class="card warn small"><b>Review status:</b> sources are checked by our team. Review by a qualified Philippine lawyer is planned before any public pilot.</div>' +
+      '</div>' }
+ ]},
+ { id: 'system', title: 'System states', code: 'X-', desc: 'Cross-cutting states the build needs on every screen.', screens: [
+  { id: 'X-01', name: 'Loading content', note: 'Skeleton for lesson and topic loads. Same shapes as the final layout so nothing jumps.',
+    html: '<div class="body"><div class="top">' + back() + '<div class="prog"><div class="skel" style="width:50%"></div><div class="track"></div></div></div>' +
+      '<div class="skel" style="height:2em;width:75%"></div><div class="card" style="gap:.6em"><div class="skel" style="width:30%"></div><div class="skel"></div><div class="skel" style="width:90%"></div><div class="skel" style="width:70%"></div></div>' +
+      '<div class="skel" style="height:3em;border-radius:1em"></div><div class="skel" style="height:3em;border-radius:1em"></div><div class="skel" style="height:3em;border-radius:1em"></div></div>' + tabbar(1) },
+  { id: 'X-02', name: 'Page not found', note: 'Old link or removed lesson. Friendly, gives two ways forward.',
+    html: '<div class="body center" style="align-items:center;text-align:center;gap:.9em">' + apo(APO_WORRY, '8em') + '<h1 style="font-size:1.6em">We can’t find that page</h1><p class="sub">The lesson may have moved or been updated.</p>' +
+      '<button class="btn cta"' + go('H-01') + '>Go to Home</button><button class="btn soft"' + go('L-01') + '>See all topics</button></div>' + tabbar(-1) },
+  { id: 'X-03', name: 'Largest text size', note: 'Answer at the "Largest" setting. Everything reflows to one column; no sideways scrolling; targets grow with text.',
+    cls: 'tx-xl',
+    html: askHead() + '<div class="body"><div class="lolo">' + LOLO + '<div class="lolo-main">' + who() + fareAnswer() + '</div></div></div>' + composer({ sendOff: true, text: 'Ask a follow-up…' }) }
+ ]}
+];
+
+/* ---------- render ---------- */
+const ALL = [];
+FLOWS.forEach(f => f.screens.forEach(s => { s.flow = f; ALL.push(s); }));
+const byId = Object.fromEntries(ALL.map(s => [s.id, s]));
+const screenHTML = (s) => '<div class="scr' + (s.cls ? ' ' + s.cls : '') + '" lang="' + (s.id === 'H-04' || s.id === 'L-16' ? 'fil' : 'en') + '">' + s.html + '</div>';
+
+document.getElementById('count').textContent = ALL.length + ' frames · ' + FLOWS.length + ' flows';
+const jump = document.getElementById('jump');
+jump.innerHTML = '<a href="#foundations">Foundations</a>' + FLOWS.map(f => '<a href="#' + f.id + '">' + f.title + '</a>').join('');
+
+const swatches = [
+  ['--lw-cream', '#FFF7E0', 'Background'], ['--lw-cream-2', '#FBEBBE', 'Soft fill'], ['--lw-paper', '#FFFFFF', 'Card'], ['--lw-line', '#F0DFAE', 'Border'],
+  ['--lw-ink', '#13243B', 'Text'], ['--lw-ink-2', '#46546A', 'Secondary text'], ['--lw-blue', '#22608F', 'Primary, selection'], ['--lw-blue-soft', '#E3ECF5', 'Selected fill'],
+  ['--lw-sun', '#FFB703', 'Main button'], ['--lw-brick', '#A81E1E', 'Topic icon, wrong'], ['--lw-ok', '#1C6B44', 'Correct'], ['--lw-warn-soft', '#FFF0C7', 'Review pending']
+];
+let html = '<section class="flow" id="foundations"><div class="flow-h"><h2>Foundations</h2><code>tokens.json</code><p>Tokens and parts every screen is built from. Body text is 18px; touch targets are at least 44px; every state uses an icon and a word as well as color.</p></div><div class="found">' +
+  '<div class="fcard"><h3>Color</h3><div class="sw">' + swatches.map(s => '<div><i style="background:' + s[1] + '"></i><b>' + s[2] + '</b><code>' + s[0] + '</code><code>' + s[1] + '</code></div>').join('') + '</div></div>' +
+  '<div class="fcard"><h3>Type · Inter</h3><div class="scr" style="width:auto;height:auto;padding:16px;border-radius:12px;gap:8px"><h1>Title 33/800</h1><h2>Heading 23/800</h2><h3>Label 18/700</h3><p>Body 18/400, line height 1.45. Plain words, short sentences.</p><p class="small sub">Small 14/400 for notes</p><span class="eyebrow">Eyebrow 13/800 caps</span></div></div>' +
+  '<div class="fcard"><h3>Parts</h3><div class="scr" style="width:auto;height:auto;padding:16px;border-radius:12px;gap:10px">' +
+    '<button class="btn cta full">Main action</button><div class="grid2"><button class="btn soft">' + I('speaker') + 'Secondary</button><button class="btn ghost">Outline</button></div>' +
+    opt('Unselected') + opt('Selected', 'sel') + opt('Correct', 'ok', false, 'Correct') + opt('Your answer', 'bad', false, 'Your answer') +
+    '<div class="row" style="flex-wrap:wrap;gap:.35em"><button class="chip src">' + I('doc') + 'RA 11314 §3</button>' + review + '<span class="badge ai">' + I('spark') + 'AI guide</span></div></div></div>' +
+  '<div class="fcard"><h3>Characters</h3><div class="scr" style="width:auto;height:auto;padding:16px;border-radius:12px;gap:10px"><div class="row" style="gap:16px;align-items:flex-end">' + loloBig('88px') + apo(APO_THINK, '84px') + apo(APO_WORRY, '84px') + '</div>' +
+    '<p class="small"><b>Lolo</b> (left): elder AI guide, always shown with the “AI guide” label. Placeholder art for the illustrator. <b>Apo</b> (right): the student, from the team’s Figma.</p></div></div>' +
+  '</div></section>';
+FLOWS.forEach(f => {
+  html += '<section class="flow" id="' + f.id + '"><div class="flow-h"><h2>' + f.title + '</h2><code>' + f.code + '01–' + String(f.screens.length).padStart(2, '0') + '</code><p>' + f.desc + '</p></div><div class="frames">' +
+    f.screens.map(s => '<article class="frame" id="f-' + s.id + '"><div class="frame-label"><span class="fid">' + s.id + '</span><span class="fname">' + s.name + '</span></div><div class="phone-box"><div class="phone">' + screenHTML(s) + '</div></div><p class="fnote">' + s.note + '</p></article>').join('') +
+    '</div></section>';
+});
+document.getElementById('flows').innerHTML = html;
+
+/* fit phones to narrow screens */
+function fit() {
+  document.querySelectorAll('.phone-box').forEach(box => {
+    const w = box.clientWidth || 390;
+    const s = Math.min(1, w / 390);
+    const ph = box.firstElementChild;
+    ph.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+    box.style.height = (844 * s) + 'px';
+  });
+}
+window.addEventListener('resize', fit);
+
+/* prototype */
+const pick = document.getElementById('proto-pick');
+pick.innerHTML = FLOWS.map(f => '<optgroup label="' + f.title + '">' + f.screens.map(s => '<option value="' + s.id + '">' + s.id + ' · ' + s.name + '</option>').join('') + '</optgroup>').join('');
+let cur = 'O-01';
+function show(id) {
+  if (!byId[id]) return;
+  cur = id; pick.value = id;
+  document.getElementById('proto-phone').innerHTML = screenHTML(byId[id]);
+  document.getElementById('p-note').innerHTML = byId[id].note;
+  try { history.replaceState(null, '', '#p-' + id); } catch (e) {}
+  fit();
+}
+pick.addEventListener('change', () => show(pick.value));
+document.getElementById('p-prev').addEventListener('click', () => { const i = ALL.findIndex(s => s.id === cur); show(ALL[(i - 1 + ALL.length) % ALL.length].id); });
+document.getElementById('p-next').addEventListener('click', () => { const i = ALL.findIndex(s => s.id === cur); show(ALL[(i + 1) % ALL.length].id); });
+
+function setMode(m) {
+  document.body.classList.toggle('mode-proto', m === 'proto');
+  document.getElementById('m-board').setAttribute('aria-pressed', m === 'board');
+  document.getElementById('m-proto').setAttribute('aria-pressed', m === 'proto');
+  document.getElementById('jump').hidden = m === 'proto';
+  if (m === 'proto') show(cur); else { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  fit();
+}
+document.getElementById('m-board').addEventListener('click', () => setMode('board'));
+document.getElementById('m-proto').addEventListener('click', () => setMode('proto'));
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-go]');
+  if (!t || !t.closest('.scr')) return;
+  e.preventDefault();
+  const id = t.getAttribute('data-go');
+  if (document.body.classList.contains('mode-proto')) { show(id); return; }
+  const fr = document.getElementById('f-' + id);
+  if (!fr) return;
+  fr.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  fr.classList.add('flash'); setTimeout(() => fr.classList.remove('flash'), 1400);
+});
+
+const h = (location.hash || '').slice(1);
+if (h.indexOf('p-') === 0 && byId[h.slice(2)]) { cur = h.slice(2); setMode('proto'); } else { fit(); }
+})();
+</script>
+</body>
+</html>
