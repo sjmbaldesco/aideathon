@@ -11,6 +11,7 @@ Hakbang is a proposed education-focused platform for Filipino high school and co
 | [Project brief](docs/PROJECT_BRIEF.md) | Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created |
 | [Current status](docs/CURRENT_STATE.md) | Proposal priorities, qualification gate and outstanding work |
 | [Competition guidelines](aideathon_guidelines.md) | Supplied submission requirements and schedule |
+| [UI/UX mockups](design/README.md) | LawLo MVP screens, states and design tokens (Banig Pop) for the build |
 | [Coach feedback](AIdeathon_Feedback.pdf) | Original feedback; the current brief governs the student-focused direction |
 
 Features and outcomes are proposed. No application, approved curriculum, completed legal review, measured impact, partnership or submission is claimed.
