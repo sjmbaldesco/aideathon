@@ -1,5 +1,6 @@
 "use client";
 
+import { Focus } from "@/lib/ui/focus";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/AppProvider";
@@ -96,6 +97,13 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
     setFailed(false);
     setSheet(null);
     setPhase(next);
+  };
+
+  // The app keeps a screen alive after leaving it, so a finished lesson is put back to its start on the way out.
+  const restart = () => {
+    setOutcomes({});
+    setAttempted([]);
+    go(lesson.reading ? { at: "reading" } : { at: "question", index: 0 });
   };
 
   const nextAfter = (index: number): Phase =>
@@ -204,7 +212,8 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
     const read = () => (voice.reading ? voice.stop() : void voice.start(paragraphs.map((text) => ({ label: title, text }))));
     return (
       <>
-        <div className="in" data-focus>
+        <div className="in">
+          <Focus />
           <StepsHeader label={`${title} · ${t("lesson.of", { n: 1, m: total })}`} step={1} of={total} backHref={backHref} />
           <div className="row">
             <h1 className="grow" style={{ fontSize: 29 }}>
@@ -296,7 +305,8 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
             { label: tl(question.title), text: `${tl(question.prompt)} ${question.options.map((o) => tl(o.text)).join(". ")}` },
           ]);
     return (
-      <div className="in" data-focus>
+      <div className="in">
+        <Focus />
         <StepsHeader
           label={phase.retry ? t(phase.retry.repeat ? "retry.capSame" : "retry.cap") : `${title} · ${t("lesson.of", { n: step, m: total })}`}
           step={step}
@@ -372,16 +382,22 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
       const rightText =
         question.kind === "single"
           ? tl(question.options.find((o) => feedback.score.options.some((r) => r.id === o.id && r.correct))!.text)
-          : tl(question.prompt);
+          : question.options
+              .filter((o) => feedback.score.options.some((r) => r.id === o.id && r.correct))
+              .map((o) => tl(o.text))
+              .join(" ");
       return (
         <>
-          <div className="in" data-focus style={{ gap: 10 }}>
+          <div className="in" style={{ gap: 10 }}>
+            <Focus />
             {header}
             <div className="hero" style={{ background: "var(--b-pandan-deep)", color: "#fff", minHeight: 150 }}>
               <span className="stamp" style={{ background: "#fff" }}>
                 {t("stamp.right")} <small>{t("stamp.right.s")}</small>
               </span>
-              <p style={{ fontSize: 21, fontWeight: 800, lineHeight: 1.15, marginTop: 10, maxWidth: "11em" }}>{rightText}</p>
+              <p style={{ fontSize: question.kind === "single" ? 21 : 17, fontWeight: 800, lineHeight: 1.15, marginTop: 10, maxWidth: question.kind === "single" ? "11em" : "13em" }}>
+                {rightText}
+              </p>
               <Lolo width={92} style={{ position: "absolute", right: -6, bottom: -28 }} />
             </div>
             <div className="card">
@@ -437,7 +453,8 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
     const canRetry = !phase.isRetry && feedback.retry !== null;
     return (
       <>
-        <div className="in" data-focus style={{ gap: 10 }}>
+        <div className="in" style={{ gap: 10 }}>
+          <Focus />
           {header}
           <div className="card">
             <p className="sm">{tl(question.situation)}</p>
@@ -547,7 +564,8 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
     seen: { tone: "plain", icon: "book", key: "done.seen" },
   } as const;
   return (
-    <div className="in" data-focus>
+    <div className="in">
+      <Focus />
       <div className="hero dal banig center" style={{ minHeight: 230, justifyContent: "flex-end", paddingBottom: 18 }}>
         <Lolo width={140} />
         <h1>{t("done.title")}</h1>
@@ -580,12 +598,12 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
       <div className="fill" />
       <div className="row">
         {content.askAvailable && (
-          <Link className="btn soft grow" href="/">
+          <Link className="btn soft grow" href="/" onClick={restart}>
             <Icon name="chat" />
             {t("done.ask")}
           </Link>
         )}
-        <Link className="btn cta grow" href="/learn">
+        <Link className="btn cta grow" href="/learn" onClick={restart}>
           {t("done.more")}
         </Link>
       </div>

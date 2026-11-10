@@ -1,5 +1,6 @@
 "use client";
 
+import { Focus } from "@/lib/ui/focus";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import { Icon } from "@/components/Icon";
@@ -18,7 +19,8 @@ export function About() {
   const { content, t } = useApp();
   const router = useRouter();
   return (
-    <div className="in" data-focus>
+    <div className="in">
+      <Focus />
       <BackButton onClick={() => router.back()} />
       <div className="row" style={{ gap: 12 }}>
         <Face size={56} />

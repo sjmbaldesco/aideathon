@@ -1,5 +1,6 @@
 "use client";
 
+import { Focus } from "@/lib/ui/focus";
 import Link from "next/link";
 import { useState } from "react";
 import { useApp } from "@/components/AppProvider";
@@ -18,7 +19,8 @@ export function LawDetail({ sourceId }: { sourceId: string }) {
   const lessons = content.lessons.filter((l) => source.lessonIds.includes(l.id));
 
   return (
-    <div className="in" data-focus>
+    <div className="in">
+      <Focus />
       <BackButton href="/library" />
       <div className="hero" style={{ background: "var(--b-mangga)", minHeight: 120 }}>
         <p className="cap">{source.shortTitle}</p>

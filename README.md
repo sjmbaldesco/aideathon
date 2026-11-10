@@ -22,11 +22,17 @@ Needs Node.js 22 or newer.
 
 ```bash
 npm install
-cp .env.example .env.local   # then add your keys to .env.local
+cp .env.example .env.local   # then add GROQ_API_KEY to .env.local
 npm run dev                  # http://localhost:3000
 ```
 
-The app runs without keys: lessons and scoring work, Ask reports that it is unavailable, and the microphone is hidden. `.env.example` lists every setting. Keys go in `.env.local` locally and in the host's environment variables when deployed. Never commit them.
+LawLo needs one key, and it is free: a Groq API key from <https://console.groq.com/keys> (no card). It powers Ask and the microphone. Read aloud uses the phone's own voice. The app also runs without the key: lessons and scoring work, Ask says it is unavailable, and the microphone is hidden. `.env.example` lists every setting. Keys go in `.env.local` locally and in the host's environment variables when deployed. Never commit them.
+
+There is no real lesson content yet. To try every screen before it exists, run with the made-up sample lesson, which the app labels as not a real law:
+
+```bash
+LAWLO_SAMPLE_CONTENT=1 npm run dev
+```
 
 | Command | What it does |
 | --- | --- |
@@ -40,5 +46,7 @@ The app runs without keys: lessons and scoring work, Ask reports that it is unav
 ## Honest limits
 
 - No lesson content has been source-checked by the team or reviewed by a lawyer. Until it is, the app labels it "AI-drafted. Team source check pending. Legal review pending."
+- Ask, the microphone and read aloud have not been run against the live services or on real phones yet. The screens were checked in a phone-sized desktop browser with the AI replies mocked.
+- The Filipino interface wording was drafted by AI and needs a native speaker's review.
 - No measured impact, partnership, submission or qualification is claimed.
 - The human team creates its own competition deck and video. Keep school IDs/COR, secrets and personal stories outside Git.

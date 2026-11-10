@@ -1,5 +1,6 @@
 "use client";
 
+import { Focus } from "@/lib/ui/focus";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import { Icon } from "@/components/Icon";
@@ -25,7 +26,8 @@ export function TopicScreen({ topicId }: { topicId: string }) {
   const trust = weakestTrust(lessons.map((l) => l.trust));
 
   return (
-    <div className="in" data-focus>
+    <div className="in">
+      <Focus />
       <BackButton href="/learn" />
       <div className="hero" style={{ background: "var(--b-mangga)", minHeight: 132 }}>
         <span style={{ width: 44, height: 44, borderRadius: 14, background: "rgba(255,255,255,.75)", display: "grid", placeItems: "center" }}>

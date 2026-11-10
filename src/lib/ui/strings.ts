@@ -335,6 +335,7 @@ const entries = {
   "learn.continue": { en: "Continue", fil: "Ituloy" },
   "learn.start": { en: "Start", fil: "Simulan" },
   "learn.keepGoing": { en: "Keep going", fil: "Ituloy" },
+  "learn.again": { en: "Practise again", fil: "Sanayin ulit" },
   "learn.situations": { en: "{n} situations", fil: "{n} sitwasyon" },
   "learn.situation1": { en: "1 situation", fil: "1 sitwasyon" },
   "learn.topics": { en: "Topics", fil: "Mga paksa" },

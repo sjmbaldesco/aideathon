@@ -1,5 +1,6 @@
 "use client";
 
+import { Focus } from "@/lib/ui/focus";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -32,7 +33,8 @@ export function Onboarding() {
   if (step === 0) {
     return (
       <>
-        <div className="banig" data-focus style={{ position: "absolute", inset: 0, backgroundColor: "var(--b-ube)" }} />
+        <Focus />
+        <div className="banig" style={{ position: "absolute", inset: 0, backgroundColor: "var(--b-ube)" }} />
         <div className="in" style={{ position: "relative", color: "#fff", paddingTop: 40 }}>
           <p className="cap" style={{ color: "var(--b-mangga)" }}>
             {t("o1.cap")}
@@ -82,7 +84,8 @@ export function Onboarding() {
 
   if (step === 1) {
     return (
-      <div className="in" data-focus>
+      <div className="in">
+        <Focus />
         {header}
         <div className="row" style={{ alignItems: "flex-end", gap: 0 }}>
           <Lolo width={128} style={{ marginLeft: -8 }} />
@@ -116,7 +119,8 @@ export function Onboarding() {
 
   if (step === 2) {
     return (
-      <div className="in" data-focus>
+      <div className="in">
+        <Focus />
         {header}
         <h1>{t("o3.title")}</h1>
         <p className="mut" style={{ marginTop: -6 }}>
@@ -146,7 +150,8 @@ export function Onboarding() {
   }
 
   return (
-    <div className="in" data-focus>
+    <div className="in">
+      <Focus />
       {header}
       <h1>{t("o4.title")}</h1>
       <p className="mut" style={{ marginTop: -6 }}>

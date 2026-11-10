@@ -10,6 +10,8 @@
 - The human team creates the competition deck and video under the supplied rules; do not generate submission presentation media. Flag conflicts with supplied requirements without inventing a waiver.
 - Before pushing, run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. Make focused Conventional Commits and ship through pull requests, not direct pushes to `main`.
 - Build screens only from mockups the team has approved (`design/`).
+- AI and speech-to-text run on Groq's free tier (`GROQ_API_KEY`); read aloud uses the device's own voice. Do not add Gemini: its API terms bar apps likely to be used by people under 18.
+- To see the screens before real content exists, run `LAWLO_SAMPLE_CONTENT=1 npm run dev`. The sample bundle (`content/sample/`) is made up and must never be presented as law.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

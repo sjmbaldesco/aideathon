@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useNavHidden } from "@/lib/ui/focus";
 import { useApp } from "./AppProvider";
 import { Icon } from "./Icon";
 
@@ -20,8 +21,8 @@ const sizeClass = { standard: "", large: " tx-l", largest: " tx-xl" } as const;
 
 /**
  * The phone-width frame every screen sits in: the mode colour, the text size,
- * and the navigation pill. A screen that needs the whole height marks its
- * content with `data-focus`, and the pill steps aside.
+ * and the navigation pill. A screen that needs the whole height renders
+ * `<Focus />`, and the pill steps aside.
  */
 export function Shell({ children }: { children: React.ReactNode }) {
   const { ready, prefs, content, t } = useApp();
@@ -35,27 +36,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }, [firstRun, router]);
 
   const lang = prefs.language === "en" ? "en" : "fil";
-
-  if (!ready || firstRun) {
-    return (
-      <div className="scr ask" lang={lang}>
-        <div className="banig" style={{ position: "absolute", inset: 0, backgroundColor: "var(--b-ube)" }} />
-        <div className="in center" style={{ position: "relative", justifyContent: "center", color: "#fff" }}>
-          <div style={{ fontSize: 64, fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 0.9 }}>
-            Law<span style={{ color: "var(--b-mangga)" }}>Lo</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+  const navHidden = useNavHidden();
   const on = pathname.startsWith("/library") ? "lib" : pathname.startsWith("/settings") ? "set" : mode;
 
   return (
     <div className={`scr ${mode}${sizeClass[prefs.textSize]}`} lang={lang}>
       {content.sample && <p className="sample">{t("sample.banner")}</p>}
       {children}
-      <nav className="nav" aria-label={t("nav.main")}>
+      {/* Covers the screen until this device's preferences are read, and while a new visitor is sent to first run. */}
+      {(!ready || firstRun) && (
+        <div className="splash banig" aria-hidden="true">
+          <div style={{ fontSize: 64, fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 0.9 }}>
+            Law<span style={{ color: "var(--b-mangga)" }}>Lo</span>
+          </div>
+        </div>
+      )}
+      <nav className="nav" aria-label={t("nav.main")} hidden={navHidden}>
         <Link className={`side${on === "lib" ? " on" : ""}`} href="/library" aria-label={t("nav.library")}>
           <Icon name="library" />
         </Link>

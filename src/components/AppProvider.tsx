@@ -14,31 +14,30 @@ export interface Capabilities {
   speechToText: boolean;
 }
 
-interface App {
+interface Shared {
   content: PublicContent;
-  /** False while the page is still the server's copy and preferences are not read yet. */
+  capabilities: Capabilities | null;
+  conversation: Conversation | null;
+  setConversation: (conversation: Conversation | null) => void;
+}
+
+interface App extends Shared {
+  /**
+   * False on the server and while the page is being attached in the browser.
+   * Until it is true every screen shows the same defaults the server sent, so
+   * nothing that depends on this device may be read before then.
+   */
   ready: boolean;
   prefs: Prefs;
   t: Translate;
   /** Picks authored text for the student's language. Filipino falls back to English. */
   tl: (text: Localized) => string;
   formatDate: (isoDate: string) => string;
-  capabilities: Capabilities | null;
-  conversation: Conversation | null;
-  setConversation: (conversation: Conversation | null) => void;
 }
 
-const AppContext = createContext<App | null>(null);
-
-export function useApp(): App {
-  const app = useContext(AppContext);
-  if (!app) throw new Error("useApp needs AppProvider above it.");
-  return app;
-}
+const AppContext = createContext<Shared | null>(null);
 
 export function AppProvider({ content, children }: { content: PublicContent; children: React.ReactNode }) {
-  const stored = usePrefs();
-  const prefs = stored ?? defaultPrefs;
   const [capabilities, setCapabilities] = useState<Capabilities | null>(null);
   const [conversation, setConversation] = useState<Conversation | null>(null);
 
@@ -57,14 +56,34 @@ export function AppProvider({ content, children }: { content: PublicContent; chi
     };
   }, []);
 
-  const app = useMemo<App>(() => {
+  const shared = useMemo<Shared>(
+    () => ({ content, capabilities, conversation, setConversation }),
+    [content, capabilities, conversation],
+  );
+  return <AppContext.Provider value={shared}>{children}</AppContext.Provider>;
+}
+
+/**
+ * Preferences are read here, in each screen, and not once at the top. Parts of
+ * a page attach to the server's HTML at different moments; reading in place
+ * means each part starts from the server's defaults and switches afterwards.
+ */
+export function useApp(): App {
+  const shared = useContext(AppContext);
+  if (!shared) throw new Error("useApp needs AppProvider above it.");
+  const stored = usePrefs();
+  const prefs = stored ?? defaultPrefs;
+  const ready = stored !== null;
+
+  return useMemo<App>(() => {
     const dates = new Intl.DateTimeFormat(prefs.language === "en" ? "en-PH" : "fil-PH", {
       dateStyle: "medium",
       timeZone: "UTC",
     });
     return {
-      content,
-      ready: stored !== null,
+      ...shared,
+      capabilities: ready ? shared.capabilities : null,
+      ready,
       prefs,
       t: translator(prefs.language),
       tl: (text) => (prefs.language === "en" ? text.en : (text.fil ?? text.en)),
@@ -72,11 +91,6 @@ export function AppProvider({ content, children }: { content: PublicContent; chi
         const date = new Date(`${isoDate}T00:00:00Z`);
         return Number.isNaN(date.getTime()) ? isoDate : dates.format(date);
       },
-      capabilities,
-      conversation,
-      setConversation,
     };
-  }, [content, stored, prefs, capabilities, conversation]);
-
-  return <AppContext.Provider value={app}>{children}</AppContext.Provider>;
+  }, [shared, prefs, ready]);
 }

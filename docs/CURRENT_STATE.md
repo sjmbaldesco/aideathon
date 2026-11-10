@@ -6,27 +6,36 @@ Updated November 10, 2026. **Stage: MVP under construction; qualification not co
 
 On November 10, 2026 the team renamed the app from Hakbang to LoLaw and then to **LawLo**, and instructed that the MVP be built now, before the finalist announcement. That instruction is the explicit scope change the earlier no-build rule was waiting for. No organizer was contacted and no organizer ruling is recorded.
 
+The same day the team approved the "Banig Pop" mockups and chose free services: Groq for the AI and for speech-to-text, and the phone's own voice for read aloud. Gemini was dropped because its API terms bar apps likely to be used by people under 18.
+
 ## What exists in this repo
 
 - The [six-point brief](PROJECT_BRIEF.md), including a fictional student-fare illustration. It is proposal material, not app content.
-- A Next.js app with the **engine but not the screens**: content schema and build-time checks, scoring from prepared keys, the Ask pipeline, Claude and Gemini adapters, and the API endpoints. See [Architecture](ARCHITECTURE.md).
-- Unit tests for the engine, run against a made-up fixture that is clearly not legal content.
-- A placeholder home page that says the screens are not built.
+- The **engine**: content schema and build-time checks, scoring from prepared keys, the Ask pipeline, Groq adapters, and the API endpoints. See [Architecture](ARCHITECTURE.md).
+- The **screens**, built from the approved mockups: first run, Ask (voice or typed, clarifying questions, answer board, safety, out-of-scope, AI-down and wait states), Learn (topics, reading, practice, feedback, retry, summary), Library, Settings and About, in English, Filipino and Taglish with three text sizes.
+- Unit tests for the engine (72), run against a made-up sample bundle that is clearly not legal content.
+
+## What has and has not been checked
+
+- Checked: typecheck, lint, tests and the production build pass. Every screen was opened in a phone-sized desktop browser (390 by 844) with the sample bundle and with the AI replies mocked, and compared with the mockups.
+- **Not checked: anything live.** No Groq key is configured, so Ask, transcription and rewording have not run against the real service. The microphone and read aloud have not been tried on a real phone.
+- The Filipino interface wording was drafted by AI. A native speaker on the team should review it (`src/lib/ui/strings.ts`).
+- The referral numbers on the safety screen (911, Makabata 1383, Bantay Bata 163, NCMH 1553) are shown as "pending verification" until the team confirms them.
 
 ## What does not exist yet
 
-- **No lesson content.** The bundle has four topics marked "coming soon" and a draft safety referral. The first two modules planned are student fare discounts (RA 11314) and police questioning (1987 Constitution Art. III Sec. 12, RA 7438), written from the official texts and labeled as AI-drafted until the team checks them.
-- **No student-facing screens.** They will be built from the mockups once the team approves them.
-- **No live AI or speech run.** The adapters have not been exercised against the real APIs because no keys are configured.
+- **No lesson content.** The bundle has five topics marked "coming soon" and a draft safety referral, so a normal run shows empty Learn and Library screens and Ask covers nothing. The first two modules planned are student fare discounts (RA 11314) and police questioning (1987 Constitution Art. III Sec. 12, RA 7438), written from the official texts and labeled as AI-drafted until the team checks them. `LAWLO_SAMPLE_CONTENT=1` adds a made-up sample lesson in development so the screens can be tried.
+- **Mockup frames not built:** offline lessons, the "lesson was updated" notice, scene illustrations, live words while recording, typed answers to a clarifying question, and follow-up questions inside one answer.
 - No deployment, team source check, legal review, measured impact, partnership, submission confirmation or qualification evidence is recorded. Public pilot still requires qualified Philippine legal review.
 
 ## Milestones
 
-1. **Engine** (this change): content checks, scoring, Ask pipeline, endpoints, tests.
-2. **Content:** two sourced modules; team source check of every passage.
-3. **Screens:** build from approved mockups; connect keys; test voice on real phones.
-4. **Evaluate:** fixed question set for the model choice; the team's own Taglish clips for speech-to-text.
-5. **Finals deliverables** due December 1, 2026: prototype, repo, and the human-made deck.
+1. **Engine:** done.
+2. **Screens:** done from the approved mockups; live voice and AI still to be tried on real phones.
+3. **Content:** two sourced modules; team source check of every passage.
+4. **Go live:** add `GROQ_API_KEY`, turn on Zero Data Retention, deploy to Vercel.
+5. **Evaluate:** fixed question set for routing; the team's own Taglish clips for speech-to-text.
+6. **Finals deliverables** due December 1, 2026: prototype, repo, and the human-made deck.
 
 ## Competition verification — November 9, 2026
 
@@ -36,7 +45,7 @@ On November 10, 2026 the team renamed the app from Hakbang to LoLaw and then to 
 
 ## Preliminary evidence
 
-The no-build gate was settled by the team's scope change above, not by an organizer ruling. Do not describe proposal-only material, or the engine without screens, as a working app. The user explicitly declined permission to contact organizers; preserve that instruction.
+The no-build gate was settled by the team's scope change above, not by an organizer ruling. Do not describe proposal-only material, or screens running on sample content with mocked AI replies, as a working app with real legal content. The user explicitly declined permission to contact organizers; preserve that instruction.
 
 Prepared clarification for CAIST, `caist@g.batstate-u.edu.ph`, an administrator address in the official rules:
 

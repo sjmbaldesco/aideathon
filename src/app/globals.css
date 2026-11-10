@@ -218,5 +218,9 @@ body { background: var(--b-ink); color: var(--b-ink); font-family: var(--font); 
 .scr .sample { background: var(--b-gumamela-deep); color: #fff; font-size: 12px; font-weight: 700; text-align: center; padding: 4px 12px; flex-shrink: 0; }
 .scr .reading p { transition: background .2s; }
 .scr .toast { position: absolute; left: 16px; right: 16px; bottom: 96px; z-index: 7; animation: rise .22s ease-out; }
-.scr:has([data-focus]) > .nav { display: none; }
+.scr .nav[hidden] { display: none; }
+.scr .splash { position: absolute; inset: 0; z-index: 20; background-color: var(--b-ube); color: #fff; display: grid; place-items: center; }
 .scr .set[role="switch"] { cursor: pointer; }
+/* Largest text: tile details and the Lolo pose step aside so the verdict stays readable. */
+.scr.tx-xl .tile .d, .scr.tx-xl .tile .ic, .scr.tx-xl .hero img.lolo { display: none; }
+.scr.tx-xl .tile { min-height: 64px; justify-content: center; }

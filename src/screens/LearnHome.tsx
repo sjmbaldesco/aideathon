@@ -17,7 +17,8 @@ export function LearnHome() {
     return lessonState(progress[lessonId], lesson.questions.map((q) => q.id));
   };
   const next = lessons.find((l) => state(l.id) !== "done") ?? lessons[0];
-  const returning = lessons.some((l) => state(l.id) !== "new");
+  const allDone = lessons.length > 0 && lessons.every((l) => state(l.id) === "done");
+  const returning = !allDone && lessons.some((l) => state(l.id) !== "new");
   const count = (n: number) => (n === 1 ? t("learn.situation1") : t("learn.situations", { n }));
 
   // Topics with lessons come first, and the first of them gets the tall tile.
@@ -39,7 +40,7 @@ export function LearnHome() {
       {next ? (
         <div className="hero dal banig" style={{ minHeight: 170 }}>
           <p className="cap">
-            {t(lessons.every((l) => state(l.id) === "done") ? "learn.allDone" : state(next.id) === "new" ? "learn.startHere" : "learn.continue")}
+            {t(allDone ? "learn.allDone" : state(next.id) === "new" ? "learn.startHere" : "learn.continue")}
           </p>
           <p style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.03em", maxWidth: "8.5em" }}>{tl(next.title)}</p>
           {state(next.id) === "in_progress" ? (
@@ -55,7 +56,7 @@ export function LearnHome() {
             </p>
           )}
           <Link className="btn dark sm" style={{ alignSelf: "flex-start", marginTop: 4 }} href={`/learn/lesson/${next.id}`}>
-            {t(state(next.id) === "in_progress" ? "learn.keepGoing" : "learn.start")} <Icon name="chev" />
+            {t(allDone ? "learn.again" : state(next.id) === "in_progress" ? "learn.keepGoing" : "learn.start")} <Icon name="chev" />
           </Link>
           <Lolo width={132} style={{ position: "absolute", right: -10, bottom: -34 }} />
         </div>
@@ -72,7 +73,7 @@ export function LearnHome() {
 
       <div className="row">
         <p className="cap mut grow">{t("learn.topics")}</p>
-        {prefs.saveProgress && returning && (
+        {prefs.saveProgress && (returning || allDone) && (
           <span className="tag plain">
             <Icon name="lock" />
             {t("learn.saved")}

@@ -4,7 +4,17 @@ Updated November 10, 2026. This describes the code in this repo, not a plan.
 
 ## Stack
 
-Next.js (App Router) with TypeScript and Tailwind, meant for Vercel. Content is JSON in the repo. There is no database, no vector store and no account system. Claude handles routing and rewording; Gemini handles speech-to-text and read aloud; Groq Whisper is an alternate speech-to-text behind the same interface.
+Next.js (App Router) with TypeScript and Tailwind, meant for Vercel. Content is JSON in the repo. There is no database, no vector store and no account system.
+
+Everything runs on free services:
+
+| Job | Service | Notes |
+| --- | --- | --- |
+| Routing a question, rewording explanations | Groq, open models (`openai/gpt-oss-120b` to route, `openai/gpt-oss-20b` to reword) | Strict JSON output, temperature 0 |
+| Speech-to-text | Groq Whisper (`whisper-large-v3`) | The student edits the transcript before sending |
+| Read aloud | The phone's own voice (`speechSynthesis`) | No network call. Filipino needs a Filipino voice on the device; without one the app says so |
+
+One key, `GROQ_API_KEY`, covers both Groq jobs. Gemini is deliberately not used: its API terms bar apps directed at or likely to be used by people under 18, and LawLo's learners include high school students. `AI_PROVIDER=anthropic` switches the model to Claude for a team with a paid key; speech stays on Groq.
 
 ## What the model may do
 
@@ -26,7 +36,27 @@ It never decides a legal outcome, never scores an answer, and never supplies a s
 
 Questions about abuse, violence, self-harm or immediate danger get a fixed referral to people who can help, and no legal answer.
 
-Practice works the same way without the model: `POST /api/feedback` rescores the answer from the prepared key on the server. The model is asked only to reword the reviewed rationale after a wrong answer.
+Practice works the same way without the model: `POST /api/feedback` rescores the answer from the prepared key on the server. The screen shows the key and the team's explanation first; the model is then asked only to reword the reviewed rationale after a wrong answer, and the team's text stays if that fails.
+
+`POST /api/reword` backs the "explain it more simply" switch. It rewords a lesson reading or an answer's explanation that the browser names by id; the reviewed text is looked up on the server, never sent by the browser.
+
+When Groq's free limit is reached, the endpoints answer 429 with a wait time and the screen shows a countdown with "Practise while you wait".
+
+## Screens
+
+Built from the approved mockups in `design/` (the "Banig Pop" direction, Geom typeface).
+
+| Route | Screen |
+| --- | --- |
+| `/` | Ask: speak or type, check the transcript, up to two prepared questions back, then the answer board (Why, Legal basis, What you can do, Learn more) |
+| `/learn`, `/learn/[topicId]`, `/learn/lesson/[lessonId]` | Topics, a topic's lessons, and a lesson: short reading, practice, feedback, one similar retry, summary |
+| `/library`, `/library/[sourceId]` | Laws and lessons, search, exact passage text with its review record |
+| `/settings`, `/about`, `/welcome` | Preferences, what LawLo is and is not, first run |
+
+The browser receives `PublicContent` (`src/lib/content/views.ts`): topics, lessons, questions and passages without answer keys, rationales or branch explanations. Those stay on the server.
+
+Not built from the mockups: offline lessons, the "lesson was updated" notice, scene illustrations, live words while recording (a timer shows instead), typed answers to a clarifying question, and follow-up questions inside one answer ("Ask another question" starts a new one).
+
 
 ## Content and review
 
@@ -44,14 +74,17 @@ Withholding cascades: a rule or question is withheld if any passage it rests on 
 
 ## Privacy and abuse limits
 
-- No accounts. Preferences and progress are meant to stay on the device.
+- No accounts. Preferences stay in the browser's storage on the device. Progress is kept there only if the student turns saving on; otherwise it is gone when the tab closes. The Ask conversation lives in memory only.
+- Groq receives the question text and the recording for one reply. The team should turn on Zero Data Retention in the Groq console (Data Controls).
 - Questions, transcripts and audio are used for one reply and are not stored or logged. Error logs record only the error type.
 - The POST endpoints refuse cross-site browser requests, cap body sizes, and rate-limit per network using a salted hash held in memory.
 - The in-memory rate limit is a courtesy brake. The real cost ceiling is the spend limit set in each provider's console.
 
 ## Known unknowns
 
-- The Gemini and Claude adapters type-check against their SDKs but have not been run against the live APIs, because no keys are configured yet.
-- Browsers record WebM/Opus or MP4/AAC. Whether Gemini transcription accepts both as sent is untested; the fallback is to record WAV in the browser.
-- No published benchmark covers Taglish speech-to-text. The plan is to compare providers on 15 to 20 of the team's own clips.
-- Opus versus Haiku for routing quality and cost is to be decided on a fixed question set once keys exist (`AI_MODEL`).
+- The Groq adapters are tested against a fake server, not the live API, because no key is configured yet. The first live run should confirm the two model names and the strict JSON mode.
+- Recording, transcription and read aloud have not been tried on real phones. Browsers record WebM/Opus or MP4/AAC; Groq Whisper lists both, untested here.
+- No published benchmark covers Taglish speech-to-text. The plan is to try 15 to 20 of the team's own clips.
+- Groq's free limits are per key and shared by every student using the app at once. A demo day crowd may hit them; the app then shows the wait screen.
+- Routing quality is to be checked on a fixed question set once real content exists.
+- Groq's terms on use by minors should be read by the team before a public pilot.

@@ -1,5 +1,6 @@
 "use client";
 
+import { Focus } from "@/lib/ui/focus";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useApp } from "@/components/AppProvider";
@@ -64,6 +65,9 @@ const subscribeOnline = (notify: () => void) => {
   };
 };
 
+const subscribeNever = () => () => {};
+const currentHour = () => new Date().getHours();
+
 const topicIcons: Record<string, IconName> = { school: "school", shield: "shield", lock: "lock", home: "house", bus: "bus" };
 const starterColours = ["var(--b-mangga)", "var(--b-gumamela-50)", "var(--b-dagat-50)", "var(--b-pandan-50)"];
 
@@ -77,14 +81,14 @@ function clock(seconds: number): string {
  * lives in memory only and is gone when the app is closed.
  */
 export function AskFlow() {
-  const { content, prefs, t, tl, capabilities, conversation, setConversation } = useApp();
+  const { ready, content, prefs, t, tl, capabilities, conversation, setConversation } = useApp();
   const [draft, setDraft] = useState<Draft>(conversation ?? emptyDraft);
   const [reply, setReply] = useState<AskResponse | null>(conversation?.reply ?? null);
   const [stage, setStage] = useState<Stage>(conversation ? { at: "reply" } : { at: "home" });
   const [confirmNew, setConfirmNew] = useState(false);
   const request = useRef<AbortController | null>(null);
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
-  const [hour] = useState(() => new Date().getHours());
+  const hour = useSyncExternalStore(subscribeNever, currentHour, () => 12);
 
   useEffect(() => () => request.current?.abort(), []);
 
@@ -157,7 +161,8 @@ export function AskFlow() {
   );
   const recorder = useRecorder(onClip);
 
-  const voiceReady = capabilities?.speechToText === true && canRecord();
+  // Until the server has said what it can do, a device that can record is offered the mic.
+  const voiceReady = ready && canRecord() && capabilities?.speechToText !== false;
 
   const record = async () => {
     const problem = await recorder.start();
@@ -337,7 +342,8 @@ export function AskFlow() {
   if (stage.at === "recording") {
     const seconds = recorder.seconds ?? 0;
     return (
-      <div className="in center" data-focus style={{ justifyContent: "center", gap: 18 }}>
+      <div className="in center" style={{ justifyContent: "center", gap: 18 }}>
+        <Focus />
         <span className="tag bad" style={{ fontSize: 13 }} role="status">
           ● {t("rec.tag")} · {languageName}
         </span>
@@ -369,7 +375,8 @@ export function AskFlow() {
 
   if (stage.at === "transcribing") {
     return (
-      <div className="in center" data-focus style={{ justifyContent: "center", gap: 14 }}>
+      <div className="in center" style={{ justifyContent: "center", gap: 14 }}>
+        <Focus />
         <Lolo width={170} />
         <div className="row" role="status">
           <span className="spin" />
@@ -392,7 +399,8 @@ export function AskFlow() {
 
   if (stage.at === "review") {
     return (
-      <div className="in" data-focus>
+      <div className="in">
+        <Focus />
         <BackButton onClick={() => setStage({ at: "home" })} />
         <h1>{t("review.title")}</h1>
         <p className="mut" style={{ marginTop: -6 }}>
@@ -438,7 +446,8 @@ export function AskFlow() {
   /* ---------- typing ---------- */
   if (stage.at === "typing") {
     return (
-      <div className="in" data-focus>
+      <div className="in">
+        <Focus />
         <BackButton onClick={() => setStage(reply ? { at: "reply" } : { at: "home" })} />
         <h1>{t("type.title")}</h1>
         {stage.notice && (
@@ -479,7 +488,8 @@ export function AskFlow() {
   /* ---------- waiting and failures ---------- */
   if (stage.at === "checking") {
     return (
-      <div className="in" data-focus>
+      <div className="in">
+        <Focus />
         <BackButton onClick={cancelRequest} />
         <Said text={draft.question} voice={draft.fromVoice} />
         <div className="fill" style={{ display: "grid", placeItems: "center" }}>
@@ -527,7 +537,8 @@ export function AskFlow() {
     const known = reply.options.filter((o) => o.value !== "unknown");
     const unknown = reply.options.find((o) => o.value === "unknown");
     return (
-      <div className="in" data-focus>
+      <div className="in">
+        <Focus />
         <StepsHeader
           label={t("clarify.step", { n: reply.round, m: MAX_CLARIFICATIONS })}
           step={reply.round}
@@ -578,7 +589,8 @@ export function AskFlow() {
   if (reply.kind === "insufficient") {
     return (
       <>
-        <div className="in" data-focus style={{ gap: 10 }}>
+        <div className="in" style={{ gap: 10 }}>
+          <Focus />
           <div className="row">
             <BackButton onClick={() => setConfirmNew(true)} />
             <div className="grow b">{t("answer.title")}</div>
@@ -636,7 +648,8 @@ export function AskFlow() {
 
   if (reply.kind === "out_of_scope") {
     return (
-      <div className="in" data-focus>
+      <div className="in">
+        <Focus />
         <BackButton onClick={startOver} />
         <Said text={draft.question} voice={draft.fromVoice} />
         <div className="row" style={{ alignItems: "flex-end", gap: 4 }}>
@@ -684,7 +697,8 @@ export function AskFlow() {
 
   // safety
   return (
-    <div className="in" data-focus>
+    <div className="in">
+      <Focus />
       <BackButton onClick={startOver} />
       <Said text={draft.question} voice={draft.fromVoice} />
       <div className="hero" style={{ background: "var(--b-gumamela-50)", padding: 16 }}>
@@ -775,7 +789,8 @@ function Failed(props: {
 
   const waiting = stage.reason === "rate" && left > 0;
   return (
-    <div className="in" data-focus>
+    <div className="in">
+      <Focus />
       <BackButton onClick={props.onBack} />
       <Said text={draft.question} voice={draft.fromVoice} />
       <div className="fill" style={{ display: "grid", placeItems: "center" }}>
@@ -907,7 +922,8 @@ function AnswerBoard(props: { reply: Reply<"answer">; draft: Draft; onNew: () =>
 
   return (
     <>
-      <div className="in" data-focus style={{ gap: 10 }}>
+      <div className="in" style={{ gap: 10 }}>
+        <Focus />
         <div className="row">
           <BackButton onClick={props.onNew} />
           <div className="grow b">{t("answer.title")}</div>
@@ -1008,12 +1024,12 @@ function AnswerBoard(props: { reply: Reply<"answer">; draft: Draft; onNew: () =>
             }}
           />
           <div className="row">
-            <button type="button" className="btn soft grow" onClick={() => setSheet("law")}>
-              {t("tile.law")} <Icon name="chev" />
+            <button type="button" className="btn soft sm grow" style={{ paddingInline: 10 }} onClick={() => setSheet("law")}>
+              {t("tile.law")}
             </button>
             {steps > 0 && (
-              <button type="button" className="btn soft grow" onClick={() => setSheet("do")}>
-                {t("tile.do")} <Icon name="chev" />
+              <button type="button" className="btn soft sm grow" style={{ paddingInline: 10 }} onClick={() => setSheet("do")}>
+                {t("tile.do")}
               </button>
             )}
           </div>
