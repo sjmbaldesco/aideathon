@@ -13,6 +13,7 @@ LawLo is an education-focused app for Filipino high school and college students 
 | [Architecture](docs/ARCHITECTURE.md) | How a question flows, what the model may and may not do, privacy |
 | [Content guide](content/release/modules/README.md) | How to add a sourced module and record a review |
 | [Competition guidelines](aideathon_guidelines.md) | Supplied submission requirements and schedule |
+| [UI/UX mockups](design/README.md) | LawLo MVP screens, states and design tokens (Banig Pop) for the build |
 | [Coach feedback](AIdeathon_Feedback.pdf) | Original feedback; the current brief governs the student-focused direction |
 
 ## Run it
