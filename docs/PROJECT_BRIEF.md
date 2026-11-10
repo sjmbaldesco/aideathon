@@ -1,4 +1,4 @@
-# LoLaw — Project brief
+# LawLo — Project brief
 
 **Know your rights. Learn by doing.**
 
@@ -6,9 +6,9 @@ Education-focused civic literacy · Working concept · November 9, 2026
 
 ## Problem
 
-A student can know a right exists and still struggle to use that knowledge in an everyday situation. LoLaw addresses the gap between recalling civic information and recognizing which facts matter, applying a principle, and seeking reliable help.
+A student can know a right exists and still struggle to use that knowledge in an everyday situation. LawLo addresses the gap between recalling civic information and recognizing which facts matter, applying a principle, and seeking reliable help.
 
-[UNICEF Philippines reported in June 2026](https://www.unicef.org/philippines/stories/where-did-their-voices-go-4000-young-perspectives-participation) that its 2025 U-Report poll of over 4,000 respondents aged 13–30 found **85% knew their right to express views and be taken seriously, while 35% reported being invited and actively involved in community discussions or activities**. This voluntary poll supplies youth-participation context, not a representative national legal-literacy rate or proof that knowledge caused participation barriers. The specific practical-understanding gap LoLaw targets remains a hypothesis to validate with high school and college learners.
+[UNICEF Philippines reported in June 2026](https://www.unicef.org/philippines/stories/where-did-their-voices-go-4000-young-perspectives-participation) that its 2025 U-Report poll of over 4,000 respondents aged 13–30 found **85% knew their right to express views and be taken seriously, while 35% reported being invited and actively involved in community discussions or activities**. This voluntary poll supplies youth-participation context, not a representative national legal-literacy rate or proof that knowledge caused participation barriers. The specific practical-understanding gap LawLo targets remains a hypothesis to validate with high school and college learners.
 
 ## Target Users
 
@@ -16,7 +16,7 @@ Primary users are Filipino high school and college students learning civic conce
 
 ## AI-Powered Solution
 
-LoLaw is an interactive civic-literacy platform that uses AI to make verified legal information easier to understand and apply. Students explore reviewed learning materials, practise with realistic situations, and receive explanations suited to their chosen reading level and language. When a student makes a mistake, AI uses the selected choice, prepared key and reviewed rationale to explain the missed principle in accessible language. The experience then offers pre-reviewed retry practice on the same rule. Prepared keys determine the score; AI personalizes the explanation, not the law or grading.
+LawLo is an interactive civic-literacy platform that uses AI to make verified legal information easier to understand and apply. Students explore reviewed learning materials, practise with realistic situations, and receive explanations suited to their chosen reading level and language. When a student makes a mistake, AI uses the selected choice, prepared key and reviewed rationale to explain the missed principle in accessible language. The experience then offers pre-reviewed retry practice on the same rule. Prepared keys determine the score; AI personalizes the explanation, not the law or grading.
 
 Students can ask through text or spoken questions, respond to clarifying follow-ups, and read or listen to the answer. This supporting Ask experience gathers missing material facts before explaining what the compiled sources support. It shows exact legal references, practical reviewed next steps and related learning material, and states its limits when the evidence is insufficient. Spoken answers use the same validated content as written answers, including qualifications and source access.
 
@@ -31,7 +31,7 @@ The proposed answer uses the five sections:
 1. **Short answer:** Yes, eligible students can receive the discount on Saturday, subject to proof and coverage conditions.
 2. **Why:** The law includes weekends while enrolled. Specified contracted services are excluded, so service type matters.
 3. **Legal basis:** [RA 11314 §§3–5 and 9(a)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/88836); exact source text accessible from the citation.
-4. **What you can do:** Present required proof privately; ask the operator to reconsider. If refused, seek assistance through the LTFRB complaint route; never upload IDs to LoLaw.
+4. **What you can do:** Present required proof privately; ask the operator to reconsider. If refused, seek assistance through the LTFRB complaint route; never upload IDs to LawLo.
 5. **Learn more:** Related reviewed explanation and practice after curation; no live destination exists yet.
 
 Source text checked during AI-assisted research on November 9, 2026; **human source approval and qualified legal review pending**. [LTFRB’s published 2023 response](https://www.foi.gov.ph/requests/college-student-fare-discount-on-weekends-for-puvs-pujs-and-pubs/) also confirms weekend coverage. This narrow illustration does not settle all transport procedures or current implementing requirements; it is not publishable curriculum.
@@ -53,7 +53,7 @@ Students should become better able to recognize relevant facts, apply civic prin
 
 ## Value Created
 
-LoLaw gives students a free, approachable way to build practical civic understanding through active participation, accessible explanations and traceable sources. It can support independent learning and educator-facilitated discussion, while helping students bring useful understanding to their households and communities. Proposed school and LGU youth/community distribution remains subject to suitability, review and partner validation.
+LawLo gives students a free, approachable way to build practical civic understanding through active participation, accessible explanations and traceable sources. It can support independent learning and educator-facilitated discussion, while helping students bring useful understanding to their households and communities. Proposed school and LGU youth/community distribution remains subject to suitability, review and partner validation.
 
 ## Current planning boundary
 

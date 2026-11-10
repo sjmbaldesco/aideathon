@@ -23,7 +23,7 @@ export function getContent(): Content {
 
 /** Source names and rule titles, passed to speech-to-text so it spells them right. */
 export function speechVocabulary(content: Content): string[] {
-  const terms = new Set<string>(["LoLaw"]);
+  const terms = new Set<string>(["LawLo"]);
   for (const source of content.sources.values()) terms.add(source.shortTitle);
   for (const rule of content.rules.values()) terms.add(rule.title.en);
   return [...terms].slice(0, 50);

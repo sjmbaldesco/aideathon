@@ -6,7 +6,7 @@ import { assertSameOrigin, clientKey, errorResponse, HttpError, readBody, readJs
 import { createRateLimiter } from "@/lib/server/rate-limit";
 
 const post = (headers: Record<string, string>, body?: BodyInit) =>
-  new Request("https://lolaw.test/api/ask", { method: "POST", headers, body });
+  new Request("https://lawlo.test/api/ask", { method: "POST", headers, body });
 
 describe("createRateLimiter", () => {
   it("allows the limit, then blocks until the window ends", () => {
@@ -30,13 +30,13 @@ describe("createRateLimiter", () => {
 
 describe("assertSameOrigin", () => {
   it("accepts the app's own requests and tools that send no Origin", () => {
-    expect(() => assertSameOrigin(post({ origin: "https://lolaw.test", host: "lolaw.test" }))).not.toThrow();
-    expect(() => assertSameOrigin(post({ host: "lolaw.test" }))).not.toThrow();
+    expect(() => assertSameOrigin(post({ origin: "https://lawlo.test", host: "lawlo.test" }))).not.toThrow();
+    expect(() => assertSameOrigin(post({ host: "lawlo.test" }))).not.toThrow();
   });
   it("refuses another site's requests", () => {
-    expect(() => assertSameOrigin(post({ origin: "https://evil.test", host: "lolaw.test" }))).toThrow(HttpError);
-    expect(() => assertSameOrigin(post({ "sec-fetch-site": "cross-site", host: "lolaw.test" }))).toThrow(HttpError);
-    expect(() => assertSameOrigin(post({ origin: "null", host: "lolaw.test" }))).toThrow(HttpError);
+    expect(() => assertSameOrigin(post({ origin: "https://evil.test", host: "lawlo.test" }))).toThrow(HttpError);
+    expect(() => assertSameOrigin(post({ "sec-fetch-site": "cross-site", host: "lawlo.test" }))).toThrow(HttpError);
+    expect(() => assertSameOrigin(post({ origin: "null", host: "lawlo.test" }))).toThrow(HttpError);
   });
 });
 

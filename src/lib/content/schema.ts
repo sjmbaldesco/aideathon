@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Content contract for LoLaw.
+ * Content contract for LawLo.
  *
  * Everything a student can be scored on or told about the law lives in this
  * bundle and is written and checked by people. The model never adds to it at

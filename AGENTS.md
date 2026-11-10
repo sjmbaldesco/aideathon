@@ -1,6 +1,6 @@
 # Project guidance
 
-- Start with `README.md`, `docs/PROJECT_BRIEF.md`, `docs/CURRENT_STATE.md` and `docs/ARCHITECTURE.md`. The app is **LoLaw** (said "Lolo"); "Hakbang" was the earlier working name.
+- Start with `README.md`, `docs/PROJECT_BRIEF.md`, `docs/CURRENT_STATE.md` and `docs/ARCHITECTURE.md`. The app is **LawLo**; "Hakbang" and "LoLaw" were earlier working names.
 - Current stage is building the MVP. The team lifted the earlier no-build rule on November 10, 2026, before the finalist announcement. Qualification is still not confirmed; never write that it is.
 - Primary learners are Filipino high school and college students. Voice questions and spoken answers accompany text.
 - Present what exists accurately. Do not claim legal review, a team source check, measured impact, partnerships, submission or qualification without evidence in the repo. Label anything scripted or mocked as such.

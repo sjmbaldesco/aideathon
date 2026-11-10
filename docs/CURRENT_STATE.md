@@ -4,7 +4,7 @@ Updated November 10, 2026. **Stage: MVP under construction; qualification not co
 
 ## What changed
 
-On November 10, 2026 the team renamed the app from Hakbang to **LoLaw** (said "Lolo") and instructed that the MVP be built now, before the finalist announcement. That instruction is the explicit scope change the earlier no-build rule was waiting for. No organizer was contacted and no organizer ruling is recorded.
+On November 10, 2026 the team renamed the app from Hakbang to LoLaw and then to **LawLo**, and instructed that the MVP be built now, before the finalist announcement. That instruction is the explicit scope change the earlier no-build rule was waiting for. No organizer was contacted and no organizer ruling is recorded.
 
 ## What exists in this repo
 

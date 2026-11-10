@@ -30,7 +30,7 @@ export function json(body: unknown, status = 200, headers: Record<string, string
 export function assertSameOrigin(request: Request): void {
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin" && site !== "none") {
-    throw new HttpError(403, "cross_origin", "This endpoint only serves the LoLaw app.");
+    throw new HttpError(403, "cross_origin", "This endpoint only serves the LawLo app.");
   }
   const origin = request.headers.get("origin");
   if (!origin) return;
@@ -42,7 +42,7 @@ export function assertSameOrigin(request: Request): void {
     originHost = null;
   }
   if (!host || originHost !== host) {
-    throw new HttpError(403, "cross_origin", "This endpoint only serves the LoLaw app.");
+    throw new HttpError(403, "cross_origin", "This endpoint only serves the LawLo app.");
   }
 }
 

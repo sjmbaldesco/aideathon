@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LoLaw",
+  title: "LawLo",
   description:
     "Practice your rights with real situations Filipino students face. Every answer points to the law it comes from.",
 };

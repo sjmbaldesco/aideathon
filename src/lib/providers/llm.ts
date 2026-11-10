@@ -1,7 +1,7 @@
 import type { Language, ReadingLevel } from "../content/schema";
 
 /**
- * The only two jobs a model does in LoLaw. Both are narrow on purpose:
+ * The only two jobs a model does in LawLo. Both are narrow on purpose:
  * `route` chooses among rules that people wrote, and `explain` rewords text
  * that people wrote. Neither decides a legal outcome or a score.
  */
