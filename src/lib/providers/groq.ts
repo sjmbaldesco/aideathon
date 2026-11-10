@@ -15,9 +15,8 @@ const extensions: Record<string, string> = {
 };
 
 /**
- * Alternate speech-to-text, switched on with STT_PROVIDER=groq. Kept behind
- * the same interface so the team can compare it with Gemini on its own
- * Taglish recordings and change provider with one setting.
+ * Speech-to-text on Groq's hosted Whisper. It sits behind the `Stt` interface
+ * so another provider can replace it without touching the endpoint.
  */
 export class GroqStt implements Stt {
   readonly name = "groq";

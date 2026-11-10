@@ -2,7 +2,8 @@ import type { Content } from "../content/release";
 import { trustLabel, type TrustLabel } from "../content/release";
 import type { Language, ReadingLevel } from "../content/schema";
 import type { Llm } from "../providers/llm";
-import { scoreAnswer, type Score } from "../quiz/score";
+import { toPublicQuestion, type PublicQuestion } from "../content/views";
+import { pickRetry, scoreAnswer, type Score } from "../quiz/score";
 import { BadRequestError, citationsFor, explainOrPrepared } from "./pipeline";
 import { pick } from "./text";
 import type { Citation, NextStep } from "./types";
@@ -12,6 +13,14 @@ export interface FeedbackRequest {
   selectedIds: string[];
   language: Language;
   readingLevel: ReadingLevel;
+  simpler?: boolean;
+  /**
+   * false returns the prepared explanation at once, with no model call, so the
+   * answer key can show while a personal explanation is still being written.
+   */
+  personalize?: boolean;
+  /** Questions already tried in this sitting, so a retry prefers a new one. */
+  attemptedIds?: string[];
 }
 
 export interface Feedback {
@@ -25,6 +34,11 @@ export interface Feedback {
   legalBasis: (Citation & { note: string })[];
   whatYouCanDo: NextStep[];
   trust: TrustLabel;
+  /**
+   * After a wrong answer: a prepared question on the same rule. `repeat` means
+   * no other variant exists and the same question is offered again.
+   */
+  retry: { question: PublicQuestion; repeat: boolean } | null;
 }
 
 /**
@@ -56,12 +70,14 @@ export async function giveFeedback(content: Content, llm: Llm | null, request: F
     .map((o) => pick(o.text, language))
     .join("; ");
 
-  const explanation = score.correct
+  const explanation =
+    score.correct || request.personalize === false
     ? { text: reviewed, generation: "prepared" as const }
     : await explainOrPrepared(llm, {
         purpose: "mistake",
         language,
         readingLevel,
+        simpler: request.simpler ?? false,
         context: [
           pick(question.situation, language),
           pick(question.prompt, language),
@@ -93,5 +109,12 @@ export async function giveFeedback(content: Content, llm: Llm | null, request: F
       return action ? [{ text: pick(action.text, language), referralUrl: action.referralUrl }] : [];
     }),
     trust: trustLabel(question.review),
+    retry: score.correct ? null : retryFor(content, question.id, request.attemptedIds ?? []),
   };
+}
+
+function retryFor(content: Content, questionId: string, attemptedIds: string[]): Feedback["retry"] {
+  const missed = content.questions.get(questionId)!;
+  const retry = pickRetry(missed, content.questions.values(), new Set([...attemptedIds, questionId]));
+  return { question: toPublicQuestion(retry.question), repeat: retry.repeat };
 }

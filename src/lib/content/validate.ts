@@ -188,6 +188,9 @@ export function validateRelease(release: Release): string[] {
     const where = `lesson ${lesson.id}`;
     issues.push(...reviewIssues(where, lesson.review));
     if (!topics.has(lesson.topicId)) issues.push(`${where}: unknown topic "${lesson.topicId}"`);
+    for (const pid of lesson.reading?.passageIds ?? []) {
+      if (!passages.has(pid)) issues.push(`${where}: reading cites unknown passage "${pid}"`);
+    }
     for (const qid of lesson.questionIds) {
       const question = questions.get(qid);
       if (!question) issues.push(`${where}: unknown question "${qid}"`);

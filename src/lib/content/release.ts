@@ -59,7 +59,9 @@ export function buildContent(raw: unknown, mode: ReleaseMode): Content {
     ),
   );
   const lessons = byId(
-    release.lessons.filter((l) => ok(l.review) && l.questionIds.every((qid) => questions.has(qid))),
+    release.lessons.filter(
+      (l) => ok(l.review) && l.questionIds.every((qid) => questions.has(qid)) && has(l.reading?.passageIds ?? []),
+    ),
   );
   for (const [qid, question] of questions) {
     if (!lessons.has(question.lessonId)) questions.delete(qid);

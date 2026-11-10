@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { toPublicContent } from "@/lib/content/views";
 import { buildContent, trustLabel } from "@/lib/content/release";
 import { Release } from "@/lib/content/schema";
 import { branchesOverlap, isServable, validateRelease } from "@/lib/content/validate";
 import { rawRelease } from "../content/release";
-import { checked, reviewed, sampleRelease } from "./fixtures/release";
+import { checked, reviewed, sampleRelease } from "../content/sample/release";
 
 describe("validateRelease", () => {
   it("accepts a consistent bundle", () => {
@@ -119,5 +120,34 @@ describe("release modes", () => {
 describe("the shipped bundle", () => {
   it("is consistent", () => {
     expect(validateRelease(Release.parse(rawRelease))).toEqual([]);
+  });
+});
+
+describe("toPublicContent", () => {
+  const view = toPublicContent(buildContent(sampleRelease(), "development"), true);
+
+  it("never sends answer keys, rationales or prepared explanations to the browser", () => {
+    const sent = JSON.stringify(view);
+    for (const secret of ['"correct"', '"rationale"', '"explanation"', "Sec. 1 allows one book."]) {
+      expect(sent).not.toContain(secret);
+    }
+  });
+
+  it("lists lessons with their reading, the sources they cite and the Ask shortcuts", () => {
+    expect(view.lessons[0]).toMatchObject({ id: "sample-lesson", trust: "ai_draft_unchecked" });
+    expect(view.lessons[0].reading?.paragraphs).toHaveLength(3);
+    expect(view.lessons[0].questions.map((q) => q.id)).toEqual(["q-single", "q-multi"]);
+    expect(view.sources[0]).toMatchObject({ id: "sample-charter", lessonIds: ["sample-lesson"] });
+    expect(view.sources[0].passages.map((p) => p.locator)).toEqual(["Sec. 1", "Sec. 2"]);
+    expect(view.starters).toEqual([
+      { ruleId: "sample-borrowing", topicId: "sample-topic", text: expect.objectContaining({ en: "Borrowing a library book" }) },
+    ]);
+    expect(view).toMatchObject({ sample: true, askAvailable: true });
+  });
+
+  it("withholds a lesson whose reading cites a passage that is not served", () => {
+    const release = sampleRelease();
+    release.lessons[0].reading!.passageIds = ["missing"];
+    expect(() => buildContent(release, "development")).toThrow(/reading cites unknown passage/);
   });
 });

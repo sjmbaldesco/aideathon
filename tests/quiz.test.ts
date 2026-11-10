@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { InvalidAnswerError, lessonProgress, pickRetry, scoreAnswer } from "@/lib/quiz/score";
-import { sampleRelease } from "./fixtures/release";
+import { sampleRelease } from "../content/sample/release";
 
 const [single, variant, multi] = sampleRelease().questions;
 

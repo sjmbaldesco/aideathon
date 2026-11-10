@@ -2,6 +2,13 @@
   "releaseVersion": "0.1.0-dev",
   "topics": [
     {
+      "id": "getting-around",
+      "title": { "en": "Getting around", "fil": "Pagbiyahe" },
+      "icon": "bus",
+      "availability": "coming_soon",
+      "lessonIds": []
+    },
+    {
       "id": "rights-at-school",
       "title": { "en": "Rights at school", "fil": "Mga karapatan sa paaralan" },
       "icon": "school",

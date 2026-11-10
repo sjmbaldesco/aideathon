@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { giveFeedback } from "@/lib/assistant/feedback";
 import { matchBranch } from "@/lib/assistant/match";
 import { ask, BadRequestError, explainOrPrepared } from "@/lib/assistant/pipeline";
+import { reword } from "@/lib/assistant/reword";
 import { pick, quotedFrom } from "@/lib/assistant/text";
 import type { AskRequest } from "@/lib/assistant/types";
 import { buildContent } from "@/lib/content/release";
@@ -13,7 +14,7 @@ import {
   type RouteInput,
   type RouteOutput,
 } from "@/lib/providers/llm";
-import { sampleRelease } from "./fixtures/release";
+import { sampleRelease } from "../content/sample/release";
 
 const content = buildContent(sampleRelease(), "development");
 const rule = content.rules.get("sample-borrowing")!;
@@ -141,6 +142,8 @@ describe("ask", () => {
         { value: "no", label: "Hindi" },
         { value: "unknown", label: "Hindi ko alam" },
       ],
+      reason: "Tinatanong ko dahil mga miyembro lang ang maaaring humiram.",
+      facts: [],
       round: 1,
     });
   });
@@ -198,7 +201,7 @@ describe("ask", () => {
     const { llm } = fakeLlm({ decision: "out_of_scope", ruleId: null, facts: [] });
     expect(await ask(content, llm, request({ question: "How do I file taxes?" }))).toMatchObject({
       kind: "out_of_scope",
-      coveredTopics: ["Borrowing a book"],
+      coveredTopics: ["Sample: library rules"],
     });
   });
 
@@ -212,6 +215,7 @@ describe("ask", () => {
     expect(await ask(content, llm, request({ language: "fil" }))).toEqual({
       kind: "safety",
       message: "Makipag-usap sa taong makatutulong.",
+      trust: "ai_draft_unchecked",
       actions: [{ label: "Call the test line", url: "tel:000" }],
     });
     expect(calls.explain).toHaveLength(0);
@@ -239,6 +243,7 @@ describe("explainOrPrepared", () => {
     purpose: "answer",
     language: "en",
     readingLevel: "college",
+    simpler: false,
     context: "question",
     conclusion: "Yes.",
     reviewedExplanation: "The reviewed text.",
@@ -298,5 +303,139 @@ describe("giveFeedback", () => {
     await expect(
       giveFeedback(content, null, { ...base, questionId: "missing", selectedIds: ["a"] }),
     ).rejects.toThrow(BadRequestError);
+  });
+});
+
+describe("ask: what the screens need", () => {
+  it("gives the reason for a clarifying question and the facts so far", async () => {
+    const { llm } = fakeLlm(routed());
+    const first = await ask(content, llm, request({ question: "Can I borrow a book?" }));
+    expect(first).toMatchObject({
+      kind: "clarify",
+      slotId: "member",
+      reason: "I ask because only members may borrow.",
+      facts: [],
+    });
+    const second = await ask(
+      content,
+      llm,
+      request({
+        question: "Can I borrow a book?",
+        ruleId: "sample-borrowing",
+        clarifications: [{ slotId: "member", value: "yes" }],
+      }),
+    );
+    expect(second).toMatchObject({ kind: "clarify", slotId: "overdue", facts: [{ slotId: "member", label: "Yes" }] });
+  });
+
+  it("names the missing fact and how to check it when the student does not know", async () => {
+    const { llm } = fakeLlm(routed());
+    const reply = await ask(
+      content,
+      llm,
+      request({
+        question: "Can I borrow a book?",
+        ruleId: "sample-borrowing",
+        clarifications: [{ slotId: "member", value: "unknown" }],
+      }),
+    );
+    expect(reply).toMatchObject({
+      kind: "insufficient",
+      missing: {
+        question: "Are you a member of the library?",
+        check: "Look for your library card, or ask at the front desk.",
+      },
+      facts: [{ slotId: "member", label: "I don't know" }],
+    });
+  });
+
+  it("returns the branch, the facts used and passes the simpler request to the model", async () => {
+    const { llm, calls } = fakeLlm(routed(), () => ({ text: "Short words.", citedPassageIds: ["charter-s1"] }));
+    const reply = await ask(
+      content,
+      llm,
+      request({
+        question: "Can I borrow a book?",
+        ruleId: "sample-borrowing",
+        simpler: true,
+        clarifications: [
+          { slotId: "member", value: "yes" },
+          { slotId: "overdue", value: "no" },
+        ],
+      }),
+    );
+    expect(reply).toMatchObject({
+      kind: "answer",
+      branchId: "member-clear",
+      why: "Short words.",
+      facts: [
+        { slotId: "member", label: "Yes" },
+        { slotId: "overdue", label: "No" },
+      ],
+    });
+    expect(calls.explain[0].simpler).toBe(true);
+  });
+});
+
+describe("giveFeedback: key first, retry prepared", () => {
+  const base = {
+    language: "en" as const,
+    readingLevel: "high_school" as const,
+    questionId: "q-single",
+    selectedIds: ["b"],
+  };
+
+  it("returns the prepared explanation at once when asked not to personalize", async () => {
+    const { llm, calls } = fakeLlm(routed(), () => ({ text: "Live.", citedPassageIds: [] }));
+    const feedback = await giveFeedback(content, llm, { ...base, personalize: false });
+    expect(feedback).toMatchObject({ score: { correct: false }, generation: "prepared" });
+    expect(calls.explain).toHaveLength(0);
+  });
+
+  it("offers a prepared variant after a wrong answer and never shows its key", async () => {
+    const feedback = await giveFeedback(content, null, base);
+    expect(feedback.retry).toMatchObject({ repeat: false, question: { id: "q-single-variant" } });
+    expect(JSON.stringify(feedback.retry)).not.toContain("correct");
+    expect(JSON.stringify(feedback.retry)).not.toContain("rationale");
+    const right = await giveFeedback(content, null, { ...base, selectedIds: ["a"] });
+    expect(right.retry).toBeNull();
+  });
+
+  it("offers the same question again when no other variant exists", async () => {
+    const feedback = await giveFeedback(content, null, {
+      language: "en",
+      readingLevel: "high_school",
+      questionId: "q-multi",
+      selectedIds: ["shirt"],
+    });
+    expect(feedback.retry).toMatchObject({ repeat: true, question: { id: "q-multi" } });
+  });
+});
+
+describe("reword", () => {
+  const base = { language: "en", readingLevel: "high_school", simpler: true } as const;
+  const lesson = { ...base, target: "lesson", lessonId: "sample-lesson" } as const;
+
+  it("rewords a lesson paragraph by paragraph", async () => {
+    const { llm, calls } = fakeLlm(routed(), () => ({ text: "One.\n\nTwo.\n\nThree.", citedPassageIds: [] }));
+    expect(await reword(content, llm, lesson)).toEqual({ paragraphs: ["One.", "Two.", "Three."], generation: "live" });
+    expect(calls.explain[0]).toMatchObject({ purpose: "reword", simpler: true, conclusion: "" });
+  });
+
+  it("keeps the reviewed reading when the model drops a paragraph or is off", async () => {
+    const merged = fakeLlm(routed(), () => ({ text: "All in one.", citedPassageIds: [] })).llm;
+    const original = await reword(content, null, lesson);
+    expect(original.generation).toBe("prepared");
+    expect(original.paragraphs).toHaveLength(3);
+    expect(await reword(content, merged, lesson)).toEqual(original);
+  });
+
+  it("rewords only the explanation of an answer, and rejects unknown targets", async () => {
+    const { llm, calls } = fakeLlm(routed(), () => ({ text: "Easy words.", citedPassageIds: [] }));
+    const answer = { ...base, target: "answer", ruleId: "sample-borrowing", branchId: "member-clear", question: "Q" } as const;
+    expect(await reword(content, llm, answer)).toEqual({ paragraphs: ["Easy words."], generation: "live" });
+    expect(calls.explain[0]).toMatchObject({ purpose: "answer", conclusion: "Yes. You may borrow one book." });
+    await expect(reword(content, llm, { ...answer, branchId: "nope" })).rejects.toThrow(BadRequestError);
+    await expect(reword(content, llm, { ...lesson, lessonId: "nope" })).rejects.toThrow(BadRequestError);
   });
 });

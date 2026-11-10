@@ -103,6 +103,10 @@ export const SlotOption = z.strictObject({ value: id, label: Localized });
 export const Slot = z.strictObject({
   id,
   question: Localized,
+  /** Why the fact matters, shown under the question: "I ask because...". */
+  reason: Localized.optional(),
+  /** How a student who does not know could find out. Shown when no answer can be given. */
+  check: Localized.optional(),
   options: z.array(SlotOption).min(2),
 });
 export type Slot = z.infer<typeof Slot>;
@@ -127,6 +131,8 @@ export const Rule = z.strictObject({
   summary: z.string().min(1),
   /** Sample questions, including Taglish ones, to help routing. */
   examples: z.array(z.string().min(1)),
+  /** A short situation shown on the Ask screen as a shortcut into this rule. */
+  starter: Localized.optional(),
   slots: z.array(Slot),
   branches: z.array(Branch).min(1),
   lessonId: id,
@@ -162,11 +168,22 @@ export const Question = z.strictObject({
 });
 export type Question = z.infer<typeof Question>;
 
+/** The short reading a lesson opens with, before practice. */
+export const Reading = z.strictObject({
+  paragraphs: z.array(Localized).min(1).max(4),
+  /** Passages the reading rests on. Shown as source chips under it. */
+  passageIds: z.array(id).min(1),
+  /** One line to remember, said by Lolo. */
+  tip: Localized.optional(),
+});
+export type Reading = z.infer<typeof Reading>;
+
 export const Lesson = z.strictObject({
   id,
   topicId: id,
   title: Localized,
   summary: Localized,
+  reading: Reading.optional(),
   /** Questions in the order they are practised. Retries are not listed here. */
   questionIds: z.array(id).min(1),
   review: Review,

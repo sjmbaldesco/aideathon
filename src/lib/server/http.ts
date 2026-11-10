@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { BadRequestError } from "../assistant/pipeline";
-import { LlmUnavailableError } from "../providers/llm";
+import { LlmRateLimitedError, LlmUnavailableError } from "../providers/llm";
 import { SpeechUnavailableError } from "../providers/speech";
 import { InvalidAnswerError } from "../quiz/score";
 import { createRateLimiter, type RateLimiter } from "./rate-limit";
@@ -95,12 +95,12 @@ export function clientKey(request: Request): string {
 
 const TEN_MINUTES = 10 * 60 * 1000;
 
-/** Requests per network per ten minutes. Model and speech calls cost money; scoring does not. */
+/** Requests per network per ten minutes. Model and speech calls draw on a shared free quota; scoring does not. */
 const limiters = {
   ask: createRateLimiter({ limit: 30, windowMs: TEN_MINUTES }),
   feedback: createRateLimiter({ limit: 120, windowMs: TEN_MINUTES }),
   transcribe: createRateLimiter({ limit: 20, windowMs: TEN_MINUTES }),
-  speak: createRateLimiter({ limit: 40, windowMs: TEN_MINUTES }),
+  reword: createRateLimiter({ limit: 30, windowMs: TEN_MINUTES }),
 } satisfies Record<string, RateLimiter>;
 
 export type Endpoint = keyof typeof limiters;
@@ -111,6 +111,13 @@ export function errorResponse(endpoint: string, error: unknown): Response {
   }
   if (error instanceof BadRequestError || error instanceof InvalidAnswerError) {
     return json({ error: "bad_request", message: error.message }, 400);
+  }
+  if (error instanceof LlmRateLimitedError) {
+    return json(
+      { error: "rate_limited", message: "Many students are asking right now. Please try again in a moment." },
+      429,
+      { "Retry-After": String(error.retryAfterSeconds) },
+    );
   }
   if (error instanceof LlmUnavailableError) {
     return json({ error: "ai_unavailable", message: "The assistant is not available right now. Lessons still work." }, 503);

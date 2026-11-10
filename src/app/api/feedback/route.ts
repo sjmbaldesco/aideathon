@@ -12,6 +12,9 @@ const Body = z.strictObject({
   selectedIds: z.array(z.string().max(80)).min(1).max(12),
   language: Language,
   readingLevel: ReadingLevel,
+  simpler: z.boolean().optional(),
+  personalize: z.boolean().optional(),
+  attemptedIds: z.array(z.string().max(80)).max(60).optional(),
 });
 
 /** Scores a practice answer from the prepared key. Works with the model switched off. */

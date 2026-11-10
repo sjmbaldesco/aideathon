@@ -1,7 +1,11 @@
 /**
- * A made-up bundle for testing the engine. "Sample Library Charter" is not a
- * real law and nothing here is legal content. Real modules live in
- * content/release and are written from official sources.
+ * A made-up bundle for testing the engine and the screens. "Sample Library
+ * Charter" is not a real law and nothing here is legal content. Real modules
+ * live in content/release and are written from official sources.
+ *
+ * The tests build on it, and `LAWLO_SAMPLE_CONTENT=1` loads it into a local
+ * development server so every screen can be seen before real modules exist.
+ * It is never loaded in a production build.
  */
 import type { Release, Review } from "@/lib/content/schema";
 import { sha256 } from "@/lib/content/validate";
@@ -71,10 +75,16 @@ export function sampleRelease(): Release {
         title: { en: "Borrowing a book", fil: "Paghiram ng aklat" },
         summary: "Whether a student can borrow a book from the sample library.",
         examples: ["Can I borrow a book?", "Pwede ba akong humiram ng libro?"],
+        starter: { en: "Borrowing a library book", fil: "Paghiram ng aklat sa aklatan" },
         slots: [
           {
             id: "member",
             question: { en: "Are you a member of the library?", fil: "Miyembro ka ba ng aklatan?" },
+            reason: {
+              en: "I ask because only members may borrow.",
+              fil: "Tinatanong ko dahil mga miyembro lang ang maaaring humiram.",
+            },
+            check: { en: "Look for your library card, or ask at the front desk." },
             options: [
               { value: "yes", label: { en: "Yes", fil: "Oo" } },
               { value: "no", label: { en: "No", fil: "Hindi" } },
@@ -83,6 +93,8 @@ export function sampleRelease(): Release {
           {
             id: "overdue",
             question: { en: "Do you have an overdue book?" },
+            reason: { en: "An overdue book has to come back before a new loan." },
+            check: { en: "Ask the librarian to look up your record." },
             options: [
               { value: "yes", label: { en: "Yes" } },
               { value: "no", label: { en: "No" } },
@@ -123,7 +135,13 @@ export function sampleRelease(): Release {
       },
     ],
     topics: [
-      { id: "sample-topic", title: { en: "Sample topic" }, icon: "school", availability: "available", lessonIds: ["sample-lesson"] },
+      {
+        id: "sample-topic",
+        title: { en: "Sample: library rules", fil: "Sample: mga tuntunin sa aklatan" },
+        icon: "school",
+        availability: "available",
+        lessonIds: ["sample-lesson"],
+      },
       { id: "empty-topic", title: { en: "Empty topic" }, icon: "home", availability: "coming_soon", lessonIds: [] },
     ],
     lessons: [
@@ -131,7 +149,19 @@ export function sampleRelease(): Release {
         id: "sample-lesson",
         topicId: "sample-topic",
         title: { en: "Borrowing basics", fil: "Mga batayan ng paghiram" },
-        summary: { en: "Who may borrow, and when." },
+        summary: { en: "Who may borrow, and when.", fil: "Sino ang maaaring humiram, at kailan." },
+        reading: {
+          paragraphs: [
+            {
+              en: "If you are a member of the sample library, you may borrow one book at a time.",
+              fil: "Kung miyembro ka ng sample na aklatan, maaari kang humiram ng isang aklat sa bawat pagkakataon.",
+            },
+            { en: "If you have an overdue book, return it first. After that you may borrow again." },
+            { en: "Bring your library card when you borrow." },
+          ],
+          passageIds: ["charter-s1", "charter-s2"],
+          tip: { en: "Remember this one: being a member matters more than which book you want." },
+        },
         questionIds: ["q-single", "q-multi"],
         review: draft,
       },

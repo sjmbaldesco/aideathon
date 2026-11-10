@@ -10,6 +10,7 @@ import {
   type AskResponse,
   type Citation,
   type NextStep,
+  type UsedFact,
 } from "./types";
 
 /** The request is malformed or refers to content that is not being served. */
@@ -73,6 +74,15 @@ function nextSteps(content: Content, actionIds: readonly string[], language: Lan
   });
 }
 
+function usedFacts(rule: Rule, facts: ReadonlyMap<string, string>, language: Language): UsedFact[] {
+  return rule.slots.flatMap((slot) => {
+    const value = facts.get(slot.id);
+    if (value === undefined) return [];
+    const option = slot.options.find((o) => o.value === value);
+    return [{ slotId: slot.id, label: option ? pick(option.label, language) : pick(copy.unknownOption, language) }];
+  });
+}
+
 function learnMore(content: Content, rule: Rule, language: Language) {
   const lesson = content.lessons.get(rule.lessonId);
   if (!lesson) throw new Error(`Rule ${rule.id} points at a lesson that is not being served.`);
@@ -95,7 +105,9 @@ export async function explainOrPrepared(
     const text = output.text.trim();
     const allowed = new Set(input.passages.map((p) => p.id));
     const citesOnlySupplied = output.citedPassageIds.every((pid) => allowed.has(pid));
-    if (text.length === 0 || text.length > MAX_EXPLANATION_CHARS || !citesOnlySupplied) {
+    // A rewording may run a little longer than the text it rewords, never several times longer.
+    const maxChars = Math.max(MAX_EXPLANATION_CHARS, input.reviewedExplanation.length * 2);
+    if (text.length === 0 || text.length > maxChars || !citesOnlySupplied) {
       return prepared;
     }
     return { text, generation: "live" };
@@ -152,6 +164,7 @@ export async function ask(content: Content, llm: Llm, request: AskRequest): Prom
       kind: "safety",
       message: pick(referral.message, language),
       actions: referral.actions.map((a) => ({ label: pick(a.label, language), url: a.url })),
+      trust: trustLabel(referral.review),
     };
   }
 
@@ -163,7 +176,9 @@ export async function ask(content: Content, llm: Llm, request: AskRequest): Prom
     return {
       kind: "out_of_scope",
       message: pick(copy.outOfScope, language),
-      coveredTopics: [...content.rules.values()].map((r) => pick(r.title, language)),
+      coveredTopics: content.topics
+        .filter((topic) => [...content.rules.values()].some((r) => r.topicId === topic.id))
+        .map((topic) => pick(topic.title, language)),
     };
   }
 
@@ -187,6 +202,8 @@ export async function ask(content: Content, llm: Llm, request: AskRequest): Prom
       ruleId: rule.id,
       slotId: slot.id,
       question: pick(slot.question, language),
+      reason: slot.reason ? pick(slot.reason, language) : undefined,
+      facts: usedFacts(rule, facts, language),
       options: [
         ...slot.options.map((o) => ({ value: o.value, label: pick(o.label, language) })),
         { value: UNKNOWN, label: pick(copy.unknownOption, language) },
@@ -196,12 +213,20 @@ export async function ask(content: Content, llm: Llm, request: AskRequest): Prom
   }
 
   if (match.kind !== "matched") {
-    const missingFact = match.kind === "need" || [...facts.values()].includes(UNKNOWN);
+    const missingSlot =
+      rule.slots.find((s) => facts.get(s.id) === UNKNOWN) ??
+      (match.kind === "need" ? rule.slots.find((s) => s.id === match.slotId) : undefined);
     return {
       kind: "insufficient",
       ruleId: rule.id,
-      message: pick(missingFact ? copy.insufficient : copy.noBranch, language),
+      message: pick(missingSlot ? copy.insufficient : copy.noBranch, language),
+      missing: missingSlot && {
+        question: pick(missingSlot.question, language),
+        check: missingSlot.check ? pick(missingSlot.check, language) : undefined,
+      },
       learnMore: learnMore(content, rule, language),
+      trust: trustLabel(rule.review),
+      facts: usedFacts(rule, facts, language),
     };
   }
 
@@ -212,6 +237,7 @@ export async function ask(content: Content, llm: Llm, request: AskRequest): Prom
     purpose: "answer",
     language,
     readingLevel,
+    simpler: request.simpler ?? false,
     context: question,
     conclusion: shortAnswer,
     reviewedExplanation: pick(branch.explanation[readingLevel], language),
@@ -226,6 +252,7 @@ export async function ask(content: Content, llm: Llm, request: AskRequest): Prom
   return {
     kind: "answer",
     ruleId: rule.id,
+    branchId: branch.id,
     outcome: branch.outcome,
     shortAnswer,
     why: why.text,
@@ -234,6 +261,7 @@ export async function ask(content: Content, llm: Llm, request: AskRequest): Prom
     whatYouCanDo: nextSteps(content, branch.actionIds, language),
     learnMore: learnMore(content, rule, language),
     trust: trustLabel(rule.review),
+    facts: usedFacts(rule, facts, language),
   };
 }
 

@@ -15,6 +15,14 @@ export interface AskRequest {
   /** Set once a rule was chosen, so follow-up turns stay on the same rule. */
   ruleId?: string;
   clarifications: ClarificationReply[];
+  /** The student asked for shorter sentences and everyday words. */
+  simpler?: boolean;
+}
+
+/** A fact the answer rests on, in the student's language, for the "Using" chips. */
+export interface UsedFact {
+  slotId: string;
+  label: string;
 }
 
 export interface Citation {
@@ -39,13 +47,17 @@ export type AskResponse =
       ruleId: string;
       slotId: string;
       question: string;
+      /** Why this fact matters, when the content gives a reason. */
+      reason?: string;
       options: { value: string; label: string }[];
       /** 1 or 2: which clarifying question this is. */
       round: number;
+      facts: UsedFact[];
     }
   | {
       kind: "answer";
       ruleId: string;
+      branchId: string;
       outcome: "yes" | "no" | "depends";
       shortAnswer: string;
       why: string;
@@ -55,16 +67,21 @@ export type AskResponse =
       whatYouCanDo: NextStep[];
       learnMore: { lessonId: string; title: string };
       trust: TrustLabel;
+      facts: UsedFact[];
     }
   | {
       /** Facts are still missing after the clarifying limit, or no reviewed branch fits. */
       kind: "insufficient";
       ruleId: string;
       message: string;
+      /** The fact that is missing, and how the student could find it out. */
+      missing?: { question: string; check?: string };
       learnMore: { lessonId: string; title: string };
+      trust: TrustLabel;
+      facts: UsedFact[];
     }
   | { kind: "out_of_scope"; message: string; coveredTopics: string[] }
-  | { kind: "safety"; message: string; actions: { label: string; url?: string }[] };
+  | { kind: "safety"; message: string; actions: { label: string; url?: string }[]; trust: TrustLabel };
 
 export const MAX_CLARIFICATIONS = 2;
 export const MAX_QUESTION_CHARS = 600;

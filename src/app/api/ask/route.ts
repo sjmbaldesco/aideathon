@@ -17,6 +17,7 @@ const Body = z.strictObject({
     .array(z.strictObject({ slotId: z.string().max(80), value: z.string().max(80) }))
     .max(MAX_CLARIFICATIONS)
     .default([]),
+  simpler: z.boolean().optional(),
 });
 
 /** One Ask turn. The question is used for this reply and is not stored or logged. */
