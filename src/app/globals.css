@@ -165,6 +165,8 @@ body { background: var(--b-ink); color: var(--b-ink); font-family: var(--font); 
 .scr .steps div { display: flex; gap: 10px; align-items: center; }
 .scr .ok-c { color: var(--b-pandan-deep); }
 .scr .spin { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--acc-50); border-top-color: var(--acc); animation: rot 1s linear infinite; flex: none; }
+.scr .swap { animation: swap .35s ease both; }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes rot { to { transform: rotate(360deg); } }
 .scr .skel { background: linear-gradient(90deg, #EFE8DC, #FBF6EC, #EFE8DC); background-size: 200% 100%; border-radius: 8px; height: 14px; animation: sh 1.4s linear infinite; }
 @keyframes sh { to { background-position: -200% 0; } }
@@ -224,3 +226,5 @@ body { background: var(--b-ink); color: var(--b-ink); font-family: var(--font); 
 /* Largest text: tile details and the Lolo pose step aside so the verdict stays readable. */
 .scr.tx-xl .tile .d, .scr.tx-xl .tile .ic, .scr.tx-xl .hero img.lolo { display: none; }
 .scr.tx-xl .tile { min-height: 64px; justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) { .scr .swap, .scr .spin, .scr .skel { animation: none; } }

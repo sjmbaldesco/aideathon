@@ -496,10 +496,7 @@ export function AskFlow() {
           <div className="col center" style={{ gap: 14 }} role="status">
             <Lolo width={180} />
             <h2>{t("check.title")}</h2>
-            <div className="row sm b">
-              <span className="spin" />
-              {t("check.line")}
-            </div>
+            <CheckingLine />
             <p className="xs mut">{t("check.wait")}</p>
           </div>
         </div>
@@ -767,6 +764,26 @@ function AskAnother({ label, onClick }: { label: string; onClick: () => void }) 
       </span>
       <span className="field">{label}</span>
     </button>
+  );
+}
+
+/** Cycles through what Lolo is doing so a slow answer still looks like progress. */
+function CheckingLine() {
+  const { t } = useApp();
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setTick((n) => n + 1), 2200);
+    return () => window.clearInterval(timer);
+  }, []);
+  const lines = ["check.l1", "check.l2", "check.l3"] as const;
+  const key = tick >= 4 ? "check.slow" : lines[tick % lines.length];
+  return (
+    <div className="row sm b" style={{ minHeight: 28 }}>
+      <span className="spin" />
+      <span key={key} className="swap">
+        {t(key)}
+      </span>
+    </div>
   );
 }
 
