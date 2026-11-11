@@ -35,7 +35,7 @@ export function Onboarding() {
       <>
         <Focus />
         <div className="banig" style={{ position: "absolute", inset: 0, backgroundColor: "var(--b-ube)" }} />
-        <div className="in" style={{ position: "relative", color: "#fff", paddingTop: 40 }}>
+        <div key={step} className="in" style={{ position: "relative", color: "#fff", paddingTop: 40 }}>
           <p className="cap" style={{ color: "var(--b-mangga)" }}>
             {t("o1.cap")}
           </p>
@@ -84,7 +84,7 @@ export function Onboarding() {
 
   if (step === 1) {
     return (
-      <div className="in">
+      <div key={step} className="in">
         <Focus />
         {header}
         <div className="row" style={{ alignItems: "flex-end", gap: 0 }}>
@@ -119,7 +119,7 @@ export function Onboarding() {
 
   if (step === 2) {
     return (
-      <div className="in">
+      <div key={step} className="in">
         <Focus />
         {header}
         <h1>{t("o3.title")}</h1>
@@ -150,7 +150,7 @@ export function Onboarding() {
   }
 
   return (
-    <div className="in">
+    <div key={step} className="in">
       <Focus />
       {header}
       <h1>{t("o4.title")}</h1>

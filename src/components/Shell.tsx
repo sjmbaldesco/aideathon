@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useTapMarks } from "@/lib/ui/rec";
 import { useNavHidden } from "@/lib/ui/focus";
 import { useApp } from "./AppProvider";
 import { Icon } from "./Icon";
@@ -37,20 +38,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const lang = prefs.language === "en" ? "en" : "fil";
   const navHidden = useNavHidden();
+  useTapMarks();
   const on = pathname.startsWith("/library") ? "lib" : pathname.startsWith("/settings") ? "set" : mode;
 
   return (
     <div className={`scr ${mode}${sizeClass[prefs.textSize]}`} lang={lang}>
       {content.sample && <p className="sample">{t("sample.banner")}</p>}
       {children}
-      {/* Covers the screen until this device's preferences are read, and while a new visitor is sent to first run. */}
-      {(!ready || firstRun) && (
-        <div className="splash banig" aria-hidden="true">
-          <div style={{ fontSize: 64, fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 0.9 }}>
-            Law<span style={{ color: "var(--b-mangga)" }}>Lo</span>
-          </div>
+      {/* Covers the screen until this device's preferences are read, and while a new visitor is sent to first run.
+          It stays in the page and fades away, so the first screen is revealed rather than cut to. */}
+      <div className={`splash banig${!ready || firstRun ? "" : " gone"}`} aria-hidden="true">
+        <div style={{ fontSize: 64, fontWeight: 800, letterSpacing: "-0.05em", lineHeight: 0.9 }}>
+          Law<span style={{ color: "var(--b-mangga)" }}>Lo</span>
         </div>
-      )}
+      </div>
       <nav className="nav" aria-label={t("nav.main")} hidden={navHidden}>
         <Link className={`side${on === "lib" ? " on" : ""}`} href="/library" aria-label={t("nav.library")}>
           <Icon name="library" />
