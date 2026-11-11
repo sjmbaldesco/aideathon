@@ -1,0 +1,73 @@
+{
+  "releaseVersion": "0.1.0-dev",
+  "topics": [
+    {
+      "id": "getting-around",
+      "title": { "en": "Getting around", "fil": "Pagbiyahe" },
+      "icon": "bus",
+      "availability": "available",
+      "lessonIds": ["fare-who-gets-it", "fare-refusals-and-limits"]
+    },
+    {
+      "id": "rights-at-school",
+      "title": { "en": "Rights at school", "fil": "Mga karapatan sa paaralan" },
+      "icon": "school",
+      "availability": "coming_soon",
+      "lessonIds": []
+    },
+    {
+      "id": "talking-with-authorities",
+      "title": { "en": "Talking with authorities", "fil": "Pakikipag-usap sa mga awtoridad" },
+      "icon": "shield",
+      "availability": "available",
+      "lessonIds": ["police-silence-and-counsel", "police-under-18"]
+    },
+    {
+      "id": "online-and-privacy",
+      "title": { "en": "Online and privacy", "fil": "Online at privacy" },
+      "icon": "lock",
+      "availability": "coming_soon",
+      "lessonIds": []
+    },
+    {
+      "id": "home-and-community",
+      "title": { "en": "Home and community", "fil": "Tahanan at komunidad" },
+      "icon": "home",
+      "availability": "coming_soon",
+      "lessonIds": []
+    }
+  ],
+  "safetyReferral": {
+    "id": "serious-risk",
+    "message": {
+      "en": "This sounds serious, and you deserve help from a person, not from an app. If you or someone else is in danger right now, call 911. You can also talk to an adult you trust, such as a parent, a teacher or your guidance counselor.",
+      "fil": "Mukhang seryoso ito, at nararapat kang matulungan ng tao, hindi ng app. Kung ikaw o ang ibang tao ay nasa panganib ngayon, tumawag sa 911. Maaari ka ring makipag-usap sa nakatatandang pinagkakatiwalaan mo, gaya ng magulang, guro o guidance counselor."
+    },
+    "actions": [
+      { "label": { "en": "Call 911 (emergency)", "fil": "Tumawag sa 911 (emergency)" }, "url": "tel:911" },
+      {
+        "label": {
+          "en": "Call Makabata Helpline 1383 (child protection)",
+          "fil": "Tumawag sa Makabata Helpline 1383 (proteksyon ng bata)"
+        },
+        "url": "tel:1383"
+      },
+      { "label": { "en": "Call Bantay Bata 163", "fil": "Tumawag sa Bantay Bata 163" }, "url": "tel:163" },
+      {
+        "label": {
+          "en": "Call the NCMH Crisis Hotline 1553 (mental health)",
+          "fil": "Tumawag sa NCMH Crisis Hotline 1553 (kalusugang pangkaisipan)"
+        },
+        "url": "tel:1553"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "draftedBy": "ai",
+      "sourceCheckedBy": null,
+      "sourceCheckedAt": null,
+      "legalReviewedBy": null,
+      "legalReviewedAt": null
+    }
+  }
+}

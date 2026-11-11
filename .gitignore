@@ -23,3 +23,8 @@ __pycache__/
 .DS_Store
 tmp/
 *.log
+
+# Next.js / TypeScript generated files
+/out/
+*.tsbuildinfo
+next-env.d.ts
