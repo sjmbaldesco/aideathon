@@ -115,4 +115,4 @@ These come from the project brief and the earlier UX and AI specs, and each one 
 
 ## Out of scope for the MVP mockups
 
-Dark mode for the app, tablet and desktop layouts (the app is a single centered column up to 480px wide), teacher or facilitator views, and any account or sync features.
+Dark mode for the app, two-column tablet and desktop layouts (tablets get the same single column, wider and scaled up, approved by Jai on Nov 11, 2026), teacher or facilitator views, and any account or sync features.
