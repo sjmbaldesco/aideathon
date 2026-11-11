@@ -1,0 +1,1966 @@
+{
+  "sources": [
+    {
+      "id": "const-1987",
+      "title": "The 1987 Constitution of the Republic of the Philippines",
+      "shortTitle": "1987 Constitution",
+      "authority": "Congress of the Philippines (text as published by The Lawphil Project, Arellano Law Foundation)",
+      "url": "https://lawphil.net/consti/cons1987.html",
+      "retrievedAt": "2026-11-10",
+      "effectiveDate": null,
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "ra-7438",
+      "title": "Republic Act No. 7438, An Act Defining Certain Rights of Person Arrested, Detained or Under Custodial Investigation as well as the Duties of the Arresting, Detaining and Investigating Officers, and Providing Penalties for Violations Thereof, approved April 27, 1992",
+      "shortTitle": "RA 7438",
+      "authority": "Congress of the Philippines (text as published by The Lawphil Project, Arellano Law Foundation)",
+      "url": "https://lawphil.net/statutes/repacts/ra1992/ra_7438_1992.html",
+      "retrievedAt": "2026-11-10",
+      "effectiveDate": null,
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "ra-9344",
+      "title": "Republic Act No. 9344, Juvenile Justice and Welfare Act of 2006, as originally enacted, approved April 28, 2006 (Secs. 20 and 22 were later amended by RA 10630)",
+      "shortTitle": "RA 9344",
+      "authority": "Congress of the Philippines (text as published by The Lawphil Project, Arellano Law Foundation)",
+      "url": "https://lawphil.net/statutes/repacts/ra2006/ra_9344_2006.html",
+      "retrievedAt": "2026-11-10",
+      "effectiveDate": null,
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "ra-10630",
+      "title": "Republic Act No. 10630, An Act Strengthening the Juvenile Justice System in the Philippines, Amending for the Purpose Republic Act No. 9344, approved October 3, 2013",
+      "shortTitle": "RA 10630",
+      "authority": "Congress of the Philippines (text as published by The Lawphil Project, Arellano Law Foundation)",
+      "url": "https://lawphil.net/statutes/repacts/ra2013/ra_10630_2013.html",
+      "retrievedAt": "2026-11-10",
+      "effectiveDate": null,
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "const-12-1",
+      "sourceId": "const-1987",
+      "locator": "Art. III, Sec. 12(1)",
+      "text": "Any person under investigation for the commission of an offense shall have the right to be informed of his right to remain silent and to have competent and independent counsel preferably of his own choice. If the person cannot afford the services of counsel, he must be provided with one. These rights cannot be waived except in writing and in the presence of counsel.",
+      "sha256": "00b53a8c9c9723cd7e1d69cfd4f0770043c1380f75de507685de3d7f16622cf5"
+    },
+    {
+      "id": "const-12-2",
+      "sourceId": "const-1987",
+      "locator": "Art. III, Sec. 12(2)",
+      "text": "No torture, force, violence, threat, intimidation, or any other means which vitiate the free will shall be used against him. Secret detention places, solitary, incommunicado, or other similar forms of detention are prohibited.",
+      "sha256": "8edf76c2d1bff9031c7c300e35bd9721fe7fb47dc63fb8cf0fb1edaf2eaaff26"
+    },
+    {
+      "id": "const-12-3",
+      "sourceId": "const-1987",
+      "locator": "Art. III, Sec. 12(3)",
+      "text": "Any confession or admission obtained in violation of this or Section 17 hereof shall be inadmissible in evidence against him.",
+      "sha256": "68005a596c40766a75937d10f8844d9ba88a1b794dd86a9347fe20c770e6e1ec"
+    },
+    {
+      "id": "ra7438-2a",
+      "sourceId": "ra-7438",
+      "locator": "Sec. 2(a)",
+      "text": "Any person arrested detained or under custodial investigation shall at all times be assisted by counsel.",
+      "sha256": "1abfe28638996d4fd1b5457bc89fa1358cb6e27d8f060acbf711003e75da566f"
+    },
+    {
+      "id": "ra7438-2b",
+      "sourceId": "ra-7438",
+      "locator": "Sec. 2(b)",
+      "text": "Any public officer or employee, or anyone acting under his order or his place, who arrests, detains or investigates any person for the commission of an offense shall inform the latter, in a language known to and understood by him, of his rights to remain silent and to have competent and independent counsel, preferably of his own choice, who shall at all times be allowed to confer privately with the person arrested, detained or under custodial investigation. If such person cannot afford the services of his own counsel, he must be provided with a competent and independent counsel by the investigating officer.",
+      "sha256": "5e6b18cda1c3fda94e377146bdaa375914b2adf093bb280e086245a366f16867"
+    },
+    {
+      "id": "ra7438-2c",
+      "sourceId": "ra-7438",
+      "locator": "Sec. 2(c)",
+      "text": "The custodial investigation report shall be reduced to writing by the investigating officer, provided that before such report is signed, or thumbmarked if the person arrested or detained does not know how to read and write, it shall be read and adequately explained to him by his counsel or by the assisting counsel provided by the investigating officer in the language or dialect known to such arrested or detained person, otherwise, such investigation report shall be null and void and of no effect whatsoever.",
+      "sha256": "ad071e6858390ef652c223783b2f4e2d06f827605deac6bf7e8f9af34dae72c3"
+    },
+    {
+      "id": "ra7438-2d",
+      "sourceId": "ra-7438",
+      "locator": "Sec. 2(d)",
+      "text": "Any extrajudicial confession made by a person arrested, detained or under custodial investigation shall be in writing and signed by such person in the presence of his counsel or in the latter's absence, upon a valid waiver, and in the presence of any of the parents, elder brothers and sisters, his spouse, the municipal mayor, the municipal judge, district school supervisor, or priest or minister of the gospel as chosen by him; otherwise, such extrajudicial confession shall be inadmissible as evidence in any proceeding.",
+      "sha256": "6d8b9fc950a180f987ca34e601a9544d47b6480942e3d7887e5886deaface070"
+    },
+    {
+      "id": "ra7438-2e",
+      "sourceId": "ra-7438",
+      "locator": "Sec. 2(e)",
+      "text": "Any waiver by a person arrested or detained under the provisions of Article 125 of the Revised Penal Code, or under custodial investigation, shall be in writing and signed by such person in the presence of his counsel; otherwise the waiver shall be null and void and of no effect.",
+      "sha256": "5e495bb221a35bddad2f3c7630f320c508ce40c19bdb73fd96d626c48a4209bd"
+    },
+    {
+      "id": "ra7438-2-invitation",
+      "sourceId": "ra-7438",
+      "locator": "Sec. 2, last paragraph",
+      "text": "As used in this Act, \"custodial investigation\" shall include the practice of issuing an \"invitation\" to a person who is investigated in connection with an offense he is suspected to have committed, without prejudice to the liability of the \"inviting\" officer for any violation of law.",
+      "sha256": "306b4a4547f475079aae3824cc9a7e88a11acecd592b88715e2a1cdca025baea"
+    },
+    {
+      "id": "ra7438-3-no-lawyer",
+      "sourceId": "ra-7438",
+      "locator": "Sec. 3, last paragraph",
+      "text": "In the absence of any lawyer, no custodial investigation shall be conducted and the suspected person can only be detained by the investigating officer in accordance with the provisions of Article 125 of the Revised Penal Code.",
+      "sha256": "b677b7621a101625ded71147e5d9d45716b9d581d98534f9bb3142ae993d0760"
+    },
+    {
+      "id": "ra9344-s4-child",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 4, definition of \"Child\"",
+      "text": "\"Child\" refers to a person under the age of eighteen (18) years.",
+      "sha256": "720e61b7dab3929f7324c5b7a3b3dd878d9f47627c8e92ecf31d255442cc824e"
+    },
+    {
+      "id": "ra9344-s4-leo",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 4, definition of \"Law Enforcement Officer\"",
+      "text": "\"Law Enforcement Officer\" refers to the person in authority or his/her agent as defined in Article 152 of the Revised Penal Code, including a barangay tanod.",
+      "sha256": "40921fe095cfbd32baa9c9127353258c9f8284a62e02f500cb1cab39a4dd5e1e"
+    },
+    {
+      "id": "ra9344-s5d",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 5(d)",
+      "text": "the right to be treated with humanity and respect, for the inherent dignity of the person, and in a manner which takes into account the needs of a person of his/her age. In particular, a child deprived of liberty shall be separated from adult offenders at all times. No child shall be detained together with adult offenders. He/She shall be conveyed separately to or from court. He/She shall await hearing of his/her own case in a separate holding area. A child in conflict with the law shall have the right to maintain contact with his/her family through correspondence and visits, save in exceptional circumstances;",
+      "sha256": "df92710f5bfedd39c16c27ade259e49e8fb8677fe1dc5cc8a30480527cd033bc"
+    },
+    {
+      "id": "ra9344-s7",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 7, first paragraph",
+      "text": "The child in conflict with the law shall enjoy the presumption of minority. He/She shall enjoy all the rights of a child in conflict with the law until he/she is proven to be eighteen (18) years old or older. The age of a child may be determined from the child's birth certificate, baptismal certificate or any other pertinent documents. In the absence of these documents, age may be based on information from the child himself/herself, testimonies of other persons, the physical appearance of the child and other relevant evidence. In case of doubt as to the age of the child, it shall be resolved in his/her favor.",
+      "sha256": "38993c54266b622522865e112b26ecb8246e00522cc9129e377cb2aa5cf57a40"
+    },
+    {
+      "id": "ra9344-s21a",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 21(a)",
+      "text": "Explain to the child in simple language and in a dialect that he/she can understand why he/she is being placed under custody and the offense that he/she allegedly committed;",
+      "sha256": "fd56b1f506adb6f5c6383ce6d305f7c5f1cc015a81a0e4002db66bb12042bf44"
+    },
+    {
+      "id": "ra9344-s21b",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 21(b)",
+      "text": "Inform the child of the reason for such custody and advise the child of his/her constitutional rights in a language or dialect understood by him/her;",
+      "sha256": "dab00ab899e38e524302d8412aaac331385506fc04a7e56eea67fc5db575f320"
+    },
+    {
+      "id": "ra9344-s21i",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 21(i)",
+      "text": "Immediately but not later than eight (8) hours after apprehension, turn over custody of the child to the Social Welfare and Development Office or other accredited NGOs, and notify the child's apprehension. The social welfare and development officer shall explain to the child and the child's parents/guardians the consequences of the child's act with a view towards counseling and rehabilitation, diversion from the criminal justice system, and reparation, if appropriate;",
+      "sha256": "c0a3bc855718f079653dff8c37d7daef5deb928633361b033a6608fe35e2b880"
+    },
+    {
+      "id": "ra9344-s21m",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 21(m)",
+      "text": "Ensure that all statements signed by the child during investigation shall be witnessed by the child's parents or guardian, social worker, or legal counsel in attendance who shall affix his/her signature to the said statement.",
+      "sha256": "6151abcb9410aea73d7f29971ffcb3db02fc56d38d4b4a2d7b58165d8447237e"
+    },
+    {
+      "id": "ra9344-s21-last",
+      "sourceId": "ra-9344",
+      "locator": "Sec. 21, last paragraph",
+      "text": "A child in conflict with the law shall only be searched by a law enforcement officer of the same gender and shall not be locked up in a detention cell.",
+      "sha256": "c5d212317f48ff7c2ee0a2037c010d7246b5e81785acdc526919cb30ff613e48"
+    },
+    {
+      "id": "ra10630-s3-p1",
+      "sourceId": "ra-10630",
+      "locator": "Sec. 3 (amending Sec. 6 of RA 9344), first paragraph",
+      "text": "A child fifteen (15) years of age or under at the time of the commission of the offense shall be exempt from criminal liability. However, the child shall be subjected to an intervention program pursuant to Section 20 of this Act.",
+      "sha256": "2b2d6cf8b56873040de75fa3ad315b012f23e27d4701739631ec7c5fa81c1164"
+    },
+    {
+      "id": "ra10630-s3-p3",
+      "sourceId": "ra-10630",
+      "locator": "Sec. 3 (amending Sec. 6 of RA 9344), third paragraph",
+      "text": "A child above fifteen (15) years but below eighteen (18) years of age shall likewise be exempt from criminal liability and be subjected to an intervention program, unless he/she has acted with discernment, in which case, such child shall be subjected to the appropriate proceedings in accordance with this Act.",
+      "sha256": "679a3d071197507f2b3d8ec8566d7260a62cb3bd0a00cc825077495c3fa746d4"
+    },
+    {
+      "id": "ra10630-s3-p4",
+      "sourceId": "ra-10630",
+      "locator": "Sec. 3 (amending Sec. 6 of RA 9344), fourth paragraph",
+      "text": "The exemption from criminal liability herein established does not include exemption from civil liability, which shall be enforced in accordance with existing laws.",
+      "sha256": "5af26fcdc663aca2ee73e270c263ea9a67c4f39ef33ced4b8515128ce0933717"
+    },
+    {
+      "id": "ra10630-s6-20",
+      "sourceId": "ra-10630",
+      "locator": "Sec. 6 (amending Sec. 20 of RA 9344), first paragraph",
+      "text": "If it has been determined that the child taken into custody is fifteen (15) years old or below, the authority which will have an initial contact with the child, in consultation with the local social welfare and development officer, has the duty to immediately release the child to the custody of his/her parents or guardian, or in the absence thereof, the child’s nearest relative. The child shall be subjected to a community-based intervention program supervised by the local social welfare and development officer, unless the best interest of the child requires the referral of the child to a youth care facility or ‘Bahay Pag-asa’ managed by LGUs or licensed and/or accredited NGOs monitored by the DSWD.",
+      "sha256": "e78ecbe6a34e2589062d9553e25796b3edb4aad8f64a158c06b50883d5b5a368"
+    },
+    {
+      "id": "ra10630-s6-20a",
+      "sourceId": "ra-10630",
+      "locator": "Sec. 6 (adding Sec. 20-A to RA 9344), first paragraph",
+      "text": "A child who is above twelve (12) years of age up to fifteen (15) years of age and who commits parricide, murder, infanticide, kidnapping and serious illegal detention where the victim is killed or raped, robbery, with homicide or rape, destructive arson, rape, or carnapping where the driver or occupant is killed or raped or offenses under Republic Act No. 9165 (Comprehensive Dangerous Drugs Act of 2002) punishable by more than twelve (12) years of imprisonment, shall be deemed a neglected child under Presidential Decree No. 603, as amended, and shall be mandatorily placed in a special facility within the youth care faculty or ‘Bahay Pag-asa’ called the Intensive Juvenile Intervention and Support Center (IJISC).",
+      "sha256": "1bbc31b376bd7f2011f96cd5613e45112ec9c84ac4543848867f147f577c45d3"
+    },
+    {
+      "id": "ra10630-s7-22",
+      "sourceId": "ra-10630",
+      "locator": "Sec. 7 (amending Sec. 22 of RA 9344), second paragraph",
+      "text": "The taking of the statement of the child shall be conducted in the presence of the following: (1) child’s counsel of choice or in the absence thereof, a lawyer from the Public Attorney’s Office; (2) the child’s parents, guardian, or nearest relative, as the case may be; and (3) the local social welfare and development officer. In the absence of the child’s parents, guardian, or nearest relative, and the local social welfare and development officer, the investigation shall be conducted in the presence of a representative of an NGO, religious group, or member of the BCPC.",
+      "sha256": "f0d238eb9230d9ab726b2f1c0c5a66f087e7bd76b4b7d8e6b2d20aa5210b0363"
+    },
+    {
+      "id": "ra10630-s7-22-assessment",
+      "sourceId": "ra-10630",
+      "locator": "Sec. 7 (amending Sec. 22 of RA 9344), third paragraph with items (a) and (b)",
+      "text": "The social worker shall conduct an initial assessment to determine the appropriate interventions and whether the child acted with discernment, using the discernment assessment tools developed by the DSWD. The initial assessment shall be without prejudice to the preparation of a more comprehensive case study report. The local social worker shall do either of the following:\n(a) Proceed in accordance with Section 20 if the child is fifteen (15) years or below or above fifteen (15) but below eighteen (18) years old, who acted without discernment; and\n(b) If the child is above fifteen (15) years old but below eighteen (18) and who acted with discernment, proceed to diversion under the following chapter.",
+      "sha256": "f8f68dbc3f85c187e09d4ebf6b025b7ffa8b4e4627ea5e85d4a1d832a8b468ba"
+    }
+  ],
+  "actions": [
+    {
+      "id": "police-ask-counsel",
+      "text": {
+        "en": "Say clearly that you want to remain silent and want a lawyer.",
+        "fil": "Sabihin nang malinaw na gusto mong manahimik at magkaroon ng abogado."
+      },
+      "passageIds": [
+        "const-12-1",
+        "ra7438-2a"
+      ]
+    },
+    {
+      "id": "police-ask-parent",
+      "text": {
+        "en": "If you are under 18, ask for your parent or guardian and the local social welfare officer to be there before you give a statement.",
+        "fil": "Kung wala ka pang 18, hilingin na naroon ang magulang o guardian mo at ang local social welfare officer bago ka magbigay ng pahayag."
+      },
+      "passageIds": [
+        "ra10630-s7-22"
+      ]
+    },
+    {
+      "id": "police-before-sign",
+      "text": {
+        "en": "Before you sign anything, ask your lawyer to read it to you and explain it in a language you understand.",
+        "fil": "Bago ka pumirma ng kahit ano, hilingin sa abogado mo na basahin at ipaliwanag ito sa wikang naiintindihan mo."
+      },
+      "passageIds": [
+        "ra7438-2c",
+        "ra9344-s21m"
+      ]
+    },
+    {
+      "id": "police-social-welfare",
+      "text": {
+        "en": "Ask the officer to turn you over to the social welfare and development office, which must happen within 8 hours.",
+        "fil": "Hilingin sa opisyal na ipasa ka sa social welfare and development office, na dapat mangyari sa loob ng 8 oras."
+      },
+      "passageIds": [
+        "ra9344-s21i"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "police-statement-rights",
+      "topicId": "talking-with-authorities",
+      "title": {
+        "en": "Police questioning: your lawyer and your parents",
+        "fil": "Pagtatanong ng pulis: abogado at magulang"
+      },
+      "summary": "Whether the police may question a person under investigation for an offense, or take a statement or confession, without a lawyer, and for a person under 18, without a parent or guardian and a social welfare officer.",
+      "examples": [
+        "Can the police question me without a lawyer?",
+        "Pwede ba akong tanungin ng pulis kahit wala ang magulang ko?",
+        "The police asked me to sign a statement, do I have to?",
+        "I am 16 and the police want to take my statement",
+        "May karapatan ba akong manahimik?",
+        "Do I need a lawyer if the police invite me to the station?",
+        "Inimbitahan ako ng pulis sa istasyon, ano ang gagawin ko?"
+      ],
+      "starter": {
+        "en": "The police want to question me",
+        "fil": "Gusto akong tanungin ng pulis"
+      },
+      "slots": [
+        {
+          "id": "age",
+          "question": {
+            "en": "How old are you?",
+            "fil": "Ilang taon ka na?"
+          },
+          "reason": {
+            "en": "I ask because a person under 18 has extra protections when giving a statement.",
+            "fil": "Tinatanong ko dahil may dagdag na proteksyon ang wala pang 18 kapag nagbibigay ng pahayag."
+          },
+          "check": {
+            "en": "Your birth certificate, baptismal certificate or school ID shows your birthday.",
+            "fil": "Ipinapakita ng birth certificate, baptismal certificate o school ID mo ang iyong kaarawan."
+          },
+          "options": [
+            {
+              "value": "under-18",
+              "label": {
+                "en": "Under 18",
+                "fil": "Wala pang 18"
+              }
+            },
+            {
+              "value": "adult",
+              "label": {
+                "en": "18 or older",
+                "fil": "18 pataas"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "under-18",
+          "when": {
+            "age": [
+              "under-18"
+            ]
+          },
+          "outcome": "no",
+          "shortAnswer": {
+            "en": "No. Your statement should be taken with a lawyer, a parent or guardian, and a social welfare officer present.",
+            "fil": "Hindi. Dapat kunin ang iyong pahayag na may abogado, magulang o guardian, at social welfare officer."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "If you are under 18, the law says the police must take your statement in front of three people: your own lawyer (or a lawyer from the Public Attorney's Office), your parent, guardian or nearest relative, and the local social welfare and development officer. You also have the right to stay silent and to have a lawyer, and nobody may use force, threats or intimidation on you. If you cannot afford a lawyer, one must be provided.",
+              "fil": "Kung wala ka pang 18, ayon sa batas ay dapat kunin ng pulis ang iyong pahayag sa harap ng tatlo: ang sarili mong abogado (o abogado mula sa Public Attorney's Office), ang magulang, guardian o pinakamalapit na kamag-anak mo, at ang local social welfare and development officer. May karapatan ka ring manahimik at magkaroon ng abogado, at walang maaaring gumamit ng dahas, banta o pananakot sa iyo. Kung wala kang pambayad sa abogado, dapat kang bigyan ng isa."
+            },
+            "college": {
+              "en": "Sec. 22 of RA 9344, as amended by RA 10630, requires the child's statement to be taken in the presence of (1) the child's counsel of choice or, failing that, a Public Attorney's Office lawyer, (2) the child's parents, guardian or nearest relative, and (3) the local social welfare and development officer. If both the family and the social welfare officer are absent, a representative of an NGO or religious group, or a BCPC member, takes their place. Art. III, Sec. 12 of the Constitution adds the rights to remain silent and to counsel, provided if the person cannot afford one, waivable only in writing and in the presence of counsel, and bars force, threats and intimidation. These protections apply when you are under investigation for an offense."
+            }
+          },
+          "passageIds": [
+            "ra10630-s7-22",
+            "const-12-1",
+            "const-12-2",
+            "ra9344-s21m"
+          ],
+          "actionIds": [
+            "police-ask-counsel",
+            "police-ask-parent",
+            "police-before-sign"
+          ]
+        },
+        {
+          "id": "adult",
+          "when": {
+            "age": [
+              "adult"
+            ]
+          },
+          "outcome": "no",
+          "shortAnswer": {
+            "en": "No. You have the right to stay silent and to have a lawyer at all times.",
+            "fil": "Hindi. May karapatan kang manahimik at magkaroon ng abogado sa lahat ng oras."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "Anyone who is arrested, detained or under investigation for an offense has the right to stay silent and to have a competent and independent lawyer, preferably of their own choice. If you cannot afford one, the investigating officer must provide one. You can give up these rights only in writing and with your lawyer present. A police \"invitation\" to come in for questioning as a suspect counts too.",
+              "fil": "Ang sinumang inaresto, ikinulong o iniimbestigahan sa isang paglabag ay may karapatang manahimik at magkaroon ng competent at independent na abogado, mas mabuti na ang pinili niya. Kung wala kang pambayad, dapat bigyan ka ng imbestigador. Maaari mo lang isuko ang mga karapatang ito nang nakasulat at kasama ang abogado mo. Kasama rin ang \"imbitasyon\" ng pulis na pumunta ka para tanungin bilang suspek."
+            },
+            "college": {
+              "en": "Art. III, Sec. 12(1) gives any person under investigation for an offense the right to be informed of the right to remain silent and to have competent and independent counsel, preferably of their own choice, and to be provided with counsel if they cannot afford one; the rights can be waived only in writing and in the presence of counsel. RA 7438 Sec. 2(a) requires that a person arrested, detained or under custodial investigation be assisted by counsel at all times, Sec. 2 says custodial investigation includes the practice of issuing an \"invitation\" to a suspect, and Sec. 3 says that without any lawyer no custodial investigation shall be conducted."
+            }
+          },
+          "passageIds": [
+            "const-12-1",
+            "ra7438-2a",
+            "ra7438-2-invitation",
+            "ra7438-3-no-lawyer"
+          ],
+          "actionIds": [
+            "police-ask-counsel",
+            "police-before-sign"
+          ]
+        }
+      ],
+      "lessonId": "police-silence-and-counsel",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "minor-in-custody",
+      "topicId": "talking-with-authorities",
+      "title": {
+        "en": "Under 18 and taken into custody",
+        "fil": "Wala pang 18 at kinuha ng pulis"
+      },
+      "summary": "What protections a child under 18 has when police, a barangay tanod or another law enforcement officer takes the child into custody: rights explained, no detention cell, kept apart from adults, handed to social welfare within 8 hours.",
+      "examples": [
+        "Can a minor be put in a jail cell with adults?",
+        "Ilang oras bago ibigay sa social welfare ang menor de edad na nahuli?",
+        "I am 16 and a barangay tanod took me to the barangay hall, what are my rights?",
+        "Pwede bang ikulong ang 15 anyos?",
+        "What happens when the police take in someone under 18?"
+      ],
+      "starter": {
+        "en": "I am under 18 and the police took me in",
+        "fil": "Wala pa akong 18 at dinala ako ng pulis"
+      },
+      "slots": [
+        {
+          "id": "age",
+          "question": {
+            "en": "Are you under 18?",
+            "fil": "Wala ka pa bang 18?"
+          },
+          "reason": {
+            "en": "I ask because these protections are for children, meaning people under 18.",
+            "fil": "Tinatanong ko dahil ang mga proteksyong ito ay para sa bata, ibig sabihin ay wala pang 18."
+          },
+          "check": {
+            "en": "Your birth certificate, baptismal certificate or school ID shows your birthday.",
+            "fil": "Ipinapakita ng birth certificate, baptismal certificate o school ID mo ang iyong kaarawan."
+          },
+          "options": [
+            {
+              "value": "under-18",
+              "label": {
+                "en": "Yes, under 18",
+                "fil": "Oo, wala pang 18"
+              }
+            },
+            {
+              "value": "adult",
+              "label": {
+                "en": "No, 18 or older",
+                "fil": "Hindi, 18 pataas"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "under-18",
+          "when": {
+            "age": [
+              "under-18"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. A child has special protections from the moment of custody.",
+            "fil": "Oo. May espesyal na proteksyon ang bata mula sa sandaling makuha siya."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "From the moment a child is taken into custody, the officer must explain in simple language why, and tell the child their constitutional rights in a language the child understands. Custody must be turned over to the social welfare and development office, or an accredited NGO, immediately and not later than 8 hours after apprehension. The child must not be locked up in a detention cell or detained together with adults, and may be searched only by an officer of the same gender. A barangay tanod counts as a law enforcement officer under the Act.",
+              "fil": "Mula sa sandaling makuha ang isang bata, dapat ipaliwanag ng opisyal sa simpleng wika kung bakit, at sabihin ang mga karapatan ng bata sa wikang naiintindihan niya. Dapat maipasa ang kustodiya sa social welfare and development office, o accredited na NGO, agad at hindi lalampas sa 8 oras pagkatapos madakip. Hindi maaaring ikulong ang bata sa detention cell o isama sa mga nasa hustong gulang, at ang kapareho lang ng kasarian ang maaaring mag-search. Ang barangay tanod ay itinuturing na law enforcement officer sa ilalim ng batas."
+            },
+            "college": {
+              "en": "Sec. 21 of RA 9344 lists what the law enforcement officer must do from the moment of custody, including explaining in simple language and in a dialect the child understands why the child is held, advising the child of constitutional rights in a language understood, and turning custody over to the social welfare and development office or accredited NGOs immediately but not later than eight hours after apprehension. The same section bars locking the child in a detention cell and limits searches to an officer of the same gender; Sec. 5(d) bars detaining a child together with adult offenders. Sec. 4 defines \"law enforcement officer\" to include a barangay tanod."
+            }
+          },
+          "passageIds": [
+            "ra9344-s21a",
+            "ra9344-s21b",
+            "ra9344-s21i",
+            "ra9344-s21-last",
+            "ra9344-s5d",
+            "ra9344-s4-leo"
+          ],
+          "actionIds": [
+            "police-social-welfare",
+            "police-ask-parent"
+          ]
+        },
+        {
+          "id": "adult",
+          "when": {
+            "age": [
+              "adult"
+            ]
+          },
+          "outcome": "no",
+          "shortAnswer": {
+            "en": "No. These child protections are for people under 18.",
+            "fil": "Hindi. Ang mga proteksyong ito para sa bata ay para sa wala pang 18."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "The special rules in RA 9344 are for a \"child\", meaning a person under 18. If you are 18 or older, they do not apply to you. Your rights to stay silent and to have a lawyer under the Constitution and RA 7438 still do.",
+              "fil": "Ang mga espesyal na patakaran ng RA 9344 ay para sa \"bata\", ibig sabihin ay wala pang 18. Kung 18 pataas ka na, hindi ka sakop nito. May karapatan ka pa ring manahimik at magkaroon ng abogado ayon sa Konstitusyon at RA 7438."
+            },
+            "college": {
+              "en": "RA 9344 Sec. 4 defines a \"child\" as a person under the age of eighteen, and its custody protections are written for a child. A person 18 or older is not covered by them, but Art. III, Sec. 12 of the Constitution and RA 7438 Sec. 2(a) still give the rights to remain silent and to counsel."
+            }
+          },
+          "passageIds": [
+            "ra9344-s4-child",
+            "const-12-1",
+            "ra7438-2a"
+          ],
+          "actionIds": [
+            "police-ask-counsel"
+          ]
+        }
+      ],
+      "lessonId": "police-under-18",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "age-and-criminal-liability",
+      "topicId": "talking-with-authorities",
+      "title": {
+        "en": "Does my age exempt me from criminal liability?",
+        "fil": "Exempt ba ako sa pananagutang kriminal dahil sa edad ko?"
+      },
+      "summary": "Whether a person's age exempts them from criminal liability under the Juvenile Justice and Welfare Act: 15 or younger, above 15 but under 18, and 18 or older.",
+      "examples": [
+        "Can a 14-year-old go to jail?",
+        "Is a 15 year old criminally liable?",
+        "Pwede bang makulong ang 17 anyos?",
+        "Exempt ba sa kaso ang menor de edad?",
+        "At what age can I be held criminally responsible?"
+      ],
+      "starter": {
+        "en": "Can I be charged at my age?",
+        "fil": "Maaari ba akong kasuhan sa edad ko?"
+      },
+      "slots": [
+        {
+          "id": "age",
+          "question": {
+            "en": "How old were you when it happened?",
+            "fil": "Ilang taon ka noong nangyari ito?"
+          },
+          "reason": {
+            "en": "I ask because the Act treats these ages differently, and it counts your age when the offense happened.",
+            "fil": "Tinatanong ko dahil magkakaiba ang trato ng batas sa mga edad na ito, at binibilang ang edad mo noong nangyari ang paglabag."
+          },
+          "check": {
+            "en": "Your birth certificate, baptismal certificate or school ID shows your birthday. A child is deemed to be 15 on the day of the fifteenth birthday.",
+            "fil": "Ipinapakita ng birth certificate, baptismal certificate o school ID mo ang iyong kaarawan. Ituturing na 15 ang bata sa mismong araw ng ika-15 kaarawan."
+          },
+          "options": [
+            {
+              "value": "fifteen-or-below",
+              "label": {
+                "en": "15 or younger",
+                "fil": "15 pababa"
+              }
+            },
+            {
+              "value": "sixteen-seventeen",
+              "label": {
+                "en": "16 or 17",
+                "fil": "16 o 17"
+              }
+            },
+            {
+              "value": "adult",
+              "label": {
+                "en": "18 or older",
+                "fil": "18 pataas"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "fifteen-or-below",
+          "when": {
+            "age": [
+              "fifteen-or-below"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. A child 15 or younger is exempt from criminal liability but goes through an intervention program.",
+            "fil": "Oo. Exempt sa pananagutang kriminal ang batang 15 pababa, pero sasailalim sa intervention program."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "A child who is 15 or younger when the offense happens is exempt from criminal liability. The child is not simply left alone: the authority that first has contact with the child must release the child to the parents or guardian, and the child goes through a community-based intervention program supervised by the local social welfare officer, unless the child's best interest requires a youth care facility or Bahay Pag-asa. The exemption does not cover civil liability, such as paying for damage. A few very serious crimes have special rules.",
+              "fil": "Ang batang 15 pababa noong nangyari ang paglabag ay exempt sa pananagutang kriminal. Hindi siya basta pababayaan: dapat siyang ibigay ng unang awtoridad na nakahuli sa magulang o guardian, at sasailalim sa community-based intervention program na binabantayan ng local social welfare officer, maliban kung kailangan ng youth care facility o Bahay Pag-asa para sa kapakanan ng bata. Hindi kasama sa exemption ang pananagutang sibil, gaya ng pagbabayad ng pinsala. May espesyal na patakaran sa ilang napakabigat na krimen."
+            },
+            "college": {
+              "en": "Under Sec. 6 of RA 9344 as amended by RA 10630, a child 15 or under at the time of the offense is exempt from criminal liability and is subjected to an intervention program under Sec. 20, but civil liability is not exempted. Sec. 20 requires the authority with initial contact to release the child immediately to the parents, guardian or nearest relative, in consultation with the local social welfare and development officer, for a community-based intervention program unless the child's best interest requires referral to a youth care facility or Bahay Pag-asa. Sec. 20-A adds that a child above 12 up to 15 who commits certain serious crimes, such as murder, rape or destructive arson, is deemed a neglected child and is mandatorily placed in a special facility within a youth care facility or Bahay Pag-asa."
+            }
+          },
+          "passageIds": [
+            "ra10630-s3-p1",
+            "ra10630-s3-p4",
+            "ra10630-s6-20",
+            "ra10630-s6-20a"
+          ],
+          "actionIds": []
+        },
+        {
+          "id": "sixteen-seventeen",
+          "when": {
+            "age": [
+              "sixteen-seventeen"
+            ]
+          },
+          "outcome": "depends",
+          "shortAnswer": {
+            "en": "It depends. A child above 15 but under 18 is exempt unless the child acted with discernment.",
+            "fil": "Depende. Exempt ang batang lampas 15 pero wala pang 18, maliban kung kumilos nang may discernment."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "A child above 15 but under 18 is also exempt from criminal liability and goes through an intervention program, unless the child acted with discernment. A social worker makes an initial assessment of whether the child acted with discernment. If so, the case goes on to diversion under the Act. The exemption does not cover civil liability. The text we quote does not explain what discernment means, so ask a lawyer or the social worker.",
+              "fil": "Exempt din sa pananagutang kriminal ang batang lampas 15 pero wala pang 18 at sasailalim sa intervention program, maliban kung kumilos siya nang may discernment. Ang social worker ang gumagawa ng initial assessment kung may discernment. Kung mayroon, tutuloy ang kaso sa diversion. Hindi kasama sa exemption ang pananagutang sibil. Hindi ipinapaliwanag ng mga sipi namin kung ano ang discernment, kaya magtanong sa abogado o social worker."
+            },
+            "college": {
+              "en": "Sec. 6 of RA 9344 as amended by RA 10630 exempts a child above 15 but below 18 from criminal liability and subjects the child to an intervention program unless the child acted with discernment, in which case the appropriate proceedings under the Act follow. Under Sec. 22 as amended, the social worker conducts an initial assessment, using DSWD tools, of whether the child acted with discernment, and a child above 15 but below 18 who acted with discernment proceeds to diversion. Civil liability is not exempted. The quoted provisions do not define discernment."
+            }
+          },
+          "passageIds": [
+            "ra10630-s3-p3",
+            "ra10630-s3-p4",
+            "ra10630-s7-22-assessment"
+          ],
+          "actionIds": [
+            "police-ask-parent"
+          ]
+        },
+        {
+          "id": "adult",
+          "when": {
+            "age": [
+              "adult"
+            ]
+          },
+          "outcome": "no",
+          "shortAnswer": {
+            "en": "No. The Act's age exemption is for children under 18.",
+            "fil": "Hindi. Ang age exemption ng batas ay para sa batang wala pang 18."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "The exemption in RA 9344 is for a \"child\", meaning a person under 18. If you were 18 or older when it happened, it does not apply to you. Your rights during questioning, like staying silent and having a lawyer, still apply.",
+              "fil": "Ang exemption sa RA 9344 ay para sa \"bata\", ibig sabihin ay wala pang 18. Kung 18 pataas ka noong nangyari ito, hindi ito para sa iyo. May karapatan ka pa ring manahimik at magkaroon ng abogado kapag tinatanong."
+            },
+            "college": {
+              "en": "RA 9344 Sec. 4 defines a \"child\" as a person under eighteen, and the exemption in Sec. 6 as amended is written for children. A person who was 18 or older at the time of the offense is outside it, though Art. III, Sec. 12 of the Constitution still gives the rights to remain silent and to counsel."
+            }
+          },
+          "passageIds": [
+            "ra9344-s4-child",
+            "ra10630-s3-p1",
+            "const-12-1"
+          ],
+          "actionIds": [
+            "police-ask-counsel"
+          ]
+        }
+      ],
+      "lessonId": "police-under-18",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "police-silence-and-counsel",
+      "topicId": "talking-with-authorities",
+      "title": {
+        "en": "Staying silent and having a lawyer",
+        "fil": "Pananahimik at pagkakaroon ng abogado"
+      },
+      "summary": {
+        "en": "Your rights when the police want to question you, at any age.",
+        "fil": "Ang mga karapatan mo kapag gusto kang tanungin ng pulis, sa anumang edad."
+      },
+      "reading": {
+        "paragraphs": [
+          {
+            "en": "If you are under investigation for an offense, the Constitution says you must be told you can remain silent and have a competent and independent lawyer, preferably of your choice. If you cannot afford one, you must be given one.",
+            "fil": "Kung iniimbestigahan ka sa isang paglabag, sinasabi ng Konstitusyon na dapat sabihin sa iyo na maaari kang manahimik at magkaroon ng competent at independent na abogado, mas mabuti na ang pinili mo. Kung wala kang pambayad, dapat kang bigyan."
+          },
+          {
+            "en": "You can give up these rights only in writing and with your lawyer present. A spoken \"okay\" is not enough.",
+            "fil": "Maaari mo lang isuko ang mga karapatang ito nang nakasulat at kasama ang abogado mo. Hindi sapat ang bibig na \"sige\"."
+          },
+          {
+            "en": "No torture, force, violence, threat or intimidation may be used on you, and secret or incommunicado detention is prohibited. A confession or admission obtained in violation of these rules cannot be used against you.",
+            "fil": "Bawal ang tortyur, dahas, banta o pananakot, at bawal ang lihim o incommunicado na detensyon. Hindi magagamit laban sa iyo ang pag-amin na nakuha sa paglabag sa mga patakarang ito."
+          },
+          {
+            "en": "RA 7438 says you must be assisted by a lawyer at all times when arrested, detained or under custodial investigation, and a police \"invitation\" as a suspect counts. A confession must be in writing and signed with your lawyer there, or after a valid waiver with a parent, an older sibling or another person the law lists. If not, it is inadmissible.",
+            "fil": "Sinasabi ng RA 7438 na dapat kang tulungan ng abogado sa lahat ng oras kapag inaresto, ikinulong o iniimbestigahan, at kasama ang \"imbitasyon\" ng pulis bilang suspek. Ang pag-amin ay dapat nakasulat at nilagdaan na kasama ang abogado mo, o matapos ang valid na waiver na may magulang, nakatatandang kapatid o ibang taong nakalista sa batas. Kung hindi, hindi ito tatanggapin bilang ebidensya."
+          }
+        ],
+        "passageIds": [
+          "const-12-1",
+          "const-12-2",
+          "const-12-3",
+          "ra7438-2a",
+          "ra7438-2-invitation",
+          "ra7438-2d",
+          "ra7438-2e"
+        ],
+        "tip": {
+          "en": "Remember two rights: to stay silent and to have a lawyer.",
+          "fil": "Tandaan ang dalawang karapatan: manahimik at magkaroon ng abogado."
+        }
+      },
+      "questionIds": [
+        "q-p-counsel-invitation",
+        "q-p-waiver-verbal",
+        "q-p-confession-force"
+      ],
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "police-under-18",
+      "topicId": "talking-with-authorities",
+      "title": {
+        "en": "If you are under 18",
+        "fil": "Kung wala ka pang 18"
+      },
+      "summary": {
+        "en": "Extra protections for children taken into custody or questioned.",
+        "fil": "Mga dagdag na proteksyon para sa batang kinuha o tinatanong ng pulis."
+      },
+      "reading": {
+        "paragraphs": [
+          {
+            "en": "RA 9344, the Juvenile Justice and Welfare Act, protects a \"child\", meaning a person under 18, when the police, a barangay tanod or another law enforcement officer takes the child into custody.",
+            "fil": "Pinoprotektahan ng RA 9344, o Juvenile Justice and Welfare Act, ang \"bata\", ibig sabihin ay wala pang 18, kapag kinuha siya ng pulis, barangay tanod o ibang law enforcement officer."
+          },
+          {
+            "en": "The officer must explain in simple language why the child is held and explain the child's rights in a language the child understands. Custody must be turned over to the social welfare office, or an accredited NGO, within 8 hours. A child is not locked in a detention cell and is never detained with adults.",
+            "fil": "Dapat ipaliwanag ng opisyal sa simpleng wika kung bakit hawak ang bata at ang mga karapatan nito sa wikang naiintindihan niya. Dapat maipasa ang kustodiya sa social welfare office, o accredited na NGO, sa loob ng 8 oras. Hindi ikinukulong ang bata sa detention cell at hindi kailanman isinasama sa mga nasa hustong gulang."
+          },
+          {
+            "en": "A child's statement must be taken in front of the child's lawyer (or a lawyer from the Public Attorney's Office), a parent, guardian or nearest relative, and the local social welfare and development officer.",
+            "fil": "Ang pahayag ng bata ay dapat kunin sa harap ng abogado ng bata (o abogado mula sa Public Attorney's Office), magulang, guardian o pinakamalapit na kamag-anak, at ng local social welfare and development officer."
+          },
+          {
+            "en": "A child 15 or younger is exempt from criminal liability but joins an intervention program. A child above 15 but under 18 is also exempt, unless the child acted with discernment. Civil liability remains.",
+            "fil": "Exempt sa pananagutang kriminal ang batang 15 pababa pero sasali sa intervention program. Exempt din ang batang lampas 15 pero wala pang 18, maliban kung kumilos nang may discernment. Nananatili ang pananagutang sibil."
+          }
+        ],
+        "passageIds": [
+          "ra9344-s4-child",
+          "ra9344-s4-leo",
+          "ra9344-s21a",
+          "ra9344-s21b",
+          "ra9344-s21i",
+          "ra9344-s21-last",
+          "ra9344-s5d",
+          "ra10630-s7-22",
+          "ra10630-s3-p1",
+          "ra10630-s3-p3",
+          "ra10630-s3-p4"
+        ],
+        "tip": {
+          "en": "Under 18? Your lawyer, a parent or guardian and the social welfare officer should all be there when you give a statement.",
+          "fil": "Wala pang 18? Dapat naroon ang abogado mo, magulang o guardian, at ang social welfare officer kapag nagbibigay ka ng pahayag."
+        }
+      },
+      "questionIds": [
+        "q-p-present-who",
+        "q-p-custody-8h",
+        "q-p-age-14"
+      ],
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-p-counsel-invitation",
+      "lessonId": "police-silence-and-counsel",
+      "kind": "single",
+      "title": {
+        "en": "Just an invitation?",
+        "fil": "Imbitasyon lang?"
+      },
+      "situation": {
+        "en": "Carlo, 19, gets a call from a police officer asking him to come to the station for questioning about a stolen bike. The officer says he does not need a lawyer because it is only an \"invitation\".",
+        "fil": "Si Carlo, 19, ay tinawagan ng pulis at pinapapunta sa istasyon para tanungin tungkol sa nanakaw na bisikleta. Sabi ng pulis, hindi niya kailangan ng abogado dahil \"imbitasyon\" lang ito."
+      },
+      "prompt": {
+        "en": "Is the officer right?",
+        "fil": "Tama ba ang pulis?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, an invitation is not an investigation.",
+            "fil": "Oo, hindi imbestigasyon ang imbitasyon."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "RA 7438 says custodial investigation includes the practice of issuing an \"invitation\" to a suspect."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, an invitation to a suspect counts, so Carlo has the right to a lawyer.",
+            "fil": "Hindi, kasama ang imbitasyon sa suspek, kaya may karapatan si Carlo sa abogado."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "RA 7438 Sec. 2 counts an \"invitation\" to a person investigated as a suspect as custodial investigation, and Sec. 2(a) says such a person shall at all times be assisted by counsel."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, but only because Carlo is over 18.",
+            "fil": "Oo, pero dahil lang lampas 18 si Carlo."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The right to counsel does not depend on being over or under 18."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "A police \"invitation\" to a suspect counts as custodial investigation, so Carlo is entitled to a lawyer."
+        },
+        "college": {
+          "en": "RA 7438 Sec. 2 provides that \"custodial investigation\" includes the practice of issuing an \"invitation\" to a person investigated as a suspect, and Sec. 2(a) requires that such a person be assisted by counsel at all times."
+        }
+      },
+      "steps": [
+        {
+          "en": "Ask: is the person being investigated as a suspect?"
+        },
+        {
+          "en": "If yes, an \"invitation\" still counts."
+        },
+        {
+          "en": "Ask for a lawyer."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra7438-2-invitation",
+          "note": {
+            "en": "Counts an \"invitation\" as custodial investigation."
+          }
+        },
+        {
+          "passageId": "ra7438-2a",
+          "note": {
+            "en": "Requires counsel at all times."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-ask-counsel"
+      ],
+      "variantGroup": "p-counsel",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-counsel-cant-afford",
+      "lessonId": "police-silence-and-counsel",
+      "kind": "single",
+      "title": {
+        "en": "No money for a lawyer",
+        "fil": "Walang pambayad sa abogado"
+      },
+      "situation": {
+        "en": "Rina, 17, is being investigated for an offense. Her family cannot afford a lawyer.",
+        "fil": "Si Rina, 17, ay iniimbestigahan sa isang paglabag. Hindi kayang magbayad ng pamilya niya sa abogado."
+      },
+      "prompt": {
+        "en": "What must the investigating officer do?",
+        "fil": "Ano ang dapat gawin ng imbestigador?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Nothing. Rina must hire her own lawyer.",
+            "fil": "Wala. Dapat umupa si Rina ng sarili niyang abogado."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Constitution says that if the person cannot afford counsel, one must be provided."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Provide a competent and independent lawyer for her.",
+            "fil": "Bigyan siya ng competent at independent na abogado."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Art. III, Sec. 12(1) and RA 7438 Sec. 2(b) say the investigating officer must provide one."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wait until she can pay, then continue.",
+            "fil": "Maghintay hanggang makabayad siya, saka ituloy."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The law requires counsel to be provided, not delayed until she can pay."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "If you cannot afford a lawyer, the investigating officer must provide you with a competent and independent one."
+        },
+        "college": {
+          "en": "Art. III, Sec. 12(1) of the Constitution and RA 7438 Sec. 2(b) require that a person who cannot afford counsel be provided with competent and independent counsel by the investigating officer."
+        }
+      },
+      "steps": [
+        {
+          "en": "Say you cannot afford a lawyer."
+        },
+        {
+          "en": "The officer must provide one."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "const-12-1",
+          "note": {
+            "en": "Provides counsel for a person who cannot afford one."
+          }
+        },
+        {
+          "passageId": "ra7438-2b",
+          "note": {
+            "en": "Puts the duty on the investigating officer."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-ask-counsel"
+      ],
+      "variantGroup": "p-counsel",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-waiver-verbal",
+      "lessonId": "police-silence-and-counsel",
+      "kind": "single",
+      "title": {
+        "en": "Saying \"okay\" out loud",
+        "fil": "Pagsasabi ng \"sige\""
+      },
+      "situation": {
+        "en": "An officer tells Marco, \"Just tell me you do not need a lawyer. No need to write anything.\" Marco says \"okay\".",
+        "fil": "Sabi ng pulis kay Marco, \"Sabihin mo lang na hindi mo kailangan ng abogado. Hindi na kailangang isulat.\" Sumagot si Marco ng \"sige\"."
+      },
+      "prompt": {
+        "en": "Is that a valid waiver of his right to a lawyer?",
+        "fil": "Valid bang pagsuko ito ng karapatan niyang magkaroon ng abogado?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, he agreed.",
+            "fil": "Oo, pumayag siya."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The rights can be waived only in writing and in the presence of counsel."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, a waiver must be in writing and signed with his lawyer present.",
+            "fil": "Hindi, dapat nakasulat ang waiver at nilagdaan na kasama ang abogado niya."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Art. III, Sec. 12(1) and RA 7438 Sec. 2(e) say a waiver must be in writing and in the presence of counsel, otherwise it is void."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, if a police officer witnessed it.",
+            "fil": "Oo, kung may saksing pulis."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "A police witness is not what the law requires; counsel must be present."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "A spoken \"okay\" is not a waiver. A waiver must be written, and signed with your lawyer there. Otherwise it is void."
+        },
+        "college": {
+          "en": "Art. III, Sec. 12(1) allows waiver only in writing and in the presence of counsel, and RA 7438 Sec. 2(e) makes a waiver that is not written and signed in the presence of counsel null and void."
+        }
+      },
+      "steps": [
+        {
+          "en": "Is there a written waiver?"
+        },
+        {
+          "en": "Is your lawyer present when you sign?"
+        },
+        {
+          "en": "If either answer is no, it is void."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "const-12-1",
+          "note": {
+            "en": "Allows waiver only in writing and with counsel present."
+          }
+        },
+        {
+          "passageId": "ra7438-2e",
+          "note": {
+            "en": "Voids a waiver that is not written and signed with counsel."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-ask-counsel"
+      ],
+      "variantGroup": "p-waiver",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-waiver-no-lawyer",
+      "lessonId": "police-silence-and-counsel",
+      "kind": "single",
+      "title": {
+        "en": "A paper with no lawyer",
+        "fil": "Papel na walang abogado"
+      },
+      "situation": {
+        "en": "Ana signs a paper that says she gives up her right to a lawyer. No lawyer is in the room.",
+        "fil": "Pumirma si Ana sa papel na nagsasabing isinusuko niya ang karapatan niyang magkaroon ng abogado. Walang abogado sa silid."
+      },
+      "prompt": {
+        "en": "What does RA 7438 say about that waiver?",
+        "fil": "Ano ang sinasabi ng RA 7438 tungkol sa waiver na iyon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is valid because it is in writing.",
+            "fil": "Valid ito dahil nakasulat."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Writing is not enough. It must also be signed in the presence of counsel."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is null and void because her lawyer was not present.",
+            "fil": "Walang bisa ito dahil wala ang abogado niya."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "RA 7438 Sec. 2(e) requires the waiver to be in writing and signed in the presence of counsel; otherwise it is null and void."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is valid after 24 hours.",
+            "fil": "Valid ito pagkalipas ng 24 oras."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "RA 7438 sets no waiting period that makes a waiver valid."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "A written waiver signed without the lawyer there is void."
+        },
+        "college": {
+          "en": "RA 7438 Sec. 2(e) provides that a waiver must be in writing and signed in the presence of counsel, otherwise it is null and void and of no effect."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check: written and signed?"
+        },
+        {
+          "en": "Check: lawyer present?"
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra7438-2e",
+          "note": {
+            "en": "Voids a waiver not signed in the presence of counsel."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-ask-counsel"
+      ],
+      "variantGroup": "p-waiver",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-confession-force",
+      "lessonId": "police-silence-and-counsel",
+      "kind": "single",
+      "title": {
+        "en": "A confession under threat",
+        "fil": "Pag-amin dahil sa banta"
+      },
+      "situation": {
+        "en": "An officer threatens to hurt Dan unless he confesses. Dan confesses.",
+        "fil": "Binantaan ng pulis si Dan na sasaktan siya kung hindi aamin. Umamin si Dan."
+      },
+      "prompt": {
+        "en": "Can the confession be used against Dan?",
+        "fil": "Magagamit ba ang pag-amin laban kay Dan?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, if it is true.",
+            "fil": "Oo, kung totoo."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "A confession obtained in violation of the rules is inadmissible, whether or not it is true."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, a confession obtained this way is inadmissible.",
+            "fil": "Hindi, hindi tatanggapin ang pag-amin na nakuha sa ganitong paraan."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Art. III, Sec. 12(2) bars force, threat and intimidation, and Sec. 12(3) makes a confession obtained in violation inadmissible."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, if Dan signs it.",
+            "fil": "Oo, kung pipirmahan ni Dan."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Signing does not cure a confession obtained by threat."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "No. Force and threats are banned, and a confession obtained in violation cannot be used against him."
+        },
+        "college": {
+          "en": "Art. III, Sec. 12(2) prohibits torture, force, violence, threat, intimidation or other means which vitiate free will, and Sec. 12(3) makes any confession or admission obtained in violation inadmissible in evidence."
+        }
+      },
+      "steps": [
+        {
+          "en": "Was force, threat or intimidation used?"
+        },
+        {
+          "en": "If yes, the confession is inadmissible."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "const-12-2",
+          "note": {
+            "en": "Bans force, threat and intimidation."
+          }
+        },
+        {
+          "passageId": "const-12-3",
+          "note": {
+            "en": "Makes a confession obtained in violation inadmissible."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "p-confession",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-confession-alone",
+      "lessonId": "police-silence-and-counsel",
+      "kind": "single",
+      "title": {
+        "en": "Signing alone",
+        "fil": "Pumirma nang mag-isa"
+      },
+      "situation": {
+        "en": "Ella, 20, signs a written confession at the station. No lawyer is with her, and she never validly waived her right to one.",
+        "fil": "Pumirma si Ella, 20, sa nakasulat na pag-amin sa istasyon. Walang abogado at hindi siya valid na sumuko sa karapatang iyon."
+      },
+      "prompt": {
+        "en": "What does RA 7438 say about that confession?",
+        "fil": "Ano ang sinasabi ng RA 7438 tungkol sa pag-amin na iyon?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is inadmissible as evidence.",
+            "fil": "Hindi ito tatanggapin bilang ebidensya."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "RA 7438 Sec. 2(d) requires a written confession to be signed in the presence of counsel, or after a valid waiver in the presence of certain people; otherwise it is inadmissible."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is admissible because Ella signed it.",
+            "fil": "Tatanggapin ito dahil pumirma si Ella."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Signing is not enough. The presence of counsel, or a valid waiver, is also required."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is admissible if a police officer was present.",
+            "fil": "Tatanggapin ito kung may pulis na naroon."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "A police officer is not one of the people the law names."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Without her lawyer present, and without a valid waiver, the confession cannot be used as evidence."
+        },
+        "college": {
+          "en": "RA 7438 Sec. 2(d) requires an extrajudicial confession to be in writing and signed in the presence of counsel or, in counsel's absence, upon a valid waiver and in the presence of a parent, an older sibling, a spouse or another person the law lists; otherwise it is inadmissible."
+        }
+      },
+      "steps": [
+        {
+          "en": "Was a lawyer present?"
+        },
+        {
+          "en": "If not, was there a valid written waiver?"
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra7438-2d",
+          "note": {
+            "en": "Makes a confession inadmissible unless signed with counsel or after a valid waiver."
+          }
+        },
+        {
+          "passageId": "ra7438-2e",
+          "note": {
+            "en": "Says how a waiver must be made."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-before-sign"
+      ],
+      "variantGroup": "p-confession",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-present-who",
+      "lessonId": "police-under-18",
+      "kind": "multi",
+      "title": {
+        "en": "Who must be there",
+        "fil": "Sino ang dapat naroon"
+      },
+      "situation": {
+        "en": "Joy, 16, is about to give a statement to the police.",
+        "fil": "Si Joy, 16, ay magbibigay ng pahayag sa pulis."
+      },
+      "prompt": {
+        "en": "Tap every person who must be present when her statement is taken.",
+        "fil": "Piliin ang lahat ng dapat naroon kapag kinuha ang kanyang pahayag."
+      },
+      "options": [
+        {
+          "id": "lawyer",
+          "text": {
+            "en": "Her lawyer, or a Public Attorney's Office lawyer",
+            "fil": "Ang abogado niya, o abogado ng Public Attorney's Office"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22 names the child's counsel of choice or, failing that, a PAO lawyer."
+          }
+        },
+        {
+          "id": "parent",
+          "text": {
+            "en": "Her parent, guardian or nearest relative",
+            "fil": "Ang magulang, guardian o pinakamalapit na kamag-anak niya"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22 names the parents, guardian or nearest relative."
+          }
+        },
+        {
+          "id": "sw",
+          "text": {
+            "en": "The local social welfare and development officer",
+            "fil": "Ang local social welfare and development officer"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22 names the local social welfare and development officer."
+          }
+        },
+        {
+          "id": "friend",
+          "text": {
+            "en": "A classmate",
+            "fil": "Isang kaklase"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "A classmate is not one of the people the law names."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Her lawyer (or a PAO lawyer), a parent, guardian or nearest relative, and the local social welfare officer must all be there."
+        },
+        "college": {
+          "en": "Sec. 22 of RA 9344 as amended requires the taking of the child's statement in the presence of (1) the child's counsel of choice or a PAO lawyer, (2) the parents, guardian or nearest relative, and (3) the local social welfare and development officer."
+        }
+      },
+      "steps": [
+        {
+          "en": "Ask for your lawyer."
+        },
+        {
+          "en": "Ask for your parent or guardian."
+        },
+        {
+          "en": "Ask for the social welfare officer."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra10630-s7-22",
+          "note": {
+            "en": "Lists who must be present when a child's statement is taken."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-ask-parent"
+      ],
+      "variantGroup": "p-present",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-present-absent",
+      "lessonId": "police-under-18",
+      "kind": "single",
+      "title": {
+        "en": "When family and social worker cannot come",
+        "fil": "Kapag hindi makapunta ang pamilya at social worker"
+      },
+      "situation": {
+        "en": "Joy's parents, guardian and nearest relative cannot be found, and the local social welfare and development officer is also absent.",
+        "fil": "Hindi matagpuan ang magulang, guardian at pinakamalapit na kamag-anak ni Joy, at wala rin ang local social welfare and development officer."
+      },
+      "prompt": {
+        "en": "Who may be present instead?",
+        "fil": "Sino ang maaaring naroon bilang kapalit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Only the police.",
+            "fil": "Pulis lang."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The law names other people to be present instead."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A representative of an NGO or religious group, or a member of the BCPC.",
+            "fil": "Kinatawan ng NGO o religious group, o miyembro ng BCPC."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22 allows these people when the family and the social welfare officer are both absent."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nobody; the statement can be taken alone.",
+            "fil": "Wala; maaaring kunin ang pahayag nang mag-isa."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The law requires someone to be present."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Then a representative of an NGO or religious group, or a member of the Barangay Council for the Protection of Children (BCPC), must be present. The child's lawyer is still required."
+        },
+        "college": {
+          "en": "Sec. 22 provides that where the parents, guardian or nearest relative and the local social welfare and development officer are absent, the investigation is conducted in the presence of an NGO or religious group representative or a BCPC member. The counsel requirement in Sec. 22 remains."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check who is absent."
+        },
+        {
+          "en": "A substitute from the list must be present."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra10630-s7-22",
+          "note": {
+            "en": "Names the substitutes when family and social worker are absent."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-ask-parent"
+      ],
+      "variantGroup": "p-present",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-custody-8h",
+      "lessonId": "police-under-18",
+      "kind": "single",
+      "title": {
+        "en": "The eight-hour rule",
+        "fil": "Ang walong oras"
+      },
+      "situation": {
+        "en": "Tomas, 16, is apprehended at 2:00 pm.",
+        "fil": "Si Tomas, 16, ay dinakip ng 2:00 ng hapon."
+      },
+      "prompt": {
+        "en": "By when must custody be turned over to the social welfare and development office or an accredited NGO?",
+        "fil": "Hanggang kailan dapat maipasa ang kustodiya sa social welfare and development office o accredited na NGO?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Immediately, and not later than 10:00 pm that day.",
+            "fil": "Agad, at hindi lalampas ng 10:00 ng gabi ng araw ding iyon."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 21(i) says immediately but not later than eight hours after apprehension."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Within three days.",
+            "fil": "Sa loob ng tatlong araw."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The limit is eight hours, not three days."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only after the case is filed.",
+            "fil": "Pagkatapos lang maisampa ang kaso."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The turn-over does not wait for a case to be filed."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Immediately, and no later than 8 hours after apprehension. Eight hours after 2:00 pm is 10:00 pm."
+        },
+        "college": {
+          "en": "Sec. 21(i) of RA 9344 requires the officer to turn over custody of the child to the social welfare and development office or other accredited NGOs immediately but not later than eight hours after apprehension."
+        }
+      },
+      "steps": [
+        {
+          "en": "Note the time of apprehension."
+        },
+        {
+          "en": "Add 8 hours."
+        },
+        {
+          "en": "Custody goes to the social welfare office by then."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra9344-s21i",
+          "note": {
+            "en": "Sets the 8-hour limit."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-social-welfare"
+      ],
+      "variantGroup": "p-custody",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-custody-cell",
+      "lessonId": "police-under-18",
+      "kind": "single",
+      "title": {
+        "en": "The detention cell",
+        "fil": "Ang detention cell"
+      },
+      "situation": {
+        "en": "Lea, 14, is taken into custody. The officer plans to lock her in the detention cell with adults overnight.",
+        "fil": "Si Lea, 14, ay kinuha ng pulis. Plano ng opisyal na ikulong siya sa detention cell kasama ang mga nasa hustong gulang magdamag."
+      },
+      "prompt": {
+        "en": "What does the law say?",
+        "fil": "Ano ang sinasabi ng batas?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is allowed for one night.",
+            "fil": "Pinapayagan ito sa isang gabi."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The law has no one-night exception."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A child must not be locked in a detention cell or detained with adults.",
+            "fil": "Hindi dapat ikulong sa detention cell ang bata o isama sa mga nasa hustong gulang."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 21 says a child shall not be locked up in a detention cell, and Sec. 5(d) says no child shall be detained together with adult offenders."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is allowed if she is 14 or older.",
+            "fil": "Pinapayagan ito kung 14 pataas siya."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The protection covers any child under 18."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "No. A child is not locked up in a detention cell and is never detained together with adults."
+        },
+        "college": {
+          "en": "Sec. 21 of RA 9344 provides that a child in conflict with the law shall not be locked up in a detention cell, and Sec. 5(d) provides that a child deprived of liberty shall be separated from adult offenders at all times."
+        }
+      },
+      "steps": [
+        {
+          "en": "A child under 18 is not put in a detention cell."
+        },
+        {
+          "en": "A child is kept apart from adults."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra9344-s21-last",
+          "note": {
+            "en": "Bars locking a child in a detention cell."
+          }
+        },
+        {
+          "passageId": "ra9344-s5d",
+          "note": {
+            "en": "Keeps a child apart from adult offenders."
+          }
+        }
+      ],
+      "actionIds": [
+        "police-social-welfare"
+      ],
+      "variantGroup": "p-custody",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-age-14",
+      "lessonId": "police-under-18",
+      "kind": "single",
+      "title": {
+        "en": "A 14-year-old accused",
+        "fil": "Isang 14 anyos na inaakusahan"
+      },
+      "situation": {
+        "en": "Kyle, 14, is accused of shoplifting a snack.",
+        "fil": "Si Kyle, 14, ay inaakusahang nagnakaw ng meryenda sa tindahan."
+      },
+      "prompt": {
+        "en": "What does the law say about Kyle's criminal liability?",
+        "fil": "Ano ang sinasabi ng batas tungkol sa pananagutang kriminal ni Kyle?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "He is liable like an adult.",
+            "fil": "Mananagot siya tulad ng nasa hustong gulang."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "A child 15 or under is exempt from criminal liability."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "He is exempt from criminal liability but goes through an intervention program.",
+            "fil": "Exempt siya sa pananagutang kriminal pero sasailalim sa intervention program."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 6 as amended exempts a child 15 or under and subjects the child to an intervention program."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "He is exempt with no consequences at all.",
+            "fil": "Exempt siya at walang anumang kahihinatnan."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "He goes through an intervention program, and civil liability is not exempted."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "A child 15 or younger is exempt from criminal liability but must go through an intervention program. Civil liability can still apply."
+        },
+        "college": {
+          "en": "Sec. 6 of RA 9344 as amended by RA 10630 exempts a child fifteen or under at the time of the offense from criminal liability, subjects the child to an intervention program under Sec. 20, and leaves civil liability in place."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check the age at the time of the offense."
+        },
+        {
+          "en": "15 or under: exempt, with an intervention program."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra10630-s3-p1",
+          "note": {
+            "en": "Exempts a child 15 or under from criminal liability."
+          }
+        },
+        {
+          "passageId": "ra10630-s3-p4",
+          "note": {
+            "en": "Leaves civil liability in place."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "p-age",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-p-age-17",
+      "lessonId": "police-under-18",
+      "kind": "single",
+      "title": {
+        "en": "A 17-year-old accused",
+        "fil": "Isang 17 anyos na inaakusahan"
+      },
+      "situation": {
+        "en": "Mika is 17 and is accused of an offense.",
+        "fil": "Si Mika ay 17 at inaakusahan ng isang paglabag."
+      },
+      "prompt": {
+        "en": "When is Mika exempt from criminal liability?",
+        "fil": "Kailan exempt si Mika sa pananagutang kriminal?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Always, because she is under 18.",
+            "fil": "Palagi, dahil wala pa siyang 18."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "A child above 15 is exempt unless she acted with discernment."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Unless she acted with discernment.",
+            "fil": "Maliban kung kumilos siya nang may discernment."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 6 as amended exempts a child above 15 but below 18 unless the child acted with discernment."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Never, because she is nearly 18.",
+            "fil": "Hindi kailanman, dahil malapit na siyang mag-18."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Being close to 18 does not remove the exemption."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "She is exempt unless she acted with discernment. A social worker makes an initial assessment of that."
+        },
+        "college": {
+          "en": "Sec. 6 as amended exempts a child above fifteen but below eighteen from criminal liability unless the child acted with discernment, and Sec. 22 as amended has the social worker make an initial assessment of discernment."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check the age: above 15 but below 18."
+        },
+        {
+          "en": "Ask whether she acted with discernment."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ra10630-s3-p3",
+          "note": {
+            "en": "Exempts a child above 15 but below 18 unless acted with discernment."
+          }
+        },
+        {
+          "passageId": "ra10630-s7-22-assessment",
+          "note": {
+            "en": "Has the social worker assess discernment."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "p-age",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ]
+}
