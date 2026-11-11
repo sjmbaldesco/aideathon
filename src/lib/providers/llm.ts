@@ -1,4 +1,4 @@
-import type { Language, ReadingLevel } from "../content/schema";
+import type { Familiarity, Language, ReadingLevel } from "../content/schema";
 
 /**
  * The only two jobs a model does in LawLo. Both are narrow on purpose:
@@ -52,6 +52,8 @@ export interface ExplainInput {
   readingLevel: ReadingLevel;
   /** The student asked for shorter sentences and everyday words. */
   simpler: boolean;
+  /** Self-reported civic familiarity. Changes wording only, never the conclusion. */
+  familiarity?: Familiarity;
   /** The student's question, or the practice situation for a mistake. Empty for reword. */
   context: string;
   /** The reviewed conclusion. The model must not change it. Empty for reword. */

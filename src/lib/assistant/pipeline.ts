@@ -238,6 +238,7 @@ export async function ask(content: Content, llm: Llm, request: AskRequest): Prom
     language,
     readingLevel,
     simpler: request.simpler ?? false,
+    familiarity: request.familiarity,
     context: question,
     conclusion: shortAnswer,
     reviewedExplanation: pick(branch.explanation[readingLevel], language),

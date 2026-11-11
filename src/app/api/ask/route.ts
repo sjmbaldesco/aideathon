@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ask } from "@/lib/assistant/pipeline";
 import { MAX_CLARIFICATIONS, MAX_QUESTION_CHARS } from "@/lib/assistant/types";
-import { Language, ReadingLevel } from "@/lib/content/schema";
+import { Familiarity, Language, ReadingLevel } from "@/lib/content/schema";
 import { getContent } from "@/lib/server/content";
 import { guarded, HttpError, json, readJson } from "@/lib/server/http";
 import { getLlm } from "@/lib/server/providers";
@@ -18,6 +18,7 @@ const Body = z.strictObject({
     .max(MAX_CLARIFICATIONS)
     .default([]),
   simpler: z.boolean().optional(),
+  familiarity: Familiarity.optional(),
 });
 
 /** One Ask turn. The question is used for this reply and is not stored or logged. */

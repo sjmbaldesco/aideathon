@@ -58,7 +58,12 @@ export function Library() {
           {sources.length === 0 ? (
             <Empty
               title={t("lib.none.t", { q: query.trim() })}
-              detail={t("lib.none.d", { topics: content.topics.map((topic) => tl(topic.title)).join(", ") })}
+              detail={t("lib.none.d", {
+                topics: content.topics
+                  .filter((topic) => topic.lessonIds.length > 0)
+                  .map((topic) => tl(topic.title))
+                  .join(", "),
+              })}
             >
               <button type="button" className="btn soft" onClick={() => setQuery("")}>
                 {t("lib.clear")}
@@ -82,9 +87,11 @@ export function Library() {
                     </span>
                     <span className="grow">
                       <span className="t">{source.shortTitle}</span>
-                      <span className="m">
-                        {source.title} · {n === 1 ? t("lib.passage1") : t("lib.passages", { n })}
+                      {/* Full statute names run five lines; two is enough to recognise one. The detail page has the rest. */}
+                      <span className="m clamp2" title={source.title}>
+                        {source.title}
                       </span>
+                      <span className="m b">{n === 1 ? t("lib.passage1") : t("lib.passages", { n })}</span>
                     </span>
                     <Icon name="chev" />
                   </Link>

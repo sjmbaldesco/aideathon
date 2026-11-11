@@ -4,6 +4,8 @@
 
 LawLo is an education-focused app for Filipino high school and college students to learn civic rights interactively, practise applying principles to situations, and ask source-grounded questions by text or voice, with written and spoken answers. It gives legal information, not legal advice.
 
+Required onboarding uses education level, civic familiarity and language preference to personalize the starting experience. Account signup is not required.
+
 **Current stage: MVP under construction. Qualification is not yet confirmed.** See [current status](docs/CURRENT_STATE.md) for exactly what works today.
 
 | File | Purpose |

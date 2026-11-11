@@ -87,8 +87,11 @@ export function StepsHeader(props: { label: string; step: number; of: number; ba
   return (
     <div className="row">
       <BackButton href={props.backHref} onClick={props.onBack} />
-      <div className="grow">
-        <p className="cap acc-t">{props.label}</p>
+      <div className="grow" style={{ minWidth: 0 }}>
+        {/* One line: a long lesson title is cut with an ellipsis instead of pushing the bar down. */}
+        <p className="cap acc-t" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={props.label}>
+          {props.label}
+        </p>
         <div className="segp" style={{ marginTop: 6 }}>
           {Array.from({ length: props.of }, (_, i) => (
             <i key={i} className={i < props.step ? "on" : undefined} />
