@@ -221,6 +221,14 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
   );
   const player = <Player reading={voice.reading} problem={voice.problem} onPause={voice.togglePause} onStop={voice.stop} />;
 
+  // A new key per step remounts the screen body, so each step plays its entrance.
+  const view =
+    phase.at === "question"
+      ? `q-${phase.index}-${phase.retry ? "retry" : "first"}`
+      : phase.at === "feedback"
+        ? `f-${phase.index}-${phase.isRetry ? "retry" : "first"}`
+        : phase.at;
+
   /* ---------- reading ---------- */
   if (phase.at === "reading" && lesson.reading) {
     const reading = lesson.reading;
@@ -229,7 +237,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
     const read = () => (voice.reading ? voice.stop() : void voice.start(paragraphs.map((text) => ({ label: title, text }))));
     return (
       <>
-        <div className="in">
+        <div key={view} className="in">
           <Focus />
           <StepsHeader label={`${t("lesson.of", { n: 1, m: total })} · ${title}`} step={1} of={total} backHref={backHref} />
           <div className="row">
@@ -326,7 +334,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
             { label: tl(question.title), text: `${tl(question.prompt)} ${question.options.map((o) => tl(o.text)).join(". ")}` },
           ]);
     return (
-      <div className="in">
+      <div key={view} className="in">
         <Focus />
         <StepsHeader
           label={phase.retry ? t(phase.retry.repeat ? "retry.capSame" : "retry.cap") : `${t("lesson.of", { n: step, m: total })} · ${title}`}
@@ -410,7 +418,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
               .join(" ");
       return (
         <>
-          <div className="in" style={{ gap: 10 }}>
+          <div key={view} className="in" style={{ gap: 10 }}>
             <Focus />
             {header}
             <div className="hero" style={{ background: "var(--b-pandan-deep)", color: "#fff", minHeight: 150 }}>
@@ -475,7 +483,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
     const canRetry = !phase.isRetry && feedback.retry !== null;
     return (
       <>
-        <div className="in" style={{ gap: 10 }}>
+        <div key={view} className="in" style={{ gap: 10 }}>
           <Focus />
           {header}
           <div className="card">
@@ -586,7 +594,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
     seen: { tone: "plain", icon: "book", key: "done.seen" },
   } as const;
   return (
-    <div className="in">
+    <div key={view} className="in">
       <Focus />
       <div className="hero dal banig center" style={{ minHeight: 230, justifyContent: "flex-end", paddingBottom: 18 }}>
         <Lolo width={140} />

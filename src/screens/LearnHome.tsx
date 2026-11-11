@@ -38,11 +38,11 @@ export function LearnHome() {
       </div>
 
       {next ? (
-        <div className="hero dal banig" style={{ minHeight: 170 }}>
+        <div className="hero dal banig next">
           <p className="cap">
             {t(allDone ? "learn.allDone" : state(next.id) === "new" ? "learn.startHere" : "learn.continue")}
           </p>
-          <p style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.03em", maxWidth: "8.5em" }}>{tl(next.title)}</p>
+          <p className="next-t">{tl(next.title)}</p>
           {state(next.id) === "in_progress" ? (
             <>
               <span className="meter" style={{ maxWidth: "12em", marginTop: 4 }}>
@@ -97,7 +97,7 @@ export function LearnHome() {
           return (
             <Link
               key={topic.id}
-              className="bt"
+              className={`bt${open ? "" : " soon"}`}
               href={`/learn/${topic.id}`}
               style={{
                 gridRow: big ? "span 2" : undefined,
