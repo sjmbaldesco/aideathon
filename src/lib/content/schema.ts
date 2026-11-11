@@ -17,6 +17,15 @@ export const readingLevels = ["high_school", "college"] as const;
 export const ReadingLevel = z.enum(readingLevels);
 export type ReadingLevel = z.infer<typeof ReadingLevel>;
 
+/**
+ * How much the student says they already know about rights and the law. Self-reported,
+ * revisable, and used only to pitch explanations. It never changes a score, an answer
+ * key, a conclusion or what the student is told they qualify for.
+ */
+export const familiarities = ["new", "some", "familiar"] as const;
+export const Familiarity = z.enum(familiarities);
+export type Familiarity = z.infer<typeof Familiarity>;
+
 /** Languages a student can pick. Taglish is produced from the two authored ones. */
 export const languages = ["en", "fil", "taglish"] as const;
 export const Language = z.enum(languages);

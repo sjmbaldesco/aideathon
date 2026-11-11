@@ -1,4 +1,4 @@
-import type { Language, ReadingLevel } from "../content/schema";
+import type { Familiarity, Language, ReadingLevel } from "../content/schema";
 import type { TrustLabel } from "../content/release";
 
 /** A clarifying answer the student gave earlier in the same exchange. */
@@ -17,6 +17,8 @@ export interface AskRequest {
   clarifications: ClarificationReply[];
   /** The student asked for shorter sentences and everyday words. */
   simpler?: boolean;
+  /** Self-reported civic familiarity. Guides wording only. */
+  familiarity?: Familiarity;
 }
 
 /** A fact the answer rests on, in the student's language, for the "Using" chips. */

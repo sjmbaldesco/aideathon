@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { languages, readingLevels, type Language, type ReadingLevel } from "../content/schema";
+import { familiarities, languages, readingLevels, type Familiarity, type Language, type ReadingLevel } from "../content/schema";
 
 /**
  * Everything LawLo keeps on a student's device. There are no accounts and no
@@ -17,6 +17,8 @@ export type TextSize = (typeof textSizes)[number];
 export interface Prefs {
   language: Language;
   readingLevel: ReadingLevel;
+  /** Self-reported civic familiarity. Guides explanations only, never grading. */
+  familiarity: Familiarity;
   textSize: TextSize;
   readAloud: boolean;
   simpler: boolean;
@@ -30,6 +32,7 @@ export interface Prefs {
 export const defaultPrefs: Prefs = {
   language: "taglish",
   readingLevel: "high_school",
+  familiarity: "some",
   textSize: "standard",
   readAloud: true,
   simpler: false,
@@ -105,6 +108,7 @@ function cleanPrefs(stored: unknown): Prefs {
   return {
     language: oneOf(languages, s.language, defaultPrefs.language),
     readingLevel: oneOf(readingLevels, s.readingLevel, defaultPrefs.readingLevel),
+    familiarity: oneOf(familiarities, s.familiarity, defaultPrefs.familiarity),
     textSize: oneOf(textSizes, s.textSize, defaultPrefs.textSize),
     readAloud: flag("readAloud"),
     simpler: flag("simpler"),

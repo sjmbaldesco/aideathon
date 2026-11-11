@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { reword } from "@/lib/assistant/reword";
 import { MAX_QUESTION_CHARS } from "@/lib/assistant/types";
-import { Language, ReadingLevel } from "@/lib/content/schema";
+import { Familiarity, Language, ReadingLevel } from "@/lib/content/schema";
 import { getContent } from "@/lib/server/content";
 import { guarded, json, readJson } from "@/lib/server/http";
 import { getLlm } from "@/lib/server/providers";
 
 export const maxDuration = 60;
 
-const shared = { language: Language, readingLevel: ReadingLevel, simpler: z.boolean() };
+const shared = { language: Language, readingLevel: ReadingLevel, simpler: z.boolean(), familiarity: Familiarity.optional() };
 
 const Body = z.discriminatedUnion("target", [
   z.strictObject({ target: z.literal("lesson"), lessonId: z.string().max(80), ...shared }),

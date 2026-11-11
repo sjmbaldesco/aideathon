@@ -1,5 +1,5 @@
 import type { Content } from "../content/release";
-import type { Language, ReadingLevel } from "../content/schema";
+import type { Familiarity, Language, ReadingLevel } from "../content/schema";
 import type { ExplainPassage, Llm } from "../providers/llm";
 import { BadRequestError, citationsFor, explainOrPrepared } from "./pipeline";
 import { pick } from "./text";
@@ -8,6 +8,7 @@ export type RewordRequest = {
   language: Language;
   readingLevel: ReadingLevel;
   simpler: boolean;
+  familiarity?: Familiarity;
 } & (
   | { target: "lesson"; lessonId: string }
   | { target: "answer"; ruleId: string; branchId: string; question: string }
@@ -34,7 +35,7 @@ function passagesFor(content: Content, passageIds: readonly string[]): ExplainPa
  * sources and the next steps are never part of this; only the explanation is.
  */
 export async function reword(content: Content, llm: Llm | null, request: RewordRequest): Promise<Reworded> {
-  const { language, readingLevel, simpler } = request;
+  const { language, readingLevel, simpler, familiarity } = request;
 
   if (request.target === "lesson") {
     const reading = content.lessons.get(request.lessonId)?.reading;
@@ -45,6 +46,7 @@ export async function reword(content: Content, llm: Llm | null, request: RewordR
       language,
       readingLevel,
       simpler,
+      familiarity,
       context: "",
       conclusion: "",
       reviewedExplanation: original.join("\n\n"),
@@ -65,6 +67,7 @@ export async function reword(content: Content, llm: Llm | null, request: RewordR
     language,
     readingLevel,
     simpler,
+    familiarity,
     context: request.question,
     conclusion: pick(branch.shortAnswer, language),
     reviewedExplanation: pick(branch.explanation[readingLevel], language),
