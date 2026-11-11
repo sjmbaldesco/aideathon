@@ -1,20 +1,41 @@
 # Current status
 
-Updated November 9, 2026. **Stage: proposal preparation; qualification not confirmed.**
+Updated November 10, 2026. **Stage: MVP under construction; qualification not confirmed.**
 
-## Current focus
+## What changed
 
-The [six-point brief](PROJECT_BRIEF.md) defines Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created for Filipino high school and college students. The working promise is “Know your rights. Learn by doing.” Voice questions/clarifications and spoken answers accompany text; grounded mistake explanations and prepared retries support learning, with prepared keys determining scores.
+On November 10, 2026 the team renamed the app from Hakbang to LoLaw and then to **LawLo**, and instructed that the MVP be built now, before the finalist announcement. That instruction is the explicit scope change the earlier no-build rule was waiting for. No organizer was contacted and no organizer ruling is recorded.
 
-The brief now contains recent cited youth-participation evidence and a fictional, source-checked student-fare example with an illustrative prepared check and five-part answer. These are proposal evidence/design illustrations, not measured Hakbang results, approved curriculum, a functional demonstration or a selected lesson inventory. Public pilot still requires qualified Philippine legal review.
+The same day the team approved the "Banig Pop" mockups and chose free services: Groq for the AI and for speech-to-text, and the phone's own voice for read aloud. Gemini was dropped because its API terms bar apps likely to be used by people under 18.
 
-## General milestones
+## What exists in this repo
 
-1. **Propose:** align the concept and roles; the human team prepares and submits the required materials using actual evidence.
-2. **Await qualification:** establish the organizer’s actual decision. Registration/submission alone is not qualification.
-3. **If qualified:** revisit scope, curate content, plan/build and evaluate the prototype.
+- The [six-point brief](PROJECT_BRIEF.md), including a fictional student-fare illustration. It is proposal material, not app content.
+- The **engine**: content schema and build-time checks, scoring from prepared keys, the Ask pipeline, Groq adapters, and the API endpoints. See [Architecture](ARCHITECTURE.md).
+- The **screens**, built from the approved mockups: first run, Ask (voice or typed, clarifying questions, answer board, safety, out-of-scope, AI-down and wait states), Learn (topics, reading, practice, feedback, retry, summary), Library, Settings and About, in English, Filipino and Taglish with three text sizes.
+- Unit tests for the engine (72), run against a made-up sample bundle that is clearly not legal content.
 
-Do not start building before confirmed qualification under the current user instruction. No app, approved corpus, completed legal review, measured product impact, deployment, partnership, submission confirmation or qualification evidence is recorded.
+## What has and has not been checked
+
+- Checked: typecheck, lint, tests and the production build pass. Every screen was opened in a phone-sized desktop browser (390 by 844) with the sample bundle and with the AI replies mocked, and compared with the mockups.
+- **Not checked: anything live.** No Groq key is configured, so Ask, transcription and rewording have not run against the real service. The microphone and read aloud have not been tried on a real phone.
+- The Filipino interface wording was drafted by AI. A native speaker on the team should review it (`src/lib/ui/strings.ts`).
+- The referral numbers on the safety screen (911, Makabata 1383, Bantay Bata 163, NCMH 1553) are shown as "pending verification" until the team confirms them.
+
+## What does not exist yet
+
+- **No lesson content.** The bundle has five topics marked "coming soon" and a draft safety referral, so a normal run shows empty Learn and Library screens and Ask covers nothing. The first two modules planned are student fare discounts (RA 11314) and police questioning (1987 Constitution Art. III Sec. 12, RA 7438), written from the official texts and labeled as AI-drafted until the team checks them. `LAWLO_SAMPLE_CONTENT=1` adds a made-up sample lesson in development so the screens can be tried.
+- **Mockup frames not built:** offline lessons, the "lesson was updated" notice, scene illustrations, live words while recording, typed answers to a clarifying question, and follow-up questions inside one answer.
+- No deployment, team source check, legal review, measured impact, partnership, submission confirmation or qualification evidence is recorded. Public pilot still requires qualified Philippine legal review.
+
+## Milestones
+
+1. **Engine:** done.
+2. **Screens:** done from the approved mockups; live voice and AI still to be tried on real phones.
+3. **Content:** two sourced modules; team source check of every passage.
+4. **Go live:** add `GROQ_API_KEY`, turn on Zero Data Retention, deploy to Vercel.
+5. **Evaluate:** fixed question set for routing; the team's own Taglish clips for speech-to-text.
+6. **Finals deliverables** due December 1, 2026: prototype, repo, and the human-made deck.
 
 ## Competition verification — November 9, 2026
 
@@ -22,9 +43,9 @@ Do not start building before confirmed qualification under the current user inst
 - **Official rules checked:** read the current [CTI guidelines linked by the event site](https://docs.google.com/document/d/1dz1IY2cske1AtaSez4w_cQNPlxnOxh7QZfce9-ltVgc/edit) through Google Drive. Section 4 still requires preliminary-video functionality evidence. The FAQ allows a demonstrable application, prototype, proof of concept or functional representation rather than a production-ready system. It does not expressly approve a paper walkthrough or waive the evidence requirement before qualification.
 - **Dates:** supplied and live guidance give November 10, 2026 at 11:59 PM Asia/Manila for submission, November 11–12 for preliminary judging, and November 13 for finalists. The leader submits; required deck/video are human-created and school records remain outside Git.
 
-## Remaining decision: preliminary evidence versus no-build gate
+## Preliminary evidence
 
-A documented example resolves the missing illustration; it does not demonstrate app functionality. The current no-build instruction and the preliminary evidence requirement remain in tension. Do not describe proposal-only material as compliant functional evidence. An organizer ruling or an explicit user scope change is needed to settle this; no organizer has been contacted. The user explicitly declined permission to contact organizers; preserve that instruction.
+The no-build gate was settled by the team's scope change above, not by an organizer ruling. Do not describe proposal-only material, or screens running on sample content with mocked AI replies, as a working app with real legal content. The user explicitly declined permission to contact organizers; preserve that instruction.
 
 Prepared clarification for CAIST, `caist@g.batstate-u.edu.ph`, an administrator address in the official rules:
 
@@ -32,8 +53,8 @@ Prepared clarification for CAIST, `caist@g.batstate-u.edu.ph`, an administrator 
 
 > Good day. Our team is preparing a proposal for the November 10 AIdeathon screening and plans to build the application after qualifying. Section 4 asks for functionality evidence, while the FAQ allows a prototype, proof of concept or functional representation. Would a human-presented, clearly labeled non-running walkthrough of a sourced scenario, prepared check and intended voice-assisted interaction satisfy preliminary screening, or must the video show an executing technical proof of concept? If a non-running walkthrough is acceptable, please confirm the expected evidence. Thank you.
 
-This is a team-only draft, not a sent message or a submission script. The user declined organizer contact; do not send it. Preserve the no-build gate until an explicit decision; do not invent organizer approval.
+This is a team-only draft, not a sent message or a submission script. The user declined organizer contact; do not send it. Do not invent organizer approval.
 
 ## Repository boundary
 
-The active repo still has seven files: brief, status, entry guidance and supplied sources. Earlier technical planning is preserved in Git history and an external snapshot of `6e94d49`; it is historical, not current instructions.
+Earlier technical planning is preserved in Git history at `6e94d49`. It was a design reference for this build, not current instructions; [Architecture](ARCHITECTURE.md) describes what the code does.
