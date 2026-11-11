@@ -1,0 +1,1774 @@
+{
+  "sources": [
+    {
+      "id": "ra-11314",
+      "title": "Republic Act No. 11314, An Act Institutionalizing the Grant of Student Fare Discount Privileges on Public Transportation and for Other Purposes (Student Fare Discount Act), approved April 17, 2019",
+      "shortTitle": "RA 11314",
+      "authority": "Congress of the Philippines (text as published by The Lawphil Project, Arellano Law Foundation)",
+      "url": "https://lawphil.net/statutes/repacts/ra2019/ra_11314_2019.html",
+      "retrievedAt": "2026-11-10",
+      "effectiveDate": null,
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "fare-s3a",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 3(a)",
+      "text": "Student refers to any Filipino citizen currently enrolled in a duly authorized elementary, secondary, technical-vocational, or higher education institution. The term does not include those enrolled in post graduate degree courses and informal short-term courses such as dancing, swimming, music and driving lessons and seminar-type courses;",
+      "sha256": "786820a6ec6c067cdab41e9a3dcff9271ee1b46f548d5b8a16fb57eb6e4aab33"
+    },
+    {
+      "id": "fare-s4-coverage",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 4, first sentence",
+      "text": "This Act shall cover all public transportation utilities such as, but not limited to, public utility buses (PUBs), public utility jeepneys (PUJs), taxis and other similar vehicles-for-hire, tricycles, passenger trains, aircrafts and marine vessels.",
+      "sha256": "531f685c1999bea65285cceb156d060e410ecd59bea72c4d476d232b0f7d6c1b"
+    },
+    {
+      "id": "fare-s4-exclusion",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 4, second sentence",
+      "text": "The application of this Act does not cover school service, shuttle service, tourist service, and any similar service covered by contract or charter agreement and with valid franchise or permit from the Land Transportation Franchising and Regulatory Board (LTFRB).",
+      "sha256": "10db215f5ac77d6cf4b2d4078c2e5488665799abe9300d55307b12acc1d00228"
+    },
+    {
+      "id": "fare-s4-period",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 4, second paragraph",
+      "text": "The fare discount granted under this Act shall be available during the entire period while the student is enrolled, including weekends and holidays: Provided, That, in a case where a promotional fare, as approved by the concerned regulatory agency, is granted by a public transportation utility operator, the student shall have the option to choose between the promotional fare and the regular fare less the discount as provided under this Act.",
+      "sha256": "ba7a34faaea27535cfe00fe8702fb1fb268e54b0bdfcba12270a3ef86c7ed8e8"
+    },
+    {
+      "id": "fare-s5",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 5",
+      "text": "A student under this Act shall be entitled to a grant of twenty percent (20%) discount on domestic regular fares, upon personal presentation of their duly issued school identification cards (IDs) or current validated enrollment form, supported by the prescribed government-issued identification document, subject to an appropriate verification mechanism to be provided in the implementing rules and regulations (IRR): Provided, That in the case of air public transportation utilities, the discount shall only apply to the base fare or the price of the ticket before taxes and costs for ancillary services.",
+      "sha256": "6c3a156631bfa7449961ee9fd2f8f3e0a573ee123b783b026f9250c1a1e4cd87"
+    },
+    {
+      "id": "fare-s6",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 6",
+      "text": "The privileges mentioned in this Act shall not be claimed if the student claims a higher discount as may be granted by the public transportation utility, or under other existing laws, or in combination with other discount programs or incentives.",
+      "sha256": "07dac9d4a91a7f0c149f1d80929c10728e090846f85f25ca60dc3b98cd0a88eb"
+    },
+    {
+      "id": "fare-s9",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 9",
+      "text": "A student who is refused the fare discount privilege under this Act may file a complaint with:\n(a) The LTFRB for land public transportation utilities, except tricycles;\n(b) The Maritime Industry Authority (MARINA) for sea/water public transportation utilities;\n(c) The Civil Aeronautics Board (CAB) for air public transportation utilities;\n(d) The Legal Service of the Department of Transportation (DOTr) for rail public transportation facilities, including the Manila Light Rail Transit System, the Manila Metro Rail Transit System and the Philippine National Railway System; and\n(e) The Office of the Local Chief Executive of the local government unit concerned for tricycles.",
+      "sha256": "e02e353234dff6bd96d4a9f7766bcbbae5d2252a2a702bf0e778eed9ee5790be"
+    },
+    {
+      "id": "fare-s9-authority",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 9, last paragraph",
+      "text": "These agencies and offices are hereby authorized to impose the penalties provided for in Section 10 of this Act to public transportation utilities that refuse or fail to grant the student fare discount privilege.",
+      "sha256": "981ad5e15f6cf3973569a6915278dc57f888303df7daed96e711cd0b08a140ad"
+    },
+    {
+      "id": "fare-s10a",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 10(a)",
+      "text": "For Land Public-Transportation Utilities, including tricycles:\nThe driver shall suffer the penalty of suspension of driver’s license for:\n(1) One (1) month for the first offense;\n(2) Two (2) months for the second offense;\n(3) Three (3) months for the third offense; and\n(4) Three (3) months plus a fine of One thousand pesos (₱1,000.00) for each subsequent offense.\nFor the owner or operator of the land public transportation utility: A fine of Five thousand pesos (₱5,000.00) for the first offense; a fine of Ten thousand pesos (₱10,000.00) and impounding of unit for thirty (30) days for the second offense; and a fine of Fifteen thousand pesos (₱15,000.00) and cancellation of Certificate of Public Convenience (CPC) for the third and subsequent offenses.",
+      "sha256": "59241984e7706df7a1f75b5a336f89cd77a36ba97311afc62f25907e492aee8c"
+    },
+    {
+      "id": "fare-s11",
+      "sourceId": "ra-11314",
+      "locator": "Sec. 11",
+      "text": "Any person who avails or attempts to avail of the privileges under this Act through the use of falsified identification documents, fraud or any form of misrepresentation shall be denied said privileges and may be subject to civil and penal liabilities prescribed by law.",
+      "sha256": "17befee8c9003addeaec15ca97a5742c0ad5a4f1177801489587293faaa774a7"
+    }
+  ],
+  "actions": [
+    {
+      "id": "fare-show-proof",
+      "text": {
+        "en": "Show your school ID or current validated enrollment form, together with a government-issued ID.",
+        "fil": "Ipakita ang iyong school ID o kasalukuyang validated enrollment form, kasama ang government-issued ID."
+      },
+      "passageIds": [
+        "fare-s5"
+      ]
+    },
+    {
+      "id": "fare-complain-ltfrb",
+      "text": {
+        "en": "File a complaint with the LTFRB.",
+        "fil": "Magsampa ng reklamo sa LTFRB."
+      },
+      "passageIds": [
+        "fare-s9"
+      ]
+    },
+    {
+      "id": "fare-complain-lgu",
+      "text": {
+        "en": "File a complaint with the Office of the Local Chief Executive of your city or municipality.",
+        "fil": "Magsampa ng reklamo sa Office of the Local Chief Executive ng inyong lungsod o bayan."
+      },
+      "passageIds": [
+        "fare-s9"
+      ]
+    },
+    {
+      "id": "fare-complain-marina",
+      "text": {
+        "en": "File a complaint with the Maritime Industry Authority (MARINA).",
+        "fil": "Magsampa ng reklamo sa Maritime Industry Authority (MARINA)."
+      },
+      "passageIds": [
+        "fare-s9"
+      ]
+    },
+    {
+      "id": "fare-complain-cab",
+      "text": {
+        "en": "File a complaint with the Civil Aeronautics Board (CAB).",
+        "fil": "Magsampa ng reklamo sa Civil Aeronautics Board (CAB)."
+      },
+      "passageIds": [
+        "fare-s9"
+      ]
+    },
+    {
+      "id": "fare-complain-dotr",
+      "text": {
+        "en": "File a complaint with the Legal Service of the Department of Transportation (DOTr).",
+        "fil": "Magsampa ng reklamo sa Legal Service ng Department of Transportation (DOTr)."
+      },
+      "passageIds": [
+        "fare-s9"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "student-fare-discount",
+      "topicId": "getting-around",
+      "title": {
+        "en": "Student fare discount",
+        "fil": "Student discount sa pamasahe"
+      },
+      "summary": "Whether a student can get the 20% student fare discount on a public transportation ride under Republic Act No. 11314, the Student Fare Discount Act.",
+      "examples": [
+        "Can I get the student discount on a jeep?",
+        "Pwede ba akong mag-student discount kahit graduate school ako?",
+        "Do I get a student discount on the school shuttle?",
+        "May student discount ba sa tricycle?",
+        "Is the 20% student discount for college students too?",
+        "Ano ang kailangan para sa student discount sa bus?",
+        "Can I use the student discount on weekends?"
+      ],
+      "starter": {
+        "en": "Can I get the student discount on this ride?",
+        "fil": "Pwede ba akong mag-student discount sa biyaheng ito?"
+      },
+      "slots": [
+        {
+          "id": "who",
+          "question": {
+            "en": "What are you enrolled in right now?",
+            "fil": "Saan ka kasalukuyang naka-enroll?"
+          },
+          "reason": {
+            "en": "I ask because the law gives the discount only to students who are currently enrolled in certain kinds of schools.",
+            "fil": "Tinatanong ko dahil ang diskuwento ay para lang sa mga estudyanteng kasalukuyang naka-enroll sa ilang uri ng paaralan."
+          },
+          "check": {
+            "en": "Look at your school ID or your validated enrollment form, or ask your school registrar.",
+            "fil": "Tingnan ang iyong school ID o validated enrollment form, o magtanong sa registrar ng paaralan."
+          },
+          "options": [
+            {
+              "value": "enrolled",
+              "label": {
+                "en": "Elementary, high school, tech-voc or college",
+                "fil": "Elementarya, high school, tech-voc o kolehiyo"
+              }
+            },
+            {
+              "value": "postgrad-or-short",
+              "label": {
+                "en": "A master's or doctorate, or a short course like driving, dance or music lessons",
+                "fil": "Master's o doctorate, o maikling kurso tulad ng driving, sayaw o musika"
+              }
+            },
+            {
+              "value": "not-enrolled",
+              "label": {
+                "en": "Nothing, I am not enrolled right now",
+                "fil": "Wala, hindi ako naka-enroll ngayon"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ride",
+          "question": {
+            "en": "What kind of ride is it?",
+            "fil": "Anong uri ng sasakyan ito?"
+          },
+          "reason": {
+            "en": "I ask because the law leaves out school service, shuttle, tourist and chartered rides.",
+            "fil": "Tinatanong ko dahil hindi saklaw ng batas ang school service, shuttle, tourist at chartered na biyahe."
+          },
+          "check": {
+            "en": "Ask the driver or the operator whether it is a regular public ride or a service booked by contract or charter.",
+            "fil": "Itanong sa driver o operator kung ito ay karaniwang pampublikong sasakyan o serbisyong may kontrata o charter."
+          },
+          "options": [
+            {
+              "value": "public",
+              "label": {
+                "en": "Public transport: bus, jeepney, taxi, tricycle, train, plane or boat",
+                "fil": "Pampublikong sasakyan: bus, jeepney, taxi, tricycle, tren, eroplano o bangka"
+              }
+            },
+            {
+              "value": "chartered",
+              "label": {
+                "en": "School service, shuttle, tourist service or a chartered ride",
+                "fil": "School service, shuttle, tourist service o chartered na biyahe"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "not-covered-course",
+          "when": {
+            "who": [
+              "postgrad-or-short"
+            ]
+          },
+          "outcome": "no",
+          "shortAnswer": {
+            "en": "No. Post graduate degrees and short courses are not covered.",
+            "fil": "Hindi. Hindi saklaw ang post graduate degree at mga maikling kurso."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "The Act says a \"student\" is a Filipino citizen currently enrolled in an elementary, secondary, technical-vocational or higher education institution. It leaves out people in post graduate degree courses and in short courses like dancing, swimming, music and driving lessons and seminars.",
+              "fil": "Ayon sa batas, ang \"student\" ay Filipinong kasalukuyang naka-enroll sa elementarya, sekundarya, technical-vocational o mas mataas na paaralan. Hindi kasama ang post graduate degree at mga maikling kurso tulad ng sayaw, languyan, musika, driving lessons at seminar."
+            },
+            "college": {
+              "en": "Sec. 3(a) defines a student as a Filipino citizen currently enrolled in an elementary, secondary, technical-vocational or higher education institution, and excludes post graduate degree courses and informal short-term courses such as dancing, swimming, music, driving lessons and seminar-type courses. The text does not say how professional degrees such as law or medicine are treated; ask the school or the transport agency if that is your case."
+            }
+          },
+          "passageIds": [
+            "fare-s3a"
+          ],
+          "actionIds": []
+        },
+        {
+          "id": "not-enrolled",
+          "when": {
+            "who": [
+              "not-enrolled"
+            ]
+          },
+          "outcome": "no",
+          "shortAnswer": {
+            "en": "No. The discount is for students who are currently enrolled.",
+            "fil": "Hindi. Para ito sa mga estudyanteng kasalukuyang naka-enroll."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "The Act defines a student as someone currently enrolled, and the discount is available during the entire period while the student is enrolled. If you are not enrolled right now, you do not qualify.",
+              "fil": "Ang \"student\" ay kasalukuyang naka-enroll, at ang diskuwento ay available sa buong panahong naka-enroll ang estudyante. Kung hindi ka naka-enroll ngayon, hindi ka saklaw."
+            },
+            "college": {
+              "en": "Sec. 3(a) requires the student to be \"currently enrolled\", and Sec. 4 makes the discount available during the entire period while the student is enrolled. A person who is not enrolled does not qualify. The text does not say how a break between terms is treated; ask your school if that is your case."
+            }
+          },
+          "passageIds": [
+            "fare-s3a",
+            "fare-s4-period"
+          ],
+          "actionIds": []
+        },
+        {
+          "id": "enrolled-chartered",
+          "when": {
+            "who": [
+              "enrolled"
+            ],
+            "ride": [
+              "chartered"
+            ]
+          },
+          "outcome": "no",
+          "shortAnswer": {
+            "en": "No. School service, shuttle, tourist and chartered rides are not covered.",
+            "fil": "Hindi. Hindi saklaw ang school service, shuttle, tourist at chartered na biyahe."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "The Act covers public transportation, but not school service, shuttle service, tourist service or similar services that are covered by a contract or charter agreement and have a valid franchise or permit from the LTFRB.",
+              "fil": "Saklaw ng batas ang pampublikong sasakyan, pero hindi ang school service, shuttle service, tourist service at mga katulad na serbisyong may kontrata o charter at may valid na prangkisa o permit mula sa LTFRB."
+            },
+            "college": {
+              "en": "Sec. 4 excludes school service, shuttle service, tourist service and similar services covered by contract or charter agreement with a valid LTFRB franchise or permit. The 20% discount in Sec. 5 therefore does not apply to them."
+            }
+          },
+          "passageIds": [
+            "fare-s4-exclusion",
+            "fare-s4-coverage"
+          ],
+          "actionIds": []
+        },
+        {
+          "id": "enrolled-public",
+          "when": {
+            "who": [
+              "enrolled"
+            ],
+            "ride": [
+              "public"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. You may get 20% off the domestic regular fare.",
+            "fil": "Oo. Maaari kang makakuha ng 20% diskuwento sa regular na domestic fare."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "A student who is enrolled in elementary, high school, tech-voc or college gets 20% off the domestic regular fare on public transportation. Show your school ID or current validated enrollment form, together with a government-issued ID. You can use it the whole time you are enrolled, including weekends and holidays. You cannot claim it together with a higher discount or another discount program. On a plane, the 20% applies to the base fare only.",
+              "fil": "Ang estudyanteng naka-enroll sa elementarya, high school, tech-voc o kolehiyo ay may 20% diskuwento sa regular na domestic fare sa pampublikong sasakyan. Ipakita ang school ID o kasalukuyang validated enrollment form, kasama ang government-issued ID. Magagamit ito sa buong panahong naka-enroll ka, pati weekend at holiday. Hindi ito maaaring pagsamahin sa mas mataas na diskuwento o ibang discount program. Sa eroplano, sa base fare lang ito."
+            },
+            "college": {
+              "en": "Sec. 5 grants 20% off domestic regular fares upon personal presentation of a duly issued school ID or current validated enrollment form, supported by the prescribed government-issued ID, subject to the verification mechanism in the implementing rules. Sec. 4 covers buses, jeepneys, taxis and similar vehicles-for-hire, tricycles, trains, aircraft and marine vessels, and the discount runs for the whole enrollment period including weekends and holidays. Sec. 6 bars claiming it with a higher discount or in combination with other discount programs. For air transport it applies only to the base fare, before taxes and ancillary services."
+            }
+          },
+          "passageIds": [
+            "fare-s5",
+            "fare-s4-coverage",
+            "fare-s4-period",
+            "fare-s6"
+          ],
+          "actionIds": [
+            "fare-show-proof"
+          ]
+        }
+      ],
+      "lessonId": "fare-who-gets-it",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "student-fare-refused",
+      "topicId": "getting-around",
+      "title": {
+        "en": "When a student fare discount is refused",
+        "fil": "Kapag tinanggihan ang student discount"
+      },
+      "summary": "Which agency a student can complain to when a driver or operator refuses the student fare discount, depending on the kind of transport.",
+      "examples": [
+        "The jeepney driver refused my student discount",
+        "Saan ako magrereklamo kung ayaw magbigay ng student discount ang tricycle?",
+        "Who do I complain to if the bus will not honor my student ID?",
+        "The MRT booth refused my student discount",
+        "Hindi ako binigyan ng student discount sa barko",
+        "What happens to a driver who refuses the student discount?"
+      ],
+      "starter": {
+        "en": "A driver will not give me the student discount",
+        "fil": "Ayaw akong bigyan ng driver ng student discount"
+      },
+      "slots": [
+        {
+          "id": "ride",
+          "question": {
+            "en": "What were you riding?",
+            "fil": "Anong sinasakyan mo?"
+          },
+          "reason": {
+            "en": "I ask because a different agency handles complaints for each kind of transport.",
+            "fil": "Tinatanong ko dahil iba-iba ang ahensyang tumatanggap ng reklamo ayon sa uri ng sasakyan."
+          },
+          "check": {
+            "en": "Think about the vehicle: a road vehicle, a tricycle, a train, a boat or a plane.",
+            "fil": "Isipin ang sasakyan: sasakyang panlupa, tricycle, tren, bangka o eroplano."
+          },
+          "options": [
+            {
+              "value": "land",
+              "label": {
+                "en": "Bus, jeepney, taxi or other land transport (not a tricycle)",
+                "fil": "Bus, jeepney, taxi o iba pang sasakyang panlupa (hindi tricycle)"
+              }
+            },
+            {
+              "value": "tricycle",
+              "label": {
+                "en": "Tricycle",
+                "fil": "Tricycle"
+              }
+            },
+            {
+              "value": "rail",
+              "label": {
+                "en": "Train (LRT, MRT or PNR)",
+                "fil": "Tren (LRT, MRT o PNR)"
+              }
+            },
+            {
+              "value": "sea",
+              "label": {
+                "en": "Boat or ship",
+                "fil": "Bangka o barko"
+              }
+            },
+            {
+              "value": "air",
+              "label": {
+                "en": "Airplane",
+                "fil": "Eroplano"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "land",
+          "when": {
+            "ride": [
+              "land"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. You may file a complaint with the LTFRB.",
+            "fil": "Oo. Maaari kang magsampa ng reklamo sa LTFRB."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "If a bus, jeepney, taxi or similar land vehicle refuses your student discount, you can file a complaint with the LTFRB. If the complaint is found true after investigation, the driver's license can be suspended and the owner or operator can be fined.",
+              "fil": "Kung tinanggihan ng bus, jeepney, taxi o katulad na sasakyang panlupa ang student discount mo, maaari kang magreklamo sa LTFRB. Kung mapatunayang totoo ang reklamo matapos imbestigahan, maaaring masuspinde ang lisensya ng driver at pagmultahin ang may-ari o operator."
+            },
+            "college": {
+              "en": "Sec. 9(a) lets a student refused the discount complain to the LTFRB for land transport other than tricycles. Under Sec. 10(a), after due investigation, the driver faces suspension of the driver's license (one month for a first offense, rising to three months plus a fine of ₱1,000 for later offenses), and the owner or operator faces fines and, for repeat offenses, impounding and cancellation of the Certificate of Public Convenience."
+            }
+          },
+          "passageIds": [
+            "fare-s9",
+            "fare-s10a",
+            "fare-s9-authority"
+          ],
+          "actionIds": [
+            "fare-complain-ltfrb"
+          ]
+        },
+        {
+          "id": "tricycle",
+          "when": {
+            "ride": [
+              "tricycle"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. You may file a complaint with the Office of the Local Chief Executive.",
+            "fil": "Oo. Maaari kang magsampa ng reklamo sa Office of the Local Chief Executive."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "For a tricycle, the complaint goes to the Office of the Local Chief Executive of the city or municipality, not the LTFRB. The Act lets that office impose the Section 10 penalties, and for land transport that includes tricycle drivers.",
+              "fil": "Para sa tricycle, ang reklamo ay sa Office of the Local Chief Executive ng inyong lungsod o bayan, hindi sa LTFRB. Awtorisado ang opisinang iyon na magpataw ng mga parusa sa Seksyon 10, kasama ang mga tricycle driver."
+            },
+            "college": {
+              "en": "Sec. 9(e) names the Office of the Local Chief Executive of the local government unit concerned for tricycles; Sec. 9(a) excludes tricycles from the LTFRB. Sec. 9 authorizes that office to impose the Sec. 10 penalties, and Sec. 10(a) covers land transport \"including tricycles\"."
+            }
+          },
+          "passageIds": [
+            "fare-s9",
+            "fare-s10a",
+            "fare-s9-authority"
+          ],
+          "actionIds": [
+            "fare-complain-lgu"
+          ]
+        },
+        {
+          "id": "rail",
+          "when": {
+            "ride": [
+              "rail"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. You may file a complaint with the DOTr Legal Service.",
+            "fil": "Oo. Maaari kang magsampa ng reklamo sa Legal Service ng DOTr."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "For the LRT, MRT or PNR trains, complain to the Legal Service of the Department of Transportation (DOTr). The agencies named in the Act may impose the penalties in Section 10 on operators that refuse or fail to give the discount.",
+              "fil": "Para sa LRT, MRT o PNR, magreklamo sa Legal Service ng Department of Transportation (DOTr)."
+            },
+            "college": {
+              "en": "Sec. 9(d) names the Legal Service of the DOTr for rail transport, including the Manila Light Rail Transit System, the Manila Metro Rail Transit System and the Philippine National Railway System. The agencies named in the Act may impose the penalties in Section 10 on operators that refuse or fail to give the discount."
+            }
+          },
+          "passageIds": [
+            "fare-s9",
+            "fare-s9-authority"
+          ],
+          "actionIds": [
+            "fare-complain-dotr"
+          ]
+        },
+        {
+          "id": "sea",
+          "when": {
+            "ride": [
+              "sea"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. You may file a complaint with MARINA.",
+            "fil": "Oo. Maaari kang magsampa ng reklamo sa MARINA."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "For boats and ships, complain to the Maritime Industry Authority (MARINA). The agencies named in the Act may impose the penalties in Section 10 on operators that refuse or fail to give the discount.",
+              "fil": "Para sa bangka at barko, magreklamo sa Maritime Industry Authority (MARINA)."
+            },
+            "college": {
+              "en": "Sec. 9(b) names the Maritime Industry Authority (MARINA) for sea/water public transportation utilities. The agencies named in the Act may impose the penalties in Section 10 on operators that refuse or fail to give the discount."
+            }
+          },
+          "passageIds": [
+            "fare-s9",
+            "fare-s9-authority"
+          ],
+          "actionIds": [
+            "fare-complain-marina"
+          ]
+        },
+        {
+          "id": "air",
+          "when": {
+            "ride": [
+              "air"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. You may file a complaint with the CAB.",
+            "fil": "Oo. Maaari kang magsampa ng reklamo sa CAB."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "For airplanes, complain to the Civil Aeronautics Board (CAB). The agencies named in the Act may impose the penalties in Section 10 on operators that refuse or fail to give the discount.",
+              "fil": "Para sa eroplano, magreklamo sa Civil Aeronautics Board (CAB)."
+            },
+            "college": {
+              "en": "Sec. 9(c) names the Civil Aeronautics Board (CAB) for air public transportation utilities. The agencies named in the Act may impose the penalties in Section 10 on operators that refuse or fail to give the discount."
+            }
+          },
+          "passageIds": [
+            "fare-s9",
+            "fare-s9-authority"
+          ],
+          "actionIds": [
+            "fare-complain-cab"
+          ]
+        }
+      ],
+      "lessonId": "fare-refusals-and-limits",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "fare-who-gets-it",
+      "topicId": "getting-around",
+      "title": {
+        "en": "Who gets the student fare discount",
+        "fil": "Sino ang may student fare discount"
+      },
+      "summary": {
+        "en": "Who qualifies, which rides count, how much you save and what to show.",
+        "fil": "Sino ang saklaw, anong sasakyan, magkano ang matitipid at ano ang ipapakita."
+      },
+      "reading": {
+        "paragraphs": [
+          {
+            "en": "Republic Act No. 11314, the Student Fare Discount Act, gives students 20% off domestic regular fares on public transportation: buses, jeepneys, taxis, tricycles, trains, planes and boats.",
+            "fil": "Ang Republic Act No. 11314 o Student Fare Discount Act ay nagbibigay sa mga estudyante ng 20% diskuwento sa regular na domestic fare sa pampublikong sasakyan: bus, jeepney, taxi, tricycle, tren, eroplano at bangka."
+          },
+          {
+            "en": "A \"student\" is a Filipino citizen currently enrolled in elementary, high school, tech-voc or higher education. Post graduate degrees and short courses like driving or dance lessons do not count.",
+            "fil": "Ang \"student\" ay Filipinong kasalukuyang naka-enroll sa elementarya, high school, tech-voc o mas mataas na edukasyon. Hindi kasama ang post graduate degree at maikling kurso tulad ng driving o sayaw."
+          },
+          {
+            "en": "To claim it, show your school ID or current validated enrollment form together with a government-issued ID. On a plane, the discount takes 20% off the base fare only.",
+            "fil": "Para makuha ito, ipakita ang school ID o kasalukuyang validated enrollment form kasama ang government-issued ID. Sa eroplano, 20% sa base fare lang ang diskuwento."
+          },
+          {
+            "en": "School service, shuttle, tourist and chartered rides are not covered. The discount is yours the whole time you are enrolled, including weekends and holidays.",
+            "fil": "Hindi saklaw ang school service, shuttle, tourist at chartered na biyahe. Sa iyo ang diskuwento sa buong panahong naka-enroll ka, pati weekend at holiday."
+          }
+        ],
+        "passageIds": [
+          "fare-s3a",
+          "fare-s4-coverage",
+          "fare-s4-exclusion",
+          "fare-s4-period",
+          "fare-s5"
+        ],
+        "tip": {
+          "en": "Bring two things: your school ID (or validated enrollment form) and a government-issued ID.",
+          "fil": "Magdala ng dalawa: school ID (o validated enrollment form) at government-issued ID."
+        }
+      },
+      "questionIds": [
+        "q-fare-who-gradschool",
+        "q-fare-vehicle-school-service",
+        "q-fare-amount-bus",
+        "q-fare-proof-multi"
+      ],
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "fare-refusals-and-limits",
+      "topicId": "getting-around",
+      "title": {
+        "en": "When it is refused or limited",
+        "fil": "Kapag tinanggihan o may limitasyon"
+      },
+      "summary": {
+        "en": "Double discounts, promo fares and where to complain.",
+        "fil": "Dobleng diskuwento, promo fare at saan magrereklamo."
+      },
+      "reading": {
+        "paragraphs": [
+          {
+            "en": "The student discount cannot be claimed together with a higher discount, or with other discount programs or incentives.",
+            "fil": "Hindi maaaring pagsamahin ang student discount at mas mataas na diskuwento, o ibang discount program o insentibo."
+          },
+          {
+            "en": "If the operator has a promotional fare approved by the regulator, you may choose between the promotional fare and the regular fare less the student discount.",
+            "fil": "Kung may promotional fare ang operator na aprubado ng regulator, maaari kang pumili sa promotional fare o sa regular na fare na may student discount."
+          },
+          {
+            "en": "If you are refused, you can complain to the agency for that transport: LTFRB for buses and jeepneys, the local chief executive's office for tricycles, MARINA for sea, CAB for air and the DOTr for trains.",
+            "fil": "Kung tinanggihan ka, maaari kang magreklamo sa ahensya para sa sasakyang iyon: LTFRB para sa bus at jeepney, opisina ng local chief executive para sa tricycle, MARINA para sa dagat, CAB para sa himpapawid at DOTr para sa tren."
+          },
+          {
+            "en": "Do not use a fake ID or lie to get the discount. Anyone who does can be denied the privilege and may face civil and criminal liability.",
+            "fil": "Huwag gumamit ng pekeng ID o magsinungaling para makakuha ng diskuwento. Maaaring hindi ka bigyan ng pribilehiyo at managot sa sibil at kriminal na kaso."
+          }
+        ],
+        "passageIds": [
+          "fare-s6",
+          "fare-s4-period",
+          "fare-s9",
+          "fare-s11"
+        ],
+        "tip": {
+          "en": "Know your agency: LTFRB for jeeps and buses, the local chief executive's office for tricycles.",
+          "fil": "Alamin ang ahensya: LTFRB para sa jeep at bus, opisina ng local chief executive para sa tricycle."
+        }
+      },
+      "questionIds": [
+        "q-fare-complaint-tricycle",
+        "q-fare-double-other"
+      ],
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fare-who-gradschool",
+      "lessonId": "fare-who-gets-it",
+      "kind": "single",
+      "title": {
+        "en": "Is Mia a student?",
+        "fil": "Estudyante ba si Mia?"
+      },
+      "situation": {
+        "en": "Mia is taking a master's degree at a university. On her way to class she rides a jeepney and shows her school ID.",
+        "fil": "Si Mia ay kumukuha ng master's degree sa isang unibersidad. Papasok siya sa klase sakay ng jeepney at ipinakita ang kanyang school ID."
+      },
+      "prompt": {
+        "en": "Can Mia claim the student fare discount under RA 11314?",
+        "fil": "Maaari bang kunin ni Mia ang student fare discount sa ilalim ng RA 11314?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, she is enrolled in a school and has a school ID.",
+            "fil": "Oo, naka-enroll siya sa paaralan at may school ID."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Being enrolled is not enough. The Act's definition of \"student\" leaves out post graduate degree courses."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, post graduate degree courses are not covered.",
+            "fil": "Hindi, hindi saklaw ang post graduate degree."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 3(a) says the term \"student\" does not include those enrolled in post graduate degree courses."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, but only on weekdays.",
+            "fil": "Oo, pero tuwing weekday lang."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act does not limit the discount to weekdays; where it applies it runs on weekends and holidays too. Mia is not covered at all."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "The Act covers students in elementary, secondary, technical-vocational and higher education, but not post graduate degree courses. A master's degree is a post graduate degree."
+        },
+        "college": {
+          "en": "Sec. 3(a) defines a student as a Filipino citizen currently enrolled in an elementary, secondary, technical-vocational or higher education institution, and excludes post graduate degree courses and informal short-term courses."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check what the person is enrolled in."
+        },
+        {
+          "en": "Compare it with Sec. 3(a)."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s3a",
+          "note": {
+            "en": "Defines \"student\" and leaves out post graduate degree courses."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "fare-who",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-who-techvoc",
+      "lessonId": "fare-who-gets-it",
+      "kind": "single",
+      "title": {
+        "en": "Is Ben a student?",
+        "fil": "Estudyante ba si Ben?"
+      },
+      "situation": {
+        "en": "Ben is a Filipino citizen currently enrolled in a technical-vocational course. He rides a tricycle home.",
+        "fil": "Si Ben ay Filipinong kasalukuyang naka-enroll sa technical-vocational na kurso. Sumasakay siya ng tricycle pauwi."
+      },
+      "prompt": {
+        "en": "Is Ben a \"student\" under the Act?",
+        "fil": "\"Student\" ba si Ben ayon sa batas?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, technical-vocational courses are covered.",
+            "fil": "Oo, saklaw ang technical-vocational na kurso."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 3(a) lists technical-vocational institutions among those covered."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, only college students are covered.",
+            "fil": "Hindi, mga estudyante lang sa kolehiyo ang saklaw."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act also covers elementary, secondary and technical-vocational students."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No, only students under 18 are covered.",
+            "fil": "Hindi, mga wala pang 18 lang ang saklaw."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act sets no age limit; it asks for current enrollment."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Tech-voc students count. The Act covers elementary, secondary, technical-vocational and higher education."
+        },
+        "college": {
+          "en": "Sec. 3(a) names technical-vocational institutions, alongside elementary, secondary and higher education institutions. No age limit appears in the definition."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check the kind of school."
+        },
+        {
+          "en": "Compare it with Sec. 3(a)."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s3a",
+          "note": {
+            "en": "Lists technical-vocational education among the covered levels."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "fare-who",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-vehicle-school-service",
+      "lessonId": "fare-who-gets-it",
+      "kind": "single",
+      "title": {
+        "en": "The school service van",
+        "fil": "Ang school service van"
+      },
+      "situation": {
+        "en": "Lara is a high school student. She rides her school's own service van every morning.",
+        "fil": "Si Lara ay estudyante sa high school. Sumasakay siya araw-araw sa school service van ng kanyang paaralan."
+      },
+      "prompt": {
+        "en": "Does the student fare discount apply to the school service?",
+        "fil": "Saklaw ba ng student fare discount ang school service?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, any ride a student takes is covered.",
+            "fil": "Oo, saklaw ang anumang sakay ng estudyante."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act covers public transportation, not every ride."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, school service is excluded.",
+            "fil": "Hindi, hindi saklaw ang school service."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 4 says the Act does not cover school service, shuttle service, tourist service and similar services covered by contract or charter."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, if the school agrees.",
+            "fil": "Oo, kung papayag ang paaralan."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Nothing in the Act lets the school switch the discount on; school service is excluded."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "School service is left out of the Act, along with shuttle, tourist and chartered services."
+        },
+        "college": {
+          "en": "Sec. 4 excludes school service, shuttle service, tourist service and similar services covered by a contract or charter agreement with a valid LTFRB franchise or permit."
+        }
+      },
+      "steps": [
+        {
+          "en": "Ask: is it a public ride or a service under contract or charter?"
+        },
+        {
+          "en": "School service is excluded."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s4-exclusion",
+          "note": {
+            "en": "Excludes school service, shuttle, tourist and chartered services."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "fare-vehicle",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-vehicle-tricycle",
+      "lessonId": "fare-who-gets-it",
+      "kind": "single",
+      "title": {
+        "en": "The tricycle ride",
+        "fil": "Ang sakay sa tricycle"
+      },
+      "situation": {
+        "en": "Ken is a high school student. He rides a tricycle to school.",
+        "fil": "Si Ken ay estudyante sa high school. Sumasakay siya ng tricycle papuntang paaralan."
+      },
+      "prompt": {
+        "en": "Does the student fare discount cover tricycles?",
+        "fil": "Saklaw ba ng student fare discount ang tricycle?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, tricycles are listed in the Act.",
+            "fil": "Oo, nakalista ang tricycle sa batas."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 4 lists tricycles among the public transportation utilities covered."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, only buses and jeepneys are covered.",
+            "fil": "Hindi, bus at jeepney lang ang saklaw."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 4 also lists taxis, tricycles, trains, aircraft and marine vessels."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No, tricycles are private rides.",
+            "fil": "Hindi, pribadong sakay ang tricycle."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act lists tricycles as covered public transportation."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Tricycles are covered. The Act lists buses, jeepneys, taxis, tricycles, trains, planes and boats."
+        },
+        "college": {
+          "en": "Sec. 4 covers public utility buses, jeepneys, taxis and similar vehicles-for-hire, tricycles, passenger trains, aircraft and marine vessels."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check the type of vehicle against the list in Sec. 4."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s4-coverage",
+          "note": {
+            "en": "Lists tricycles among covered public transportation."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "fare-vehicle",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-amount-bus",
+      "lessonId": "fare-who-gets-it",
+      "kind": "single",
+      "title": {
+        "en": "How much does Jo pay?",
+        "fil": "Magkano ang babayaran ni Jo?"
+      },
+      "situation": {
+        "en": "Jo is a college student. The regular domestic bus fare is ₱100. Jo shows a school ID and a government-issued ID.",
+        "fil": "Si Jo ay estudyante sa kolehiyo. Ang regular na domestic bus fare ay ₱100. Ipinakita ni Jo ang school ID at government-issued ID."
+      },
+      "prompt": {
+        "en": "How much does Jo pay with the student discount?",
+        "fil": "Magkano ang babayaran ni Jo kasama ang student discount?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "₱80",
+            "fil": "₱80"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "20% of ₱100 is ₱20, so Jo pays ₱80."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "₱90",
+            "fil": "₱90"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "That would be a 10% discount. The Act gives 20%."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "₱20",
+            "fil": "₱20"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "₱20 is the amount taken off, not the fare Jo pays."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "The student discount is 20% of the regular fare. 20% of ₱100 is ₱20, so Jo pays ₱80."
+        },
+        "college": {
+          "en": "Sec. 5 grants a twenty percent (20%) discount on domestic regular fares. 20% of ₱100 is ₱20, leaving ₱80."
+        }
+      },
+      "steps": [
+        {
+          "en": "Find 20% of the fare: ₱100 × 0.20 = ₱20."
+        },
+        {
+          "en": "Subtract: ₱100 − ₱20 = ₱80."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s5",
+          "note": {
+            "en": "Sets the discount at twenty percent of domestic regular fares."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "fare-amount",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-amount-air",
+      "lessonId": "fare-who-gets-it",
+      "kind": "single",
+      "title": {
+        "en": "The discount on a plane ticket",
+        "fil": "Ang diskuwento sa tiket ng eroplano"
+      },
+      "situation": {
+        "en": "Dina is a student flying within the country. Her ticket has a base fare of ₱2,000, plus ₱500 in taxes and ancillary services.",
+        "fil": "Si Dina ay estudyanteng lilipad sa loob ng bansa. Ang tiket niya ay may base fare na ₱2,000, dagdag ang ₱500 na buwis at ancillary services."
+      },
+      "prompt": {
+        "en": "How much does the 20% discount take off?",
+        "fil": "Magkano ang ibabawas ng 20% diskuwento?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "₱400",
+            "fil": "₱400"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "For air transport the discount applies only to the base fare: 20% of ₱2,000 is ₱400."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "₱500",
+            "fil": "₱500"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "That would be 20% of the whole ₱2,500, but taxes and ancillary services are not discounted."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "₱100",
+            "fil": "₱100"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "That is 20% of the taxes and services only, which is the part the discount does not touch."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "On a plane, the discount applies to the base fare only, not to taxes or extras. 20% of ₱2,000 is ₱400."
+        },
+        "college": {
+          "en": "Sec. 5 provides that for air public transportation the discount applies only to the base fare, the ticket price before taxes and costs for ancillary services. 20% of ₱2,000 is ₱400."
+        }
+      },
+      "steps": [
+        {
+          "en": "Take out taxes and ancillary services."
+        },
+        {
+          "en": "Compute 20% of the base fare: ₱2,000 × 0.20 = ₱400."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s5",
+          "note": {
+            "en": "Limits the air discount to the base fare before taxes and ancillary services."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "fare-amount",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-proof-multi",
+      "lessonId": "fare-who-gets-it",
+      "kind": "multi",
+      "title": {
+        "en": "What to bring",
+        "fil": "Ano ang dadalhin"
+      },
+      "situation": {
+        "en": "Nico boards a jeepney and wants the student discount.",
+        "fil": "Sumasakay si Nico ng jeepney at gusto niyang kunin ang student discount."
+      },
+      "prompt": {
+        "en": "Tap every item the Act lets a student present.",
+        "fil": "Piliin ang lahat ng puwedeng ipakita ng estudyante ayon sa batas."
+      },
+      "options": [
+        {
+          "id": "school-id",
+          "text": {
+            "en": "A duly issued school ID",
+            "fil": "Duly issued na school ID"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 5 names the school ID."
+          }
+        },
+        {
+          "id": "form",
+          "text": {
+            "en": "A current validated enrollment form",
+            "fil": "Kasalukuyang validated enrollment form"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 5 accepts a current validated enrollment form instead of a school ID."
+          }
+        },
+        {
+          "id": "gov-id",
+          "text": {
+            "en": "The prescribed government-issued ID",
+            "fil": "Ang itinakdang government-issued ID"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 5 asks for it to support the school ID or enrollment form."
+          }
+        },
+        {
+          "id": "letter",
+          "text": {
+            "en": "A letter from a parent",
+            "fil": "Liham mula sa magulang"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act does not list a parent's letter."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "You show your school ID or current validated enrollment form, backed by a government-issued ID. A parent's letter is not listed."
+        },
+        "college": {
+          "en": "Sec. 5 requires personal presentation of a duly issued school ID or current validated enrollment form, supported by the prescribed government-issued ID, subject to the verification mechanism in the implementing rules."
+        }
+      },
+      "steps": [
+        {
+          "en": "Bring a school ID or a current validated enrollment form."
+        },
+        {
+          "en": "Add a government-issued ID."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s5",
+          "note": {
+            "en": "Names the documents a student presents."
+          }
+        }
+      ],
+      "actionIds": [
+        "fare-show-proof"
+      ],
+      "variantGroup": "fare-proof",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-proof-form",
+      "lessonId": "fare-who-gets-it",
+      "kind": "single",
+      "title": {
+        "en": "A forgotten school ID",
+        "fil": "Nakalimutang school ID"
+      },
+      "situation": {
+        "en": "Lia forgot her school ID. She has her current validated enrollment form and a government-issued ID.",
+        "fil": "Nakalimutan ni Lia ang kanyang school ID. May dala siyang kasalukuyang validated enrollment form at government-issued ID."
+      },
+      "prompt": {
+        "en": "Does the Act allow her to claim the discount?",
+        "fil": "Pinapayagan ba ng batas na kunin niya ang diskuwento?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, the enrollment form can be shown instead of the school ID.",
+            "fil": "Oo, maaaring ipakita ang enrollment form kapalit ng school ID."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 5 says \"school identification cards (IDs) or current validated enrollment form\", supported by the government-issued ID."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, only a school ID counts.",
+            "fil": "Hindi, school ID lang ang tinatanggap."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act accepts a current validated enrollment form too."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, with no ID at all.",
+            "fil": "Oo, kahit walang ID."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The student must present proof; the Act does not allow the discount with no ID."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Yes. The Act accepts a current validated enrollment form in place of the school ID, as long as a government-issued ID backs it up. The exact checks are set in each agency's implementing rules."
+        },
+        "college": {
+          "en": "Under Sec. 5 a current validated enrollment form is an alternative to the school ID, supported by the prescribed government-issued ID and subject to the verification mechanism in the implementing rules, which the Act leaves to each agency."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check for a school ID or a current validated enrollment form."
+        },
+        {
+          "en": "Check for a government-issued ID."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s5",
+          "note": {
+            "en": "Allows a validated enrollment form in place of a school ID."
+          }
+        }
+      ],
+      "actionIds": [
+        "fare-show-proof"
+      ],
+      "variantGroup": "fare-proof",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-complaint-tricycle",
+      "lessonId": "fare-refusals-and-limits",
+      "kind": "single",
+      "title": {
+        "en": "Refused on a tricycle",
+        "fil": "Tinanggihan sa tricycle"
+      },
+      "situation": {
+        "en": "A tricycle driver refuses to give Mara her student discount.",
+        "fil": "Tinanggihan ng isang tricycle driver si Mara sa kanyang student discount."
+      },
+      "prompt": {
+        "en": "Where can Mara file a complaint?",
+        "fil": "Saan maaaring magsampa ng reklamo si Mara?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The LTFRB",
+            "fil": "Ang LTFRB"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The LTFRB handles land transport except tricycles."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Office of the Local Chief Executive of the local government unit",
+            "fil": "Ang Office of the Local Chief Executive ng local government unit"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 9(e) names that office for tricycles."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "MARINA",
+            "fil": "Ang MARINA"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "MARINA handles sea and water transport."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "For tricycles, complain to the Office of the Local Chief Executive of the city or municipality. The LTFRB handles other land transport."
+        },
+        "college": {
+          "en": "Sec. 9(e) names the Office of the Local Chief Executive of the local government unit concerned for tricycles, while Sec. 9(a) assigns land transport other than tricycles to the LTFRB."
+        }
+      },
+      "steps": [
+        {
+          "en": "Identify the kind of transport."
+        },
+        {
+          "en": "Match it to the agency in Sec. 9."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s9",
+          "note": {
+            "en": "Names the agency for each kind of transport."
+          }
+        }
+      ],
+      "actionIds": [
+        "fare-complain-lgu"
+      ],
+      "variantGroup": "fare-complaint",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-complaint-jeep",
+      "lessonId": "fare-refusals-and-limits",
+      "kind": "single",
+      "title": {
+        "en": "Refused on a jeepney",
+        "fil": "Tinanggihan sa jeepney"
+      },
+      "situation": {
+        "en": "A jeepney driver refuses to give Noel his student discount.",
+        "fil": "Tinanggihan ng isang jeepney driver si Noel sa kanyang student discount."
+      },
+      "prompt": {
+        "en": "Where can Noel file a complaint?",
+        "fil": "Saan maaaring magsampa ng reklamo si Noel?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The LTFRB",
+            "fil": "Ang LTFRB"
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 9(a) names the LTFRB for land public transportation other than tricycles."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Civil Aeronautics Board",
+            "fil": "Ang Civil Aeronautics Board"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The CAB handles air transport."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The DOTr Legal Service",
+            "fil": "Ang Legal Service ng DOTr"
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The DOTr Legal Service handles trains."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Jeepneys are land transport, so the complaint goes to the LTFRB."
+        },
+        "college": {
+          "en": "Sec. 9(a) names the LTFRB for land public transportation utilities other than tricycles."
+        }
+      },
+      "steps": [
+        {
+          "en": "Identify the kind of transport."
+        },
+        {
+          "en": "Match it to the agency in Sec. 9."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s9",
+          "note": {
+            "en": "Names the agency for each kind of transport."
+          }
+        }
+      ],
+      "actionIds": [
+        "fare-complain-ltfrb"
+      ],
+      "variantGroup": "fare-complaint",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-double-other",
+      "lessonId": "fare-refusals-and-limits",
+      "kind": "single",
+      "title": {
+        "en": "Two discounts at once",
+        "fil": "Dalawang diskuwento nang sabay"
+      },
+      "situation": {
+        "en": "Tina is a student who also qualifies for another discount program on the same ride. She asks for both discounts together.",
+        "fil": "Si Tina ay estudyanteng may karapatan din sa ibang discount program sa parehong biyahe. Hinihiling niya ang dalawang diskuwento nang sabay."
+      },
+      "prompt": {
+        "en": "Can she get both?",
+        "fil": "Makukuha ba niya ang dalawa?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, they add up.",
+            "fil": "Oo, nagsasama ang mga ito."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 6 says the privilege cannot be claimed in combination with other discount programs."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No, the privilege cannot be claimed in combination with other discount programs.",
+            "fil": "Hindi, hindi maaaring pagsamahin ang pribilehiyo at ibang discount program."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 6 bars claiming a higher discount or a combination with other discount programs or incentives."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, but only on weekends.",
+            "fil": "Oo, pero tuwing weekend lang."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act has no weekend exception to the double-discount ban."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "No double discounts. You cannot claim the student discount together with a higher discount or with other discount programs."
+        },
+        "college": {
+          "en": "Sec. 6 bars claiming the privilege if the student claims a higher discount granted by the operator or other laws, or in combination with other discount programs or incentives."
+        }
+      },
+      "steps": [
+        {
+          "en": "Check whether another discount applies."
+        },
+        {
+          "en": "Choose one; the Act does not allow combining them."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s6",
+          "note": {
+            "en": "Bars double discounts."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "fare-double",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-fare-double-promo",
+      "lessonId": "fare-refusals-and-limits",
+      "kind": "single",
+      "title": {
+        "en": "A promo fare",
+        "fil": "Isang promo fare"
+      },
+      "situation": {
+        "en": "A bus operator offers a promotional fare approved by the regulator. Sam is a student.",
+        "fil": "Ang isang bus operator ay may promotional fare na aprubado ng regulator. Estudyante si Sam."
+      },
+      "prompt": {
+        "en": "What choice does Sam have?",
+        "fil": "Anong pagpipilian ang mayroon si Sam?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Sam must take the promotional fare.",
+            "fil": "Kailangang kunin ni Sam ang promotional fare."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act gives the student the choice."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Sam must take the student discount.",
+            "fil": "Kailangang kunin ni Sam ang student discount."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act gives the student the choice."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Sam can choose between the promotional fare and the regular fare less the student discount.",
+            "fil": "Maaaring pumili si Sam sa promotional fare o sa regular na fare na may student discount."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 4 gives the student that option."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Sam chooses: the promo fare, or the regular fare minus the 20% student discount."
+        },
+        "college": {
+          "en": "Sec. 4 provides that where an approved promotional fare is granted, the student has the option to choose between the promotional fare and the regular fare less the Act's discount."
+        }
+      },
+      "steps": [
+        {
+          "en": "Compare the promo fare with the regular fare less 20%."
+        },
+        {
+          "en": "Pick the one that costs less."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "fare-s4-period",
+          "note": {
+            "en": "Lets the student choose between a promotional fare and the discounted regular fare."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "fare-double",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ]
+}

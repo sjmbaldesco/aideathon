@@ -5,8 +5,8 @@
       "id": "getting-around",
       "title": { "en": "Getting around", "fil": "Pagbiyahe" },
       "icon": "bus",
-      "availability": "coming_soon",
-      "lessonIds": []
+      "availability": "available",
+      "lessonIds": ["fare-who-gets-it", "fare-refusals-and-limits"]
     },
     {
       "id": "rights-at-school",
@@ -19,8 +19,8 @@
       "id": "talking-with-authorities",
       "title": { "en": "Talking with authorities", "fil": "Pakikipag-usap sa mga awtoridad" },
       "icon": "shield",
-      "availability": "coming_soon",
-      "lessonIds": []
+      "availability": "available",
+      "lessonIds": ["police-silence-and-counsel", "police-under-18"]
     },
     {
       "id": "online-and-privacy",
