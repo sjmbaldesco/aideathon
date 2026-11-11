@@ -75,6 +75,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
       language: prefs.language,
       readingLevel: prefs.readingLevel,
       simpler: true,
+      familiarity: prefs.familiarity,
     });
     if (!alive.current) return;
     if (result.ok && result.data.generation === "live") setSimple({ state: "on", paragraphs: result.data.paragraphs });
@@ -230,7 +231,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
       <>
         <div className="in">
           <Focus />
-          <StepsHeader label={`${title} · ${t("lesson.of", { n: 1, m: total })}`} step={1} of={total} backHref={backHref} />
+          <StepsHeader label={`${t("lesson.of", { n: 1, m: total })} · ${title}`} step={1} of={total} backHref={backHref} />
           <div className="row">
             <h1 className="grow" style={{ fontSize: 29 }}>
               {title}
@@ -268,7 +269,11 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
               )}
             </div>
           )}
-          <div className="card col reading" style={{ gap: 10, fontSize: simple.state === "on" ? 19 : 17.5 }}>
+          <div
+            className={`card col reading${simple.state === "loading" ? " busy" : ""}`}
+            aria-busy={simple.state === "loading"}
+            style={{ gap: 10, fontSize: simple.state === "on" ? 19 : 17.5 }}
+          >
             {paragraphs.map((paragraph, i) => (
               <p key={i}>
                 <span className={voice.reading?.index === i ? "hlp" : undefined}>{paragraph}</span>
@@ -324,7 +329,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
       <div className="in">
         <Focus />
         <StepsHeader
-          label={phase.retry ? t(phase.retry.repeat ? "retry.capSame" : "retry.cap") : `${title} · ${t("lesson.of", { n: step, m: total })}`}
+          label={phase.retry ? t(phase.retry.repeat ? "retry.capSame" : "retry.cap") : `${t("lesson.of", { n: step, m: total })} · ${title}`}
           step={step}
           of={total}
           onBack={() => setLeaving(true)}
@@ -390,7 +395,7 @@ function Lesson({ lesson }: { lesson: PublicLesson }) {
     const last = phase.index + 1 >= lesson.questions.length;
     const nextLabel = t(last ? "fb.finish" : "fb.next");
     const header = (
-      <StepsHeader label={`${title} · ${t("lesson.of", { n: step, m: total })}`} step={step} of={total} onBack={() => setLeaving(true)} />
+      <StepsHeader label={`${t("lesson.of", { n: step, m: total })} · ${title}`} step={step} of={total} onBack={() => setLeaving(true)} />
     );
     const read = () =>
       voice.reading ? voice.stop() : void voice.start([{ label: t("fb.why"), text: feedback.explanation }]);

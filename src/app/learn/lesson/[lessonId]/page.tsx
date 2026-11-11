@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { DetailSkeleton } from "@/components/Skeleton";
 import { getContent } from "@/lib/server/content";
 import { LessonFlow } from "@/screens/LessonFlow";
 
@@ -7,7 +9,18 @@ export function generateStaticParams() {
   return (ids.length > 0 ? ids : ["none"]).map((lessonId) => ({ lessonId }));
 }
 
-export default async function Page({ params }: { params: Promise<{ lessonId: string }> }) {
+type Params = Promise<{ lessonId: string }>;
+
+// Reading the URL suspends, so it sits inside its own boundary and navigation shows the skeleton at once.
+export default function Page({ params }: { params: Params }) {
+  return (
+    <Suspense fallback={<DetailSkeleton />}>
+      <Screen params={params} />
+    </Suspense>
+  );
+}
+
+async function Screen({ params }: { params: Params }) {
   const { lessonId } = await params;
   return <LessonFlow lessonId={lessonId} />;
 }

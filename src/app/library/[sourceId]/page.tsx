@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { DetailSkeleton } from "@/components/Skeleton";
 import { getContent } from "@/lib/server/content";
 import { LawDetail } from "@/screens/LawDetail";
 
@@ -7,7 +9,18 @@ export function generateStaticParams() {
   return (ids.length > 0 ? ids : ["none"]).map((sourceId) => ({ sourceId }));
 }
 
-export default async function Page({ params }: { params: Promise<{ sourceId: string }> }) {
+type Params = Promise<{ sourceId: string }>;
+
+// Reading the URL suspends, so it sits inside its own boundary and navigation shows the skeleton at once.
+export default function Page({ params }: { params: Params }) {
+  return (
+    <Suspense fallback={<DetailSkeleton />}>
+      <Screen params={params} />
+    </Suspense>
+  );
+}
+
+async function Screen({ params }: { params: Params }) {
   const { sourceId } = await params;
   return <LawDetail sourceId={sourceId} />;
 }

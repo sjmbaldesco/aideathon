@@ -124,6 +124,14 @@ const entries = {
   "set.readingLevel": { en: "Reading level", fil: "Antas ng pagbasa" },
   "set.hs": { en: "High school" },
   "set.college": { en: "College", fil: "Kolehiyo" },
+  "set.familiarity": { en: "How much do you know about your rights?", fil: "Gaano mo na kilala ang mga karapatan mo?" },
+  "set.fam.new": { en: "New to this", fil: "Bago pa" },
+  "set.fam.some": { en: "A little", fil: "Kaunti" },
+  "set.fam.familiar": { en: "Quite a bit", fil: "Marami na" },
+  "set.fam.note": {
+    en: "Only changes how Lolo explains. It never affects scores or answers.",
+    fil: "Binabago lang nito kung paano magpaliwanag si Lolo. Hindi nito binabago ang iskor o sagot.",
+  },
   "set.textSize": { en: "Text size", fil: "Laki ng titik" },
   "set.standard": { en: "Standard", fil: "Karaniwan" },
   "set.large": { en: "Large", fil: "Malaki" },
@@ -328,6 +336,13 @@ const entries = {
     en: "Lots of students are asking right now. Try again when the timer ends.",
     fil: "Maraming estudyante ang nagtatanong ngayon. Subukan ulit pagkatapos ng timer.",
   },
+  "discard.title": { en: "Leave this question?", fil: "Iiwan mo na ba ang tanong na ito?" },
+  "discard.d": {
+    en: "What you wrote will be cleared. LawLo doesn't save questions, so you can't get it back.",
+    fil: "Mabubura ang isinulat mo. Hindi nagse-save ng tanong ang LawLo, kaya hindi na ito maibabalik.",
+  },
+  "discard.keep": { en: "Keep going", fil: "Ipagpatuloy" },
+  "discard.go": { en: "Clear and leave", fil: "Burahin at umalis" },
   "new.title": { en: "Start a new question?", fil: "Magsimula ng bagong tanong?" },
   "new.d": {
     en: "This answer will be cleared. LawLo doesn't save chats, so you can't get it back.",

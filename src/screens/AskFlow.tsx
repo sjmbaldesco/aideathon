@@ -86,6 +86,7 @@ export function AskFlow() {
   const [reply, setReply] = useState<AskResponse | null>(conversation?.reply ?? null);
   const [stage, setStage] = useState<Stage>(conversation ? { at: "reply" } : { at: "home" });
   const [confirmNew, setConfirmNew] = useState(false);
+  const [discarding, setDiscarding] = useState(false);
   const request = useRef<AbortController | null>(null);
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
   const hour = useSyncExternalStore(subscribeNever, currentHour, () => 12);
@@ -108,6 +109,7 @@ export function AskFlow() {
           ruleId: next.ruleId,
           clarifications: next.clarifications,
           simpler: prefs.simpler,
+          familiarity: prefs.familiarity,
         },
         controller.signal,
       );
@@ -124,7 +126,7 @@ export function AskFlow() {
         setStage({ at: "failed", reason: result.code === "offline" ? "offline" : "ai" });
       }
     },
-    [prefs.language, prefs.readingLevel, prefs.simpler, setConversation],
+    [prefs.language, prefs.readingLevel, prefs.simpler, prefs.familiarity, setConversation],
   );
 
   const startOver = useCallback(() => {
@@ -135,6 +137,45 @@ export function AskFlow() {
     setConfirmNew(false);
     setStage({ at: "home" });
   }, [setConversation]);
+
+  // A question being written, sent or narrowed down exists only in memory. Ask before throwing it away.
+  const unsaved =
+    ((stage.at === "typing" || stage.at === "review") && stage.text.trim().length > 0) ||
+    stage.at === "checking" ||
+    (stage.at === "reply" && reply?.kind === "clarify");
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
+
+  /** Back from typing, review or a clarifying question. Asks first when something would be lost. */
+  const leaveDraft = (confirmed = false) => {
+    if (!confirmed && unsaved) {
+      setDiscarding(true);
+      return;
+    }
+    setDiscarding(false);
+    if (stage.at === "typing" && reply && reply.kind !== "clarify") setStage({ at: "reply" });
+    else startOver();
+  };
+
+  const discardSheet = discarding && (
+    <Sheet label={t("discard.title")} onClose={() => setDiscarding(false)}>
+      <div className="col center" style={{ gap: 10 }}>
+        <Lolo pose="worried" width={110} />
+        <h2>{t("discard.title")}</h2>
+        <p className="mut">{t("discard.d")}</p>
+      </div>
+      <button type="button" className="btn cta full" onClick={() => setDiscarding(false)}>
+        {t("discard.keep")}
+      </button>
+      <button type="button" className="btn soft full" onClick={() => leaveDraft(true)}>
+        {t("discard.go")}
+      </button>
+    </Sheet>
+  );
 
   const cancelRequest = () => {
     request.current?.abort();
@@ -401,7 +442,7 @@ export function AskFlow() {
     return (
       <div className="in">
         <Focus />
-        <BackButton onClick={() => setStage({ at: "home" })} />
+        <BackButton onClick={() => leaveDraft()} />
         <h1>{t("review.title")}</h1>
         <p className="mut" style={{ marginTop: -6 }}>
           {t("review.sub")}
@@ -439,6 +480,7 @@ export function AskFlow() {
             {t("a.send")}
           </button>
         </div>
+        {discardSheet}
       </div>
     );
   }
@@ -448,7 +490,7 @@ export function AskFlow() {
     return (
       <div className="in">
         <Focus />
-        <BackButton onClick={() => setStage(reply ? { at: "reply" } : { at: "home" })} />
+        <BackButton onClick={() => leaveDraft()} />
         <h1>{t("type.title")}</h1>
         {stage.notice && (
           <div className="note warn" role="status">
@@ -481,6 +523,7 @@ export function AskFlow() {
           <Icon name="send" />
           {t("a.send")}
         </button>
+        {discardSheet}
       </div>
     );
   }
@@ -540,7 +583,7 @@ export function AskFlow() {
           label={t("clarify.step", { n: reply.round, m: MAX_CLARIFICATIONS })}
           step={reply.round}
           of={MAX_CLARIFICATIONS}
-          onBack={startOver}
+          onBack={() => leaveDraft()}
         />
         <Said text={draft.question} voice={draft.fromVoice} />
         {reply.facts.length > 0 && <FactRow label={t("clarify.soFar")} facts={reply.facts} onChange={askAgain} />}
@@ -564,6 +607,7 @@ export function AskFlow() {
         </div>
         {unknown && <Choice text={unknown.label} centered ghost onClick={() => answer(unknown.value)} />}
         <div className="fill" />
+        {discardSheet}
       </div>
     );
   }
@@ -888,6 +932,7 @@ function AnswerBoard(props: { reply: Reply<"answer">; draft: Draft; onNew: () =>
       language: prefs.language,
       readingLevel: prefs.readingLevel,
       simpler: want,
+      familiarity: prefs.familiarity,
     });
     setRewording(false);
     // Simpler words need the model. Without it the original stays, and the screen says so.
@@ -989,7 +1034,7 @@ function AnswerBoard(props: { reply: Reply<"answer">; draft: Draft; onNew: () =>
                 </span>
                 <span>
                   <span className="t">{tile.title}</span>
-                  <span className="d">{tile.detail}</span>
+                  <span className={`d${rewording && tile.key === "why" ? " busy" : ""}`}>{tile.detail}</span>
                 </span>
               </>
             );

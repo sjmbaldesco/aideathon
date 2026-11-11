@@ -35,7 +35,8 @@ function withSample(raw: unknown): unknown {
     rules: [...base.rules, ...sample.rules],
     lessons: [...base.lessons, ...sample.lessons],
     questions: [...base.questions, ...sample.questions],
-    topics: [...sample.topics.filter((t) => t.lessonIds.length > 0), ...base.topics],
+    // Real modules first, so Learn opens on sourced drafts rather than the made-up sample.
+    topics: [...base.topics, ...sample.topics.filter((t) => t.lessonIds.length > 0)],
   };
 }
 
