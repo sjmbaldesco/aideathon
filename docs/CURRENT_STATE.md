@@ -14,7 +14,7 @@ The same day the team approved the "Banig Pop" mockups and chose free services: 
 
 - The [six-point brief](PROJECT_BRIEF.md), including a fictional student-fare illustration. It is proposal material, not app content.
 - The **engine**: content schema and build-time checks, scoring from prepared keys, the Ask pipeline, Groq adapters, and the API endpoints. See [Architecture](ARCHITECTURE.md).
-- The **screens**, built from the approved mockups: first run, Ask (voice or typed, clarifying questions, answer board, safety, out-of-scope, AI-down and wait states), Learn (topics, reading, practice, feedback, retry, summary), Library, Settings and About, in English, Filipino and Taglish with three text sizes.
+- The **screens**, built from the approved mockups: first run (with education level, civic familiarity and language), Ask (voice or typed, clarifying questions, answer board, safety, out-of-scope, AI-down and wait states), Learn (topics, reading, practice, feedback, retry, summary), Library, Settings and About, in English, Filipino and Taglish with three text sizes.
 - Unit tests for the engine, run against a made-up sample bundle that is clearly not legal content, and structural tests for the two real modules (`tests/modules.test.ts`).
 - **Two sourced lesson modules, all AI-drafted and unchecked:** student fare discount (RA 11314; topic Getting around) and police questioning (1987 Constitution Art. III Sec. 12, RA 7438, RA 9344 as amended by RA 10630; topic Talking with authorities). Each has Ask rules, lessons with a reading, and practice questions with prepared retries. Passages are copied from lawphil.net, see `content/release/modules/`.
 
@@ -29,6 +29,7 @@ The same day the team approved the "Banig Pop" mockups and chose free services: 
 
 - **No source check yet.** The two modules above are `draft`: a teammate must compare every passage with the official page and set `source_checked`, and a Philippine lawyer must review the meaning. Until then `RELEASE_MODE=controlled_demo` (the production default) serves nothing; `RELEASE_MODE=development` serves them with the "AI-drafted. Team source check pending. Legal review pending." label. The quotes come from lawphil.net because the official gazette and Supreme Court e-library sites refused our fetch (403); the team should confirm against those sites. Other topics (rights at school, online and privacy, home and community) have no content. `LAWLO_SAMPLE_CONTENT=1` still adds the made-up sample lesson.
 - **Filipino text in the modules is AI-written** and needs a native speaker's check. Question rationales and the college-level explanations are English only and fall back visibly.
+- **Familiarity question is not in the approved mockups.** It was added on November 11, 2026 to meet the onboarding requirement, styled like the mockup's Reading level control (first run step 2 and Settings). The team should approve it or supply a frame.
 - **Mockup frames not built:** offline lessons, the "lesson was updated" notice, scene illustrations, live words while recording, typed answers to a clarifying question, and follow-up questions inside one answer.
 - No deployment, team source check, legal review, measured impact, partnership, submission confirmation or qualification evidence is recorded. Public pilot still requires qualified Philippine legal review.
 
