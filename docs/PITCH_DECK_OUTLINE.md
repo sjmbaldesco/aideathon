@@ -146,8 +146,12 @@ Format per slide: **headline** (a full-sentence claim), on-slide content (keep m
 2. **Run Ask and the mic live** on a real phone with a Groq key; capture the backup screen recording.
 3. **Market evidence:** even 10 short student interviews or a survey beats nothing; one teacher or school quote helps.
 4. **Business model:** one chosen model, one cost number.
-5. **Mascot poses:** the team's 8-pose Lolo sheet covers waving/happy. Cut each pose out with a transparent background (WebP/PNG), and confirm the team owns or licenses the art before it goes in the deck. Suggested use: joyful arms-up (title, close), open palm (solution), startled (problem), stern pointing (guardrails), cheering (impact).
+5. **Mascot art:** done: 9 cut-outs in `design/pitch/lolo/` (PNG + WebP, soft alpha, upscaled 4x with Real-ESRGAN; open palm and cheering are waist-up busts because the sheet hides their legs). Still open: confirm the team owns or licenses the art, and that the organizers' AI-assistance permission covers the AI upscale. Thumbs-up, phone and ticket poses need the original artist. Suggested use: joy (title, close), open-palm bust (solution), startled (problem), point / point-small (guardrails), cheer bust or laugh (impact), thinking (market, Q&A).
 6. **Native-speaker review** of Filipino and Taglish strings before showing them on stage.
+7. **The ask:** one concrete request (legal reviewer, school pilot partner or mentorship) for slide 10.
+8. **Pre-recorded backup** of the demo flow, ready offline.
+
+Working drafts: a Canva first draft (generated from this outline, for the team to edit) and a private mockup deck (Slides artifact). Neither is the submission; the team builds and edits the final deck.
 
 ## 6. Q&A prep (5 min; know these cold)
 
