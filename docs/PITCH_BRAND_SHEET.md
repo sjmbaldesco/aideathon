@@ -34,7 +34,7 @@ Rules: white text on ube, deep pandan, gumamela-deep; ink text on dalandan and m
 - **Placeholders**: dashed outline cards = "team to fill".
 
 ## Mascot: Lolo
-Elder with salakot, always shown with an "AI guide · not a lawyer" tag. Cut-outs in `design/pitch/lolo/`: joy (title, close), startled (problem), pointing and pointing-small (guardrails), laugh (impact), thinking. The original sheet's open-palm and cheering poses are partly hidden behind other poses, so they need a clean redraw from the artist. Source art is low resolution (about 250 px per pose); ask the artist for high-res files before the final deck. Confirm the team owns or licenses the art.
+Elder with salakot, always shown with an "AI guide · not a lawyer" tag. Cut-outs in `design/pitch/lolo/` (transparent PNG + WebP, 1,200–1,950 px tall): joy (title, close), startled (problem), run, point and point-small (guardrails), laugh (impact), thinking, plus open-palm-bust and cheer-bust. The two busts are waist-up with a straight bottom edge, because other poses cover their legs on the sheet; anchor them to a slide or card edge. The sheet was upscaled 4x with Real-ESRGAN (AI upscale of the team's own art, no new drawing) and re-matted with `design/pitch/tools/upscale.py` and `matte.py`. High-res files from the artist would still be better. Confirm the team owns or licenses the art.
 
 ## Slide system (1920×1080)
 - **Margins** 128 px; footer row 64 px from bottom (brand line left, page number right, 24 px).
