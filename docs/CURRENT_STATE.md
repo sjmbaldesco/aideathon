@@ -1,8 +1,10 @@
 # Current status
 
-Updated November 10, 2026. **Stage: MVP under construction; qualification not confirmed.**
+Updated November 30, 2026. **Stage: MVP under construction; qualification not confirmed.**
 
 ## What changed
+
+On November 30, 2026 the team proposed a direction for the finals: LawLo stays free for civic literacy, and schools pay for a **campus kit** that teaches students the rules that cover them, starting with the Safe Spaces Act (RA 11313). The plan, its risks and the business model are in `docs/FINALS_PLAN.md` (branch `jeushdev/pitch-deck`, PR #18) and the work is split into issues #7–#17. The team has not yet confirmed it. The campus kit is shown in the pitch, not as a new screen: its first module lives in the existing Rights at school topic. Accounts, completion records and a school admin view do not exist and are roadmap only. Jai (`sjmbaldesco`) owns the Vercel project and handles hosting.
 
 On November 10, 2026 the team renamed the app from Hakbang to LoLaw and then to **LawLo**, and instructed that the MVP be built now, before the finalist announcement. That instruction is the explicit scope change the earlier no-build rule was waiting for. No organizer was contacted and no organizer ruling is recorded.
 
@@ -16,7 +18,8 @@ The same day the team approved the "Banig Pop" mockups and chose free services: 
 - The **engine**: content schema and build-time checks, scoring from prepared keys, the Ask pipeline, Groq adapters, and the API endpoints. See [Architecture](ARCHITECTURE.md).
 - The **screens**, built from the approved mockups: first run (with education level, civic familiarity and language), Ask (voice or typed, clarifying questions, answer board, safety, out-of-scope, AI-down and wait states), Learn (topics, reading, practice, feedback, retry, summary), Library, Settings and About, in English, Filipino and Taglish with three text sizes.
 - Unit tests for the engine, run against a made-up sample bundle that is clearly not legal content, and structural tests for the two real modules (`tests/modules.test.ts`).
-- **Two sourced lesson modules, all AI-drafted and unchecked:** student fare discount (RA 11314; topic Getting around) and police questioning (1987 Constitution Art. III Sec. 12, RA 7438, RA 9344 as amended by RA 10630; topic Talking with authorities). Each has Ask rules, lessons with a reading, and practice questions with prepared retries. Passages are copied from lawphil.net, see `content/release/modules/`.
+- **Three sourced lesson modules, all AI-drafted and unchecked:** student fare discount (RA 11314; topic Getting around), police questioning (1987 Constitution Art. III Sec. 12, RA 7438, RA 9344 as amended by RA 10630; topic Talking with authorities), and harassment complaints at school (RA 11313 Secs. 21, 22 and 32; topic Rights at school, added November 30, 2026 as the first campus kit module). Each has Ask rules, lessons with a reading, and practice questions with prepared retries. Passages are copied from lawphil.net, see `content/release/modules/`.
+- A **routing test**: 29 made-up questions in English, Filipino and Taglish (`scripts/eval/routing-set.json`) and `npm run eval:routing`, which sends them through the live router and reports how often it picked the expected rule, out of scope or safety referral. **It has not been run**, because no key is set here. Two Safe Spaces scenario questions are observed, not scored, to see whether the router sends them to the safety referral (issue #9).
 
 ## What has and has not been checked
 
@@ -27,7 +30,8 @@ The same day the team approved the "Banig Pop" mockups and chose free services: 
 
 ## What does not exist yet
 
-- **No source check yet.** The two modules above are `draft`: a teammate must compare every passage with the official page and set `source_checked`, and a Philippine lawyer must review the meaning. Until then `RELEASE_MODE=controlled_demo` (the production default) serves nothing; `RELEASE_MODE=development` serves them with the "AI-drafted. Team source check pending. Legal review pending." label. The quotes come from lawphil.net because the official gazette and Supreme Court e-library sites refused our fetch (403); the team should confirm against those sites. Other topics (rights at school, online and privacy, home and community) have no content. `LAWLO_SAMPLE_CONTENT=1` still adds the made-up sample lesson.
+- **Ask may not answer harassment scenarios.** The router sends abuse, violence or threats to the fixed safety referral even when a rule fits (`src/lib/providers/prompts.ts`). The Safe Spaces rule is written for procedure questions ("who handles a complaint at school?"); scenarios are practised in Learn, which does not use the router. The team decides in issue #9.
+- **No source check yet.** The three modules above are `draft`: a teammate must compare every passage with the official page and set `source_checked`, and a Philippine lawyer must review the meaning. Until then `RELEASE_MODE=controlled_demo` (the production default) serves nothing; `RELEASE_MODE=development` serves them with the "AI-drafted. Team source check pending. Legal review pending." label. The quotes come from lawphil.net because the official gazette and Supreme Court e-library sites refused our fetch (403); the team should confirm against those sites. Other topics (online and privacy, home and community) have no content. `LAWLO_SAMPLE_CONTENT=1` still adds the made-up sample lesson.
 - **Filipino text in the modules is AI-written** and needs a native speaker's check. Question rationales and the college-level explanations are English only and fall back visibly.
 - **Familiarity question is not in the approved mockups.** It was added on November 11, 2026 to meet the onboarding requirement, styled like the mockup's Reading level control (first run step 2 and Settings). The team should approve it or supply a frame.
 - **Mockup frames not built:** offline lessons, the "lesson was updated" notice, scene illustrations, live words while recording, typed answers to a clarifying question, and follow-up questions inside one answer.
@@ -37,9 +41,9 @@ The same day the team approved the "Banig Pop" mockups and chose free services: 
 
 1. **Engine:** done.
 2. **Screens:** done from the approved mockups; live voice and AI still to be tried on real phones.
-3. **Content:** two sourced modules written (drafts); team source check of every passage and lawyer review still to do.
-4. **Go live:** add `GROQ_API_KEY`, turn on Zero Data Retention, deploy to Vercel.
-5. **Evaluate:** fixed question set for routing; the team's own Taglish clips for speech-to-text.
+3. **Content:** three sourced modules written (drafts); team source check of every passage and lawyer review still to do (issue #10).
+4. **Go live:** add `GROQ_API_KEY`, turn on Zero Data Retention, deploy to Vercel (issue #7, Jai).
+5. **Evaluate:** routing question set and script written, not yet run; the team's own Taglish clips for speech-to-text still to record (issue #11).
 6. **Finals deliverables** due December 1, 2026: prototype, repo, and the human-made deck.
 
 ## Competition verification — November 9, 2026

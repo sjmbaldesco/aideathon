@@ -12,8 +12,8 @@
       "id": "rights-at-school",
       "title": { "en": "Rights at school", "fil": "Mga karapatan sa paaralan" },
       "icon": "school",
-      "availability": "coming_soon",
-      "lessonIds": []
+      "availability": "available",
+      "lessonIds": ["ss-school-duties"]
     },
     {
       "id": "talking-with-authorities",

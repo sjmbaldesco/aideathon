@@ -1,5 +1,6 @@
 import base from "./base.json";
 import policeQuestioning from "./modules/police-questioning.json";
+import safeSpacesSchool from "./modules/safe-spaces-school.json";
 import studentFare from "./modules/student-fare.json";
 
 /** The part of a release one subject contributes. Shapes are checked by `Release` in the schema. */
@@ -13,7 +14,7 @@ interface ContentModule {
 }
 
 /** Import each file from ./modules and list it here. */
-const modules: ContentModule[] = [studentFare, policeQuestioning];
+const modules: ContentModule[] = [studentFare, policeQuestioning, safeSpacesSchool];
 
 const collect = (key: keyof ContentModule) => modules.flatMap((module) => module[key]);
 

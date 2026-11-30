@@ -34,7 +34,8 @@ const copy = {
   unknownOption: { en: "I don't know", fil: "Hindi ko alam" },
 };
 
-function catalogEntry(rule: Rule): CatalogRule {
+/** What the router sees of one rule. Exported so the routing test sends exactly this. */
+export function catalogEntry(rule: Rule): CatalogRule {
   return {
     id: rule.id,
     title: rule.title.en,
