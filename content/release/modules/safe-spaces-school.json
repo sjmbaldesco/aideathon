@@ -1,0 +1,1211 @@
+{
+  "sources": [
+    {
+      "id": "ra-11313",
+      "title": "Republic Act No. 11313, An Act Defining Gender-Based Sexual Harassment in Streets, Public Spaces, Online, Workplaces, and Educational or Training Institutions, Providing Protective Measures and Prescribing Penalties Therefor (Safe Spaces Act), approved April 17, 2019",
+      "shortTitle": "RA 11313",
+      "authority": "Congress of the Philippines (text as published by The Lawphil Project, Arellano Law Foundation)",
+      "url": "https://lawphil.net/statutes/repacts/ra2019/ra_11313_2019.html",
+      "retrievedAt": "2026-11-30",
+      "effectiveDate": null,
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "passages": [
+    {
+      "id": "ss-s21-officer",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 21, first paragraph",
+      "text": "All schools, whether public or private, shall designate an officer-in-charge to receive complaints regarding violations of this Act, and shall, ensure that the victims are provided with a gender-sensitive environment that is both respectful to the victims’ needs and conducive to truth-telling.",
+      "sha256": "baed9e850c58ae1ae32cab62bd5672591df13483fb7993dceb97e343c6316ccb"
+    },
+    {
+      "id": "ss-s21-grievance",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 21, second paragraph, first sentence",
+      "text": "Every school must adopt and publish grievance procedures to facilitate the filing of complaints by students and faculty members.",
+      "sha256": "bc70c955c2eb6b29d9b801f40001286ae1f38712ef0f4e8868ef36e088d2630a"
+    },
+    {
+      "id": "ss-s21-without-complaint",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 21, second paragraph, second sentence",
+      "text": "Even if an individual does not want to file a complaint or does not request that the school take any action on behalf of a student or faculty member and school authorities have knowledge or reasonably know about a possible or impending act of gender-based sexual harassment or sexual violence, the school should promptly investigate to determine the veracity of such information or knowledge and the circumstances under which the act of gender-based sexual harassment or sexual violence were committed, and take appropriate steps to resolve the situation.",
+      "sha256": "71954a7254e70515b8bcbbb4dab175a9dc7cea1f093c686fd44f1e5b7c9cf8e2"
+    },
+    {
+      "id": "ss-s21-hostile",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 21, second paragraph, third sentence",
+      "text": "If a school knows or reasonably should know about acts of gender-based sexual harassment or sexual violence being committed that creates a hostile environment, the school must take immediate action to eliminate the same acts, prevent their recurrence, and address their effects.",
+      "sha256": "ee05cf5087d78f0bb67a38a0aab79ff874286901cf2ea243f5818e4005f3c000"
+    },
+    {
+      "id": "ss-s21-codi",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 21, fourth paragraph",
+      "text": "The Committee on Decorum and Investigation (CODI) of all educational institutions shall address gender-based sexual harassment and online sexual harassment in accordance with the rules and procedures contained in their CODI manual.",
+      "sha256": "8c30880e5e5df5df38abd89387be6b66b06505ba1ac69da071c10af93c20f81d"
+    },
+    {
+      "id": "ss-s22-a",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(a)",
+      "text": "(a) Disseminate or post a copy of this Act in a conspicuous place in the educational institution;",
+      "sha256": "8a744ec7edb87e229b27131fb906e0afdcf8b45c0f70f345e7c65f74c5a7ef63"
+    },
+    {
+      "id": "ss-s22-b",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(b)",
+      "text": "(b) Provide measures to prevent gender-based sexual harassment in educational institutions, like information campaigns;",
+      "sha256": "a86b8e07219f9104278cbffb6fc3e02f7506f08bbbadae7dc184651421e20a00"
+    },
+    {
+      "id": "ss-s22-c",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(c), opening",
+      "text": "(c) Create an independent internal mechanism or a CODI to investigate and address complaints of gender-based sexual harassment which shall:",
+      "sha256": "e03cff630373af3ba2d346219a5d7bdcce5d6559a70cb4c638b5f8987d9ca2e1"
+    },
+    {
+      "id": "ss-s22-c5",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(c)(5)",
+      "text": "(5) Investigate and decide on complaints within ten (10) days or less upon receipt, thereof;",
+      "sha256": "916364f6f2ff7eb8c79ee7317b34649d8b01bb683e14746345123d50cf8e0a3b"
+    },
+    {
+      "id": "ss-s22-c6",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(c)(6)",
+      "text": "(6) Observe due process;",
+      "sha256": "e6551fe76767937dbe08b8dc3cb476d60c51081979affe8ecfe5e48663e4a720"
+    },
+    {
+      "id": "ss-s22-c7",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(c)(7)",
+      "text": "(7) Protect the complainant from retaliation; and",
+      "sha256": "14cac4bf8e92c6f1e05e808642936ff75bf2c2582dff981694d166b53faa0400"
+    },
+    {
+      "id": "ss-s22-c8",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(c)(8)",
+      "text": "(8) Guarantee confidentiality to the greatest extent possible.",
+      "sha256": "1f63a555fcc912d3d35f110b3ffb844d54c9dbd52be889aa69e9aeac84ae6404"
+    },
+    {
+      "id": "ss-s22-d",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(d), opening",
+      "text": "(d) Provide and disseminate, in consultation with all persons in the educational institution, a code of conduct or school policy which shall:",
+      "sha256": "3e8a3fca4b67b3ca0149110b112c9dfed17839a2d84e1a9c50a702151bc8adbb"
+    },
+    {
+      "id": "ss-s22-d1",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(d)(1)",
+      "text": "(1) Expressly reiterate the prohibition on gender-based sexual harassment;",
+      "sha256": "13ce909f810d488df7aacab637d47ed1bf9bb0e2b083f0259ec670ba797e02a5"
+    },
+    {
+      "id": "ss-s22-d2",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 22(d)(2)",
+      "text": "(2) Prescribe the procedures of the internal mechanism created under this Act; and",
+      "sha256": "4fd21a4b84566b36d02971b7284d5669e154fde6c19a19dc713cefd03b7d78c5"
+    },
+    {
+      "id": "ss-s32",
+      "sourceId": "ra-11313",
+      "locator": "Sec. 32, first sentence",
+      "text": "The women and children’s desks now existing in all police stations shall act on and attend to all complaints covered under this Act.",
+      "sha256": "0aa73d3a691637d6c249a139e1886084aa773bf0ecd95333462296011b913bbf"
+    }
+  ],
+  "actions": [
+    {
+      "id": "ss-find-officer",
+      "text": {
+        "en": "Ask the guidance office or student affairs who your school's officer-in-charge for Safe Spaces complaints is, and ask to see the published grievance procedure.",
+        "fil": "Itanong sa guidance office o student affairs kung sino ang officer-in-charge ng paaralan para sa mga reklamo sa ilalim ng Safe Spaces Act, at hingin ang nakalathalang grievance procedure."
+      },
+      "passageIds": [
+        "ss-s21-officer",
+        "ss-s21-grievance"
+      ]
+    },
+    {
+      "id": "ss-trusted-adult",
+      "text": {
+        "en": "You don't have to do this alone. Bring a parent, teacher or guidance counselor you trust.",
+        "fil": "Hindi mo kailangang gawin ito nang mag-isa. Magsama ng magulang, guro o guidance counselor na pinagkakatiwalaan mo."
+      },
+      "passageIds": []
+    },
+    {
+      "id": "ss-retaliation",
+      "text": {
+        "en": "If someone treats you badly for complaining, tell the CODI. It must protect complainants from retaliation.",
+        "fil": "Kung may nagmamaltrato sa iyo dahil nagreklamo ka, sabihin sa CODI. Dapat nitong protektahan ang nagreklamo laban sa paghihiganti."
+      },
+      "passageIds": [
+        "ss-s22-c7"
+      ]
+    },
+    {
+      "id": "ss-police-desk",
+      "text": {
+        "en": "For harassment outside school, you can go to the women and children's desk at a police station.",
+        "fil": "Para sa harassment sa labas ng paaralan, maaari kang pumunta sa women and children's desk sa istasyon ng pulis."
+      },
+      "passageIds": [
+        "ss-s32"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "safe-spaces-school",
+      "topicId": "rights-at-school",
+      "title": {
+        "en": "Harassment complaints at school",
+        "fil": "Reklamo ng harassment sa paaralan"
+      },
+      "summary": "Who receives a complaint and what a school must do about gender-based sexual harassment involving its students, under Republic Act No. 11313, the Safe Spaces Act: the officer-in-charge, grievance procedures and the Committee on Decorum and Investigation (CODI).",
+      "examples": [
+        "Who do I report harassment to at school?",
+        "Saan ako magrereklamo kung may nambabastos sa akin sa school?",
+        "Does my school have to do something if a classmate keeps sending sexist messages in our group chat?",
+        "Ano ang CODI at ano ang ginagawa nila?",
+        "I already reported it to the school, what are they supposed to do now?",
+        "Pwede bang mag-complain sa school kahit sa labas nangyari?",
+        "How long does the school have to decide on a Safe Spaces complaint?"
+      ],
+      "starter": {
+        "en": "Who handles a harassment complaint at my school?",
+        "fil": "Sino ang humahawak ng reklamo ng harassment sa paaralan ko?"
+      },
+      "slots": [
+        {
+          "id": "where",
+          "question": {
+            "en": "Where did it happen?",
+            "fil": "Saan ito nangyari?"
+          },
+          "reason": {
+            "en": "I ask because the Act gives schools their own duties for harassment in schools, and the school's committee also handles online harassment.",
+            "fil": "Tinatanong ko dahil may sariling tungkulin ang paaralan para sa harassment sa paaralan, at hinahawakan din ng komite ng paaralan ang online harassment."
+          },
+          "check": {
+            "en": "Think about who was involved and where: on campus, at a school activity, or online with people from your school.",
+            "fil": "Isipin kung sino ang sangkot at saan: sa campus, sa school activity, o online kasama ang mga taga-paaralan mo."
+          },
+          "options": [
+            {
+              "value": "at-school",
+              "label": {
+                "en": "At school or at a school activity",
+                "fil": "Sa paaralan o sa isang school activity"
+              }
+            },
+            {
+              "value": "online-schoolmates",
+              "label": {
+                "en": "Online, between people from my school",
+                "fil": "Online, sa pagitan ng mga taga-paaralan ko"
+              }
+            },
+            {
+              "value": "outside",
+              "label": {
+                "en": "Outside school, by someone not from my school",
+                "fil": "Sa labas ng paaralan, ng taong hindi taga-paaralan ko"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reported",
+          "question": {
+            "en": "Has it been reported to the school yet?",
+            "fil": "Naireport na ba ito sa paaralan?"
+          },
+          "reason": {
+            "en": "I ask because the Act says what the school's committee must do once there is a complaint, and what the school should do even without one.",
+            "fil": "Tinatanong ko dahil sinasabi ng batas kung ano ang dapat gawin ng komite kapag may reklamo na, at kung ano ang dapat gawin ng paaralan kahit wala pa."
+          },
+          "check": {
+            "en": "If you're not sure, ask the guidance office or the school's officer-in-charge for Safe Spaces complaints.",
+            "fil": "Kung hindi ka sigurado, magtanong sa guidance office o sa officer-in-charge ng paaralan para sa mga reklamo sa Safe Spaces."
+          },
+          "options": [
+            {
+              "value": "not-yet",
+              "label": {
+                "en": "Not yet",
+                "fil": "Hindi pa"
+              }
+            },
+            {
+              "value": "reported",
+              "label": {
+                "en": "Yes, it has been reported",
+                "fil": "Oo, naireport na"
+              }
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "school-not-yet",
+          "when": {
+            "where": [
+              "at-school",
+              "online-schoolmates"
+            ],
+            "reported": [
+              "not-yet"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. Your school must have an officer-in-charge who receives complaints, and published grievance procedures.",
+            "fil": "Oo. Dapat may officer-in-charge ang paaralan mo na tumatanggap ng reklamo, at nakalathalang grievance procedure."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "The Safe Spaces Act says every school, public or private, must name an officer-in-charge to receive complaints and must publish grievance procedures so students and faculty can file. Even if no one files, the school should promptly look into it once school authorities know or reasonably know about it. The school's Committee on Decorum and Investigation (CODI) also handles online sexual harassment, following its own manual.",
+              "fil": "Ayon sa Safe Spaces Act, dapat may officer-in-charge ang bawat paaralan, pampubliko man o pribado, na tatanggap ng reklamo, at dapat may nakalathalang grievance procedure para makapag-file ang mga estudyante at guro. Kahit walang mag-file, dapat agad itong siyasatin ng paaralan kapag alam o makatwirang alam ito ng mga awtoridad ng paaralan. Hinahawakan din ng Committee on Decorum and Investigation (CODI) ng paaralan ang online sexual harassment, ayon sa sarili nitong manual."
+            },
+            "college": {
+              "en": "Sec. 21 requires all schools, public or private, to designate an officer-in-charge to receive complaints and to adopt and publish grievance procedures for students and faculty. It also says the school should promptly investigate when school authorities know or reasonably know about a possible act, even if no complaint is filed. The CODI addresses gender-based sexual harassment and online sexual harassment under its CODI manual. The Act does not name your school's officer; the school's own procedure does."
+            }
+          },
+          "passageIds": [
+            "ss-s21-officer",
+            "ss-s21-grievance",
+            "ss-s21-without-complaint",
+            "ss-s21-codi"
+          ],
+          "actionIds": [
+            "ss-find-officer",
+            "ss-trusted-adult"
+          ]
+        },
+        {
+          "id": "school-reported",
+          "when": {
+            "where": [
+              "at-school",
+              "online-schoolmates"
+            ],
+            "reported": [
+              "reported"
+            ]
+          },
+          "outcome": "yes",
+          "shortAnswer": {
+            "en": "Yes. The school's CODI must investigate and decide within ten days, protect the person who complained from retaliation, and keep it confidential as far as possible.",
+            "fil": "Oo. Dapat imbestigahan at desisyunan ito ng CODI ng paaralan sa loob ng sampung araw, protektahan ang nagreklamo laban sa paghihiganti, at panatilihing kumpidensyal hangga't maaari."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "Under the Safe Spaces Act, the school head must create a CODI to investigate and address complaints. The CODI must decide within ten days or less after receiving a complaint, follow due process, protect the person who complained from retaliation, and keep the matter confidential as far as possible. If harassment is creating a hostile environment, the school must act right away to stop it.",
+              "fil": "Sa ilalim ng Safe Spaces Act, dapat bumuo ang school head ng CODI na mag-iimbestiga at tutugon sa mga reklamo. Dapat magdesisyon ang CODI sa loob ng sampung araw o mas maikli mula nang matanggap ang reklamo, sundin ang due process, protektahan ang nagreklamo laban sa paghihiganti, at panatilihing kumpidensyal ang usapin hangga't maaari. Kung lumilikha ng hostile environment ang harassment, dapat kumilos agad ang paaralan para itigil ito."
+            },
+            "college": {
+              "en": "Sec. 22(c) requires the school head to create an independent internal mechanism or CODI that must investigate and decide on complaints within ten (10) days or less upon receipt, observe due process, protect the complainant from retaliation and guarantee confidentiality to the greatest extent possible. Sec. 21 adds that a school that knows or reasonably should know of acts creating a hostile environment must take immediate action. The Act does not say what happens if the CODI misses the ten days; ask the school, or seek legal help if that is your case."
+            }
+          },
+          "passageIds": [
+            "ss-s22-c",
+            "ss-s22-c5",
+            "ss-s22-c6",
+            "ss-s22-c7",
+            "ss-s22-c8",
+            "ss-s21-hostile"
+          ],
+          "actionIds": [
+            "ss-retaliation",
+            "ss-trusted-adult"
+          ]
+        },
+        {
+          "id": "outside-school",
+          "when": {
+            "where": [
+              "outside"
+            ]
+          },
+          "outcome": "depends",
+          "shortAnswer": {
+            "en": "It depends. The Act's school rules are about harassment in schools. For harassment elsewhere, police women and children's desks attend to complaints under this Act.",
+            "fil": "Depende. Ang mga patakaran ng batas para sa paaralan ay tungkol sa harassment sa paaralan. Para sa harassment sa ibang lugar, ang women and children's desk ng pulisya ang tumutugon sa mga reklamo sa ilalim ng batas na ito."
+          },
+          "explanation": {
+            "high_school": {
+              "en": "The Safe Spaces Act gives schools duties for harassment in schools, through an officer-in-charge and the CODI. It also says the women and children's desks in all police stations attend to all complaints covered by the Act. If it happened outside school and no one from your school was involved, LawLo's sources don't say whether your school must act, so ask your school's officer-in-charge.",
+              "fil": "Binibigyan ng Safe Spaces Act ang mga paaralan ng tungkulin para sa harassment sa paaralan, sa pamamagitan ng officer-in-charge at ng CODI. Sinasabi rin nito na ang women and children's desk sa lahat ng istasyon ng pulis ang tumutugon sa lahat ng reklamong saklaw ng batas. Kung sa labas ng paaralan ito nangyari at walang taga-paaralan mo ang sangkot, hindi sinasabi ng mga pinagkunan ng LawLo kung dapat kumilos ang paaralan, kaya magtanong sa officer-in-charge ng paaralan mo."
+            },
+            "college": {
+              "en": "Secs. 21 and 22 set school duties for gender-based sexual harassment in educational institutions. Sec. 32 provides that the women and children's desks in all police stations shall act on and attend to all complaints covered under the Act. The compiled sources do not settle whether a school must act on harassment outside school by someone not from the school; ask the school's officer-in-charge."
+            }
+          },
+          "passageIds": [
+            "ss-s21-officer",
+            "ss-s32"
+          ],
+          "actionIds": [
+            "ss-police-desk",
+            "ss-find-officer",
+            "ss-trusted-adult"
+          ]
+        }
+      ],
+      "lessonId": "ss-school-duties",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ss-school-duties",
+      "topicId": "rights-at-school",
+      "title": {
+        "en": "What your school must do about harassment",
+        "fil": "Ang dapat gawin ng paaralan mo tungkol sa harassment"
+      },
+      "summary": {
+        "en": "Who receives complaints, what the CODI must do, and what your school must do even without a complaint.",
+        "fil": "Sino ang tumatanggap ng reklamo, ano ang dapat gawin ng CODI, at ano ang dapat gawin ng paaralan kahit walang reklamo."
+      },
+      "reading": {
+        "paragraphs": [
+          {
+            "en": "Republic Act No. 11313, the Safe Spaces Act, says every school, public or private, must name an officer-in-charge to receive harassment complaints and must publish grievance procedures so students and faculty can file.",
+            "fil": "Ayon sa Republic Act No. 11313 o Safe Spaces Act, dapat may officer-in-charge ang bawat paaralan, pampubliko man o pribado, na tatanggap ng reklamo ng harassment, at dapat may nakalathalang grievance procedure para makapag-file ang mga estudyante at guro."
+          },
+          {
+            "en": "The school head must post a copy of the Act where people can see it, run prevention measures like information campaigns, and share a code of conduct that bans gender-based sexual harassment and explains the complaint process.",
+            "fil": "Dapat ipaskil ng school head ang kopya ng batas sa lugar na kita ng lahat, magsagawa ng mga hakbang para maiwasan ang harassment tulad ng information campaign, at magbahagi ng code of conduct na nagbabawal sa gender-based sexual harassment at nagpapaliwanag ng proseso ng reklamo."
+          },
+          {
+            "en": "The school head must also create a Committee on Decorum and Investigation (CODI). It must decide complaints within ten days or less, follow due process, protect the person who complained from retaliation, and keep things confidential as far as possible.",
+            "fil": "Dapat ding bumuo ang school head ng Committee on Decorum and Investigation (CODI). Dapat itong magdesisyon sa reklamo sa loob ng sampung araw o mas maikli, sundin ang due process, protektahan ang nagreklamo laban sa paghihiganti, at panatilihing kumpidensyal ang usapin hangga't maaari."
+          },
+          {
+            "en": "A school does not wait for a formal complaint. If it knows or reasonably should know about harassment, it should promptly investigate and take steps to resolve it.",
+            "fil": "Hindi naghihintay ang paaralan ng pormal na reklamo. Kung alam o makatwirang dapat nitong malaman ang harassment, dapat agad itong magsiyasat at gumawa ng hakbang para malutas ito."
+          }
+        ],
+        "passageIds": [
+          "ss-s21-officer",
+          "ss-s21-grievance",
+          "ss-s22-a",
+          "ss-s22-b",
+          "ss-s22-d",
+          "ss-s22-d1",
+          "ss-s22-d2",
+          "ss-s22-c",
+          "ss-s22-c5",
+          "ss-s22-c6",
+          "ss-s22-c7",
+          "ss-s22-c8",
+          "ss-s21-without-complaint"
+        ],
+        "tip": {
+          "en": "Find out who your school's officer-in-charge is before you ever need them.",
+          "fil": "Alamin kung sino ang officer-in-charge ng paaralan mo bago mo pa sila kailanganin."
+        }
+      },
+      "questionIds": [
+        "q-ss-officer-hallway",
+        "q-ss-no-complaint-teacher",
+        "q-ss-codi-deadline",
+        "q-ss-head-duties-multi"
+      ],
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-ss-officer-hallway",
+      "lessonId": "ss-school-duties",
+      "kind": "single",
+      "title": {
+        "en": "Where can Ana go?",
+        "fil": "Saan pupunta si Ana?"
+      },
+      "situation": {
+        "en": "A classmate keeps making sexist remarks about Ana in the hallway. Ana wants to complain but doesn't know where.",
+        "fil": "Paulit-ulit na nagsasalita ng sexist na komento ang isang kaklase tungkol kay Ana sa hallway. Gusto ni Ana na magreklamo pero hindi niya alam kung saan."
+      },
+      "prompt": {
+        "en": "Under the Safe Spaces Act, who at the school must receive Ana's complaint?",
+        "fil": "Sa ilalim ng Safe Spaces Act, sino sa paaralan ang dapat tumanggap ng reklamo ni Ana?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Only her class adviser, if the adviser agrees to listen.",
+            "fil": "Ang class adviser lang niya, kung papayag itong makinig."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act doesn't leave it to one adviser's choice. Every school must designate an officer-in-charge to receive complaints."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The officer-in-charge the school has designated to receive complaints.",
+            "fil": "Ang officer-in-charge na itinalaga ng paaralan para tumanggap ng reklamo."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 21 says all schools shall designate an officer-in-charge to receive complaints regarding violations of the Act."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No one at school. She has to go to the police first.",
+            "fil": "Walang tao sa paaralan. Kailangan muna niyang pumunta sa pulis."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act requires the school itself to have an officer-in-charge to receive complaints."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Every school, public or private, must name an officer-in-charge to receive complaints under the Safe Spaces Act, and must publish its grievance procedures."
+        },
+        "college": {
+          "en": "Sec. 21 requires all schools, whether public or private, to designate an officer-in-charge to receive complaints and to adopt and publish grievance procedures for students and faculty."
+        }
+      },
+      "steps": [
+        {
+          "en": "Note where it happened: at school."
+        },
+        {
+          "en": "Check Sec. 21 for who receives complaints."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ss-s21-officer",
+          "note": {
+            "en": "Every school must designate an officer-in-charge to receive complaints."
+          }
+        },
+        {
+          "passageId": "ss-s21-grievance",
+          "note": {
+            "en": "Every school must publish grievance procedures."
+          }
+        }
+      ],
+      "actionIds": [
+        "ss-find-officer"
+      ],
+      "variantGroup": "ss-officer",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-ss-officer-private",
+      "lessonId": "ss-school-duties",
+      "kind": "single",
+      "title": {
+        "en": "Does a private school count?",
+        "fil": "Kasama ba ang pribadong paaralan?"
+      },
+      "situation": {
+        "en": "Ben studies at a small private college. A friend tells him only public schools have to take harassment complaints.",
+        "fil": "Nag-aaral si Ben sa isang maliit na pribadong kolehiyo. Sinabi ng kaibigan niya na pampublikong paaralan lang ang kailangang tumanggap ng reklamo ng harassment."
+      },
+      "prompt": {
+        "en": "Does Ben's private college need an officer-in-charge to receive complaints?",
+        "fil": "Kailangan ba ng pribadong kolehiyo ni Ben ng officer-in-charge na tatanggap ng reklamo?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No, the rule is only for public schools.",
+            "fil": "Hindi, para lang sa pampublikong paaralan ang patakaran."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 21 covers all schools, whether public or private."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes. All schools, public or private, must designate one.",
+            "fil": "Oo. Dapat magtalaga nito ang lahat ng paaralan, pampubliko man o pribado."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 21 begins: all schools, whether public or private, shall designate an officer-in-charge to receive complaints."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only if the college has more than 1,000 students.",
+            "fil": "Kung may higit sa 1,000 estudyante lang ang kolehiyo."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 21 sets no size limit. It applies to all schools."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "Every school, public or private, must name an officer-in-charge to receive complaints under the Safe Spaces Act, and must publish its grievance procedures."
+        },
+        "college": {
+          "en": "Sec. 21 requires all schools, whether public or private, to designate an officer-in-charge to receive complaints and to adopt and publish grievance procedures for students and faculty."
+        }
+      },
+      "steps": [
+        {
+          "en": "Note the kind of school: private."
+        },
+        {
+          "en": "Check whom Sec. 21 covers."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ss-s21-officer",
+          "note": {
+            "en": "Applies to all schools, whether public or private."
+          }
+        }
+      ],
+      "actionIds": [
+        "ss-find-officer"
+      ],
+      "variantGroup": "ss-officer",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-ss-no-complaint-teacher",
+      "lessonId": "ss-school-duties",
+      "kind": "single",
+      "title": {
+        "en": "No complaint filed",
+        "fil": "Walang reklamong na-file"
+      },
+      "situation": {
+        "en": "A teacher sees a student being harassed by classmates after class and tells the school office. The student doesn't want to file a complaint.",
+        "fil": "Nakita ng isang guro na hina-harass ng mga kaklase ang isang estudyante pagkatapos ng klase at sinabi niya ito sa opisina ng paaralan. Ayaw mag-file ng reklamo ng estudyante."
+      },
+      "prompt": {
+        "en": "What should the school do?",
+        "fil": "Ano ang dapat gawin ng paaralan?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Nothing, because no complaint was filed.",
+            "fil": "Wala, dahil walang reklamong na-file."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 21 says the school should still act when school authorities know or reasonably know about a possible act."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Promptly investigate and take appropriate steps to resolve the situation.",
+            "fil": "Agad na magsiyasat at gumawa ng angkop na hakbang para malutas ang sitwasyon."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 21: even if an individual does not want to file a complaint, the school should promptly investigate and take appropriate steps to resolve the situation."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wait until the end of the semester to see if it happens again.",
+            "fil": "Maghintay hanggang matapos ang semestre para makita kung mauulit ito."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "The Act says the school should investigate promptly, not wait."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "The school does not need a formal complaint. Once school authorities know or reasonably know about a possible act, the school should promptly investigate and take steps to resolve it."
+        },
+        "college": {
+          "en": "Sec. 21 says that even if an individual does not want to file a complaint, the school should promptly investigate when school authorities have knowledge or reasonably know about a possible or impending act, and take appropriate steps to resolve the situation."
+        }
+      },
+      "steps": [
+        {
+          "en": "Note that the school office knows."
+        },
+        {
+          "en": "Check Sec. 21 for what the school should do without a complaint."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ss-s21-without-complaint",
+          "note": {
+            "en": "The school should promptly investigate even without a complaint."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "ss-no-complaint",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-ss-no-complaint-group-chat",
+      "lessonId": "ss-school-duties",
+      "kind": "single",
+      "title": {
+        "en": "Screenshots from a group chat",
+        "fil": "Mga screenshot mula sa group chat"
+      },
+      "situation": {
+        "en": "Screenshots of sexist comments about a student in a class group chat reach the guidance office. No one has filed anything.",
+        "fil": "Nakarating sa guidance office ang mga screenshot ng sexist na komento tungkol sa isang estudyante sa group chat ng klase. Wala pang nag-file ng kahit ano."
+      },
+      "prompt": {
+        "en": "Does the school have to wait for a formal complaint?",
+        "fil": "Kailangan bang maghintay ng paaralan ng pormal na reklamo?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, it can only act after a complaint.",
+            "fil": "Oo, makakakilos lang ito pagkatapos ng reklamo."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 21 says the school should act once it knows or reasonably knows, even without a complaint."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No. Once the school knows or reasonably knows, it should promptly investigate.",
+            "fil": "Hindi. Kapag alam o makatwirang alam na ng paaralan, dapat agad itong magsiyasat."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 21: the school should promptly investigate when school authorities have knowledge or reasonably know, even if no one files."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "No, but all it can do is forward it to the police.",
+            "fil": "Hindi, pero ang tanging magagawa nito ay ipasa ito sa pulis."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 21 asks the school itself to investigate and take steps to resolve it."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "The school does not need a formal complaint. Once school authorities know or reasonably know about a possible act, the school should promptly investigate and take steps to resolve it."
+        },
+        "college": {
+          "en": "Sec. 21 says that even if an individual does not want to file a complaint, the school should promptly investigate when school authorities have knowledge or reasonably know about a possible or impending act, and take appropriate steps to resolve the situation."
+        }
+      },
+      "steps": [
+        {
+          "en": "Note that the guidance office already knows."
+        },
+        {
+          "en": "Check Sec. 21 for what the school should do without a complaint."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ss-s21-without-complaint",
+          "note": {
+            "en": "The school should promptly investigate even without a complaint."
+          }
+        },
+        {
+          "passageId": "ss-s21-codi",
+          "note": {
+            "en": "The CODI also addresses online sexual harassment."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "ss-no-complaint",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-ss-codi-deadline",
+      "lessonId": "ss-school-duties",
+      "kind": "single",
+      "title": {
+        "en": "How long can the CODI take?",
+        "fil": "Gaano katagal ang CODI?"
+      },
+      "situation": {
+        "en": "Carla filed a complaint with her school's CODI on a Monday.",
+        "fil": "Nag-file si Carla ng reklamo sa CODI ng paaralan niya noong Lunes."
+      },
+      "prompt": {
+        "en": "Under the Safe Spaces Act, within how long must the CODI investigate and decide?",
+        "fil": "Sa ilalim ng Safe Spaces Act, sa loob ng gaano katagal dapat mag-imbestiga at magdesisyon ang CODI?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Within ten (10) days or less after receiving it.",
+            "fil": "Sa loob ng sampung (10) araw o mas maikli mula nang matanggap ito."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22(c)(5): investigate and decide on complaints within ten (10) days or less upon receipt."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Within one school year.",
+            "fil": "Sa loob ng isang taon ng pasukan."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 22(c)(5) sets ten days or less, not a school year."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "There is no time limit.",
+            "fil": "Walang takdang panahon."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 22(c)(5) sets a limit of ten days or less."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "The CODI must investigate and decide on a complaint within ten days or less after receiving it."
+        },
+        "college": {
+          "en": "Sec. 22(c)(5) requires the CODI to investigate and decide on complaints within ten (10) days or less upon receipt."
+        }
+      },
+      "steps": [
+        {
+          "en": "Find the CODI's duties in Sec. 22(c)."
+        },
+        {
+          "en": "Read item (5) for the time limit."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ss-s22-c5",
+          "note": {
+            "en": "The CODI must investigate and decide within ten days or less."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "ss-codi-deadline",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-ss-codi-deadline-exams",
+      "lessonId": "ss-school-duties",
+      "kind": "single",
+      "title": {
+        "en": "After exam week?",
+        "fil": "Pagkatapos ng exam week?"
+      },
+      "situation": {
+        "en": "Elle's school CODI received her complaint and says it will decide after exam week, about three weeks away.",
+        "fil": "Natanggap ng CODI ng paaralan ang reklamo ni Elle at sinabing magdedesisyon ito pagkatapos ng exam week, mga tatlong linggo pa."
+      },
+      "prompt": {
+        "en": "Is that within what the Safe Spaces Act requires?",
+        "fil": "Pasok ba iyon sa hinihingi ng Safe Spaces Act?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, any time this semester is fine.",
+            "fil": "Oo, ayos lang kahit kailan ngayong semestre."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 22(c)(5) sets ten days or less."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No. The CODI must decide within ten (10) days or less after receiving it.",
+            "fil": "Hindi. Dapat magdesisyon ang CODI sa loob ng sampung (10) araw o mas maikli mula nang matanggap ito."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22(c)(5): investigate and decide on complaints within ten (10) days or less upon receipt. Three weeks is longer."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, if the school head agrees.",
+            "fil": "Oo, kung papayag ang school head."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 22(c)(5) sets ten days or less."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "The CODI must investigate and decide on a complaint within ten days or less after receiving it."
+        },
+        "college": {
+          "en": "Sec. 22(c)(5) requires the CODI to investigate and decide on complaints within ten (10) days or less upon receipt."
+        }
+      },
+      "steps": [
+        {
+          "en": "Compare three weeks with the limit in Sec. 22(c)(5)."
+        },
+        {
+          "en": "Ten days is less than three weeks."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ss-s22-c5",
+          "note": {
+            "en": "The CODI must investigate and decide within ten days or less."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "ss-codi-deadline",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-ss-head-duties-multi",
+      "lessonId": "ss-school-duties",
+      "kind": "multi",
+      "title": {
+        "en": "What the school head must do",
+        "fil": "Ang dapat gawin ng school head"
+      },
+      "situation": {
+        "en": "Faye is in the student council and wants to check whether her school is following the Safe Spaces Act.",
+        "fil": "Kasapi si Faye ng student council at gusto niyang tingnan kung sinusunod ng paaralan nila ang Safe Spaces Act."
+      },
+      "prompt": {
+        "en": "Tap every duty the Act gives the school head.",
+        "fil": "Piliin ang lahat ng tungkuling ibinibigay ng batas sa school head."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Post a copy of the Act where people can see it.",
+            "fil": "Ipaskil ang kopya ng batas sa lugar na kita ng lahat."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22(a): disseminate or post a copy of the Act in a conspicuous place."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Create a CODI to investigate complaints.",
+            "fil": "Bumuo ng CODI na mag-iimbestiga sa mga reklamo."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22(c): create an independent internal mechanism or a CODI."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Share a code of conduct that bans gender-based sexual harassment.",
+            "fil": "Magbahagi ng code of conduct na nagbabawal sa gender-based sexual harassment."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22(d): provide and disseminate a code of conduct that expressly reiterates the prohibition."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Make students sign a waiver before they can complain.",
+            "fil": "Papirmahin ang mga estudyante ng waiver bago sila makapagreklamo."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 22 lists no such duty. Its duties are to post the Act, prevent harassment, create a CODI and share a code of conduct."
+          }
+        },
+        {
+          "id": "e",
+          "text": {
+            "en": "Run information campaigns to prevent harassment.",
+            "fil": "Magsagawa ng information campaign para maiwasan ang harassment."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22(b): provide prevention measures, like information campaigns."
+          }
+        },
+        {
+          "id": "f",
+          "text": {
+            "en": "Decide every complaint personally.",
+            "fil": "Personal na desisyunan ang bawat reklamo."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Complaints go to the CODI, which the school head must create under Sec. 22(c)."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "The school head must post the Act, run prevention measures like information campaigns, create a CODI, and share a code of conduct that bans gender-based sexual harassment."
+        },
+        "college": {
+          "en": "Sec. 22 lists the school head's duties: (a) disseminate or post a copy of the Act, (b) provide prevention measures such as information campaigns, (c) create an independent internal mechanism or CODI, and (d) provide and disseminate a code of conduct or school policy."
+        }
+      },
+      "steps": [
+        {
+          "en": "Go through Sec. 22(a) to (d)."
+        },
+        {
+          "en": "Tap only what the Act lists."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ss-s22-a",
+          "note": {
+            "en": "Post or disseminate the Act."
+          }
+        },
+        {
+          "passageId": "ss-s22-b",
+          "note": {
+            "en": "Prevention measures, like information campaigns."
+          }
+        },
+        {
+          "passageId": "ss-s22-c",
+          "note": {
+            "en": "Create a CODI."
+          }
+        },
+        {
+          "passageId": "ss-s22-d",
+          "note": {
+            "en": "Provide and disseminate a code of conduct."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "ss-head-duties",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    },
+    {
+      "id": "q-ss-head-duties-post",
+      "lessonId": "ss-school-duties",
+      "kind": "single",
+      "title": {
+        "en": "Where's the copy of the Act?",
+        "fil": "Nasaan ang kopya ng batas?"
+      },
+      "situation": {
+        "en": "Gab notices that no copy of the Safe Spaces Act is posted anywhere in his school.",
+        "fil": "Napansin ni Gab na walang nakapaskil na kopya ng Safe Spaces Act kahit saan sa paaralan nila."
+      },
+      "prompt": {
+        "en": "Which duty under the Act does this relate to?",
+        "fil": "Aling tungkulin sa ilalim ng batas ang may kinalaman dito?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The school head's duty to disseminate or post a copy of the Act in a conspicuous place.",
+            "fil": "Ang tungkulin ng school head na ipamahagi o ipaskil ang kopya ng batas sa lugar na kita ng lahat."
+          },
+          "correct": true,
+          "rationale": {
+            "en": "Sec. 22(a) lists this as a duty of school heads."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The students' duty to buy their own copy.",
+            "fil": "Ang tungkulin ng mga estudyante na bumili ng sariling kopya."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 22 gives this duty to school heads, not students."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "None. Posting the Act is optional.",
+            "fil": "Wala. Opsyonal ang pagpaskil ng batas."
+          },
+          "correct": false,
+          "rationale": {
+            "en": "Sec. 22(a) lists it as a duty of school heads."
+          }
+        }
+      ],
+      "explanation": {
+        "high_school": {
+          "en": "The school head must post the Act, run prevention measures like information campaigns, create a CODI, and share a code of conduct that bans gender-based sexual harassment."
+        },
+        "college": {
+          "en": "Sec. 22 lists the school head's duties: (a) disseminate or post a copy of the Act, (b) provide prevention measures such as information campaigns, (c) create an independent internal mechanism or CODI, and (d) provide and disseminate a code of conduct or school policy."
+        }
+      },
+      "steps": [
+        {
+          "en": "Find the school head's duties in Sec. 22."
+        },
+        {
+          "en": "Read item (a)."
+        }
+      ],
+      "legalBasis": [
+        {
+          "passageId": "ss-s22-a",
+          "note": {
+            "en": "School heads must disseminate or post a copy of the Act."
+          }
+        }
+      ],
+      "actionIds": [],
+      "variantGroup": "ss-head-duties",
+      "review": {
+        "status": "draft",
+        "draftedBy": "ai",
+        "sourceCheckedBy": null,
+        "sourceCheckedAt": null,
+        "legalReviewedBy": null,
+        "legalReviewedAt": null
+      }
+    }
+  ]
+}
