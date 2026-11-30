@@ -6,6 +6,8 @@ LawLo is an education-focused app for Filipino high school and college students 
 
 Required onboarding uses education level, civic familiarity and language preference to personalize the starting experience. Account signup is not required.
 
+**Proposed for the finals:** civic literacy stays free, and schools pay for a campus kit that teaches students the rules that cover them, starting with the Safe Spaces Act (RA 11313) in the Rights at school topic. The price and the school side are untested. See the finals plan (`docs/FINALS_PLAN.md`, PR #18).
+
 **Current stage: MVP under construction. Qualification is not yet confirmed.** See [current status](docs/CURRENT_STATE.md) for exactly what works today.
 
 | File | Purpose |
@@ -30,7 +32,7 @@ npm run dev                  # http://localhost:3000
 
 LawLo needs one key, and it is free: a Groq API key from <https://console.groq.com/keys> (no card). It powers Ask and the microphone. Read aloud uses the phone's own voice. The app also runs without the key: lessons and scoring work, Ask says it is unavailable, and the microphone is hidden. `.env.example` lists every setting. Keys go in `.env.local` locally and in the host's environment variables when deployed. Never commit them.
 
-There is no real lesson content yet. To try every screen before it exists, run with the made-up sample lesson, which the app labels as not a real law:
+Three sourced modules exist as unchecked drafts (student fare, police questioning, harassment complaints at school). A local `npm run dev` serves them with their "AI-drafted" label. To also see the made-up sample lesson, which the app labels as not a real law:
 
 ```bash
 LAWLO_SAMPLE_CONTENT=1 npm run dev
@@ -44,6 +46,7 @@ LAWLO_SAMPLE_CONTENT=1 npm run dev
 | `npm run lint` | Lint |
 | `npm run content:check` | Validate the content bundle |
 | `npm run build` | Validate content, then build for production |
+| `npm run eval:routing` | Run the fixed routing question set against the live model (needs a key; uses free quota) |
 
 ## Honest limits
 
