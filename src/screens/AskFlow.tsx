@@ -226,6 +226,8 @@ export function AskFlow() {
   };
 
   const languageName = t(`lang.${prefs.language}`);
+  // A new key per step remounts the screen body, so each step plays its entrance.
+  const view = stage.at === "reply" ? `reply-${reply?.kind ?? ""}-${draft.clarifications.length}` : stage.at === "disclose" ? "home" : stage.at;
 
   /* ---------- home ---------- */
   if (stage.at === "home" || stage.at === "disclose") {
@@ -235,7 +237,7 @@ export function AskFlow() {
     const blocked = !online || aiOff;
     return (
       <>
-        <div className="in">
+        <div key={view} className="in">
           <div className="row">
             <Face />
             <div className="grow">
@@ -272,7 +274,7 @@ export function AskFlow() {
                   <span>{t("ask.off")}</span>
                 </div>
               )}
-              <div style={{ display: "grid", placeItems: "center", padding: "28px 0 22px" }}>
+              <div className="orb-wrap">
                 {blocked ? (
                   <span className="orb off">
                     <Icon name="micoff" />
@@ -383,7 +385,7 @@ export function AskFlow() {
   if (stage.at === "recording") {
     const seconds = recorder.seconds ?? 0;
     return (
-      <div className="in center" style={{ justifyContent: "center", gap: 18 }}>
+      <div key={view} className="in center" style={{ justifyContent: "center", gap: 18 }}>
         <Focus />
         <span className="tag bad" style={{ fontSize: 13 }} role="status">
           ● {t("rec.tag")} · {languageName}
@@ -416,7 +418,7 @@ export function AskFlow() {
 
   if (stage.at === "transcribing") {
     return (
-      <div className="in center" style={{ justifyContent: "center", gap: 14 }}>
+      <div key={view} className="in center" style={{ justifyContent: "center", gap: 14 }}>
         <Focus />
         <Lolo width={170} />
         <div className="row" role="status">
@@ -440,7 +442,7 @@ export function AskFlow() {
 
   if (stage.at === "review") {
     return (
-      <div className="in">
+      <div key={view} className="in">
         <Focus />
         <BackButton onClick={() => leaveDraft()} />
         <h1>{t("review.title")}</h1>
@@ -488,7 +490,7 @@ export function AskFlow() {
   /* ---------- typing ---------- */
   if (stage.at === "typing") {
     return (
-      <div className="in">
+      <div key={view} className="in">
         <Focus />
         <BackButton onClick={() => leaveDraft()} />
         <h1>{t("type.title")}</h1>
@@ -531,7 +533,7 @@ export function AskFlow() {
   /* ---------- waiting and failures ---------- */
   if (stage.at === "checking") {
     return (
-      <div className="in">
+      <div key={view} className="in">
         <Focus />
         <BackButton onClick={cancelRequest} />
         <Said text={draft.question} voice={draft.fromVoice} />
@@ -577,7 +579,7 @@ export function AskFlow() {
     const known = reply.options.filter((o) => o.value !== "unknown");
     const unknown = reply.options.find((o) => o.value === "unknown");
     return (
-      <div className="in">
+      <div key={view} className="in">
         <Focus />
         <StepsHeader
           label={t("clarify.step", { n: reply.round, m: MAX_CLARIFICATIONS })}
@@ -630,7 +632,7 @@ export function AskFlow() {
   if (reply.kind === "insufficient") {
     return (
       <>
-        <div className="in" style={{ gap: 10 }}>
+        <div key={view} className="in" style={{ gap: 10 }}>
           <Focus />
           <div className="row">
             <BackButton onClick={() => setConfirmNew(true)} />
@@ -689,7 +691,7 @@ export function AskFlow() {
 
   if (reply.kind === "out_of_scope") {
     return (
-      <div className="in">
+      <div key={view} className="in">
         <Focus />
         <BackButton onClick={startOver} />
         <Said text={draft.question} voice={draft.fromVoice} />
@@ -738,7 +740,7 @@ export function AskFlow() {
 
   // safety
   return (
-    <div className="in">
+    <div key={view} className="in">
       <Focus />
       <BackButton onClick={startOver} />
       <Said text={draft.question} voice={draft.fromVoice} />
@@ -1024,7 +1026,7 @@ function AnswerBoard(props: { reply: Reply<"answer">; draft: Draft; onNew: () =>
           </p>
           <Lolo width={92} style={{ position: "absolute", right: -6, bottom: -30 }} />
         </div>
-        <div className="tiles">
+        <div className="tiles board">
           {tiles.map((tile) => {
             const highlighted = sheet === tile.key || (readingLabel !== undefined && readingLabel === tile.title);
             const inner = (

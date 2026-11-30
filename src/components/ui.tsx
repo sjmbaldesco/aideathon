@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { TrustLabel } from "@/lib/content/release";
 import type { Reading, ReadAloudProblem } from "@/lib/ui/speech";
 import { useApp } from "./AppProvider";
@@ -139,28 +139,46 @@ export function ToggleRow(props: { title: string; detail?: string; on: boolean; 
   );
 }
 
+/** Lets the close button in a sheet's head play the closing animation. */
+const SheetClose = createContext<(() => void) | null>(null);
+
+/** How long the sheet takes to drop away; matches --t-exit in globals.css. */
+const SHEET_EXIT_MS = 180;
+
 export function Sheet({ label, onClose, children }: { label: string; onClose: () => void; children: React.ReactNode }) {
+  const [closing, setClosing] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  // Plays the exit, then tells the parent. A second request while closing is ignored.
+  const close = useCallback(() => {
+    if (timer.current !== undefined) return;
+    setClosing(true);
+    timer.current = window.setTimeout(onClose, SHEET_EXIT_MS);
+  }, [onClose]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") close();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [close]);
   return (
-    <>
-      <div className="scrim" onClick={onClose} />
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={label}>
-        <div className="grab" />
-        {children}
+    <SheetClose.Provider value={close}>
+      <div className={closing ? "closing" : undefined} style={{ display: "contents" }}>
+        <div className="scrim" onClick={close} />
+        <div className="sheet" role="dialog" aria-modal="true" aria-label={label}>
+          <div className="grab" />
+          {children}
+        </div>
       </div>
-    </>
+    </SheetClose.Provider>
   );
 }
 
 /** The title row of a sheet: a coloured tag and a close button. */
 export function SheetHead(props: { tone: "warn" | "ok" | "info" | "bad"; icon: IconName; label: string; onClose: () => void }) {
   const { t } = useApp();
+  const close = useContext(SheetClose) ?? props.onClose;
   return (
     <div className="row">
       <span className={`tag ${props.tone}`} style={{ fontSize: 13 }}>
@@ -168,7 +186,7 @@ export function SheetHead(props: { tone: "warn" | "ok" | "info" | "bad"; icon: I
         {props.label}
       </span>
       <div className="grow" />
-      <button type="button" className="ib" aria-label={t("a.close")} onClick={props.onClose} autoFocus>
+      <button type="button" className="ib" aria-label={t("a.close")} onClick={close} autoFocus>
         <Icon name="x" />
       </button>
     </div>
