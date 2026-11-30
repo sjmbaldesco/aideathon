@@ -1,52 +1,54 @@
-# LawLo pitch deck — outline v2
+# LawLo pitch deck — outline v3 (campus kit)
 
-Draft for the team, Nov 12, 2026. Facts come from this repo (`CURRENT_STATE.md`, `PROJECT_BRIEF.md`, `ARCHITECTURE.md`, `design/README.md`). Nothing is claimed beyond what those files record.
+Draft for the team, Nov 30, 2026. Replaces v2 (Nov 12). Follows the proposed direction in `docs/FINALS_PLAN.md`: civic literacy stays free, schools pay for a campus kit. Facts come from this repo and the sources linked here. Nothing is claimed beyond them.
 
 **Target:** finals deck, due Dec 1, 2026 (11:59 PM). Live pitch Dec 3 = 5 min pitch + 5 min judges' Q&A.
 **Rule:** the guidelines prohibit AI-generated pitch decks and video presentations (disqualification). The team builds the final deck and records the video by hand. This file is source copy and planning only.
-`[TEAM TO FILL]` = no evidence in the repo yet. Do not invent it.
+`[TEAM TO FILL]` = no evidence in the repo yet. Do not invent it. Fill it with what was actually gathered, even if small.
 
 ---
 
 ## 1. Strategy
 
-**One-sentence pitch:** LawLo teaches Filipino students to *use* their rights, not just recite them: practice on real situations, and sourced answers by voice, where AI explains but never decides.
+**One-sentence pitch:** LawLo helps Filipino students *use* the rules that protect them, free for civic rights and paid by schools for campus rules, with AI that explains reviewed content but never decides.
 
 **Three things judges should remember**
-1. The gap is *applying* a right, not knowing it exists (85% knew a right, 35% reported being involved).
-2. AI is fenced in: it routes questions and rewords reviewed text. Prepared keys score, exact statute text is the source.
-3. It's built and demonstrable now, and honest about what is still unchecked.
+1. Two sides of one gap: students can't apply a rule they've heard of, and schools can't show that posting a rule made anyone understand it.
+2. AI is fenced in: it routes questions and rewords reviewed text. Prepared keys score; exact law text is the source.
+3. Someone pays: schools buy a campus kit, starting with the Safe Spaces Act, and students keep the civic app free.
 
-**Story thread:** one question runs through the whole deck: **"Does a student fare apply on Saturday?"** It opens the pitch, is the live demo, and shows the guardrails. It is a real, relatable commuting situation, and RA 11314 is already a sourced module in the app.
+**Story thread:** two questions, one per tier.
+- Free: **"Does a student fare apply on Saturday?"** (RA 11314; the live Ask demo).
+- Campus kit: **"Who handles a harassment complaint at my school?"** (RA 11313; the Learn demo and the business case).
 
-**Differentiator in one line:** a generic chatbot guesses; LawLo answers only from reviewed sources and says "not enough to say" when it can't.
+**Differentiator in one line:** a generic chatbot or handbook bot answers anything; LawLo answers only from prepared rules with the exact law text, asks before it answers, and checks understanding with scored practice.
 
 **Criteria map (final judging)**
 
 | Criterion | Pts | Slides | Time |
 |---|---|---|---|
-| Problem and Impact | 20 | 2, 7 | 0:55 |
-| AI Innovation and MVP | 25 | 3, 4, 5, 6 | 3:05 |
-| Market Validation | 20 | 8 | 0:25 |
-| Business Model | 20 | 9 | 0:25 |
-| Pitch Delivery | 15 | whole | hook, story thread, rehearsed demo with backup |
+| Problem and Impact | 20 | 2, 7 | 0:50 |
+| AI Innovation and MVP | 25 | 3, 4, 5, 6 | 2:50 |
+| Market Validation | 20 | 8 | 0:30 |
+| Business Model | 20 | 9 | 0:30 |
+| Pitch Delivery | 15 | whole | hook, two-tier story, rehearsed demo with backup |
 
-Market and Business carry 40 points but get 50 seconds, so the content has to be dense and real. These are the two gaps to close (see Section 5).
-
-## 2. Timing plan (300 s, 10 main slides, 10 s spare)
+## 2. Timing plan (300 s, 10 main slides)
 
 | # | Slide | Time | Running |
 |---|---|---|---|
-| 1 | Title + hook | 0:20 | 0:20 |
-| 2 | Problem and who it's for | 0:35 | 0:55 |
-| 3 | Solution | 0:20 | 1:15 |
-| 4 | **Live demo** | 1:30 | 2:45 |
-| 5 | AI integration and guardrails | 0:35 | 3:20 |
-| 6 | Trust and MVP status | 0:20 | 3:40 |
-| 7 | Impact | 0:20 | 4:00 |
-| 8 | Market validation | 0:25 | 4:25 |
-| 9 | Business model | 0:25 | 4:50 |
-| 10 | Roadmap, ask, close | 0:20 | 5:10 → trim 10 s from any slide |
+| 1 | Title + hook | 0:15 | 0:15 |
+| 2 | Problem: students and schools | 0:35 | 0:50 |
+| 3 | Solution: free app + campus kit | 0:20 | 1:10 |
+| 4 | **Live demo** | 1:30 | 2:40 |
+| 5 | AI integration and guardrails | 0:30 | 3:10 |
+| 6 | Trust, MVP status, test numbers | 0:15 | 3:25 |
+| 7 | Impact | 0:15 | 3:40 |
+| 8 | Market validation | 0:30 | 4:10 |
+| 9 | Business model | 0:30 | 4:40 |
+| 10 | Roadmap, ask, close | 0:15 | 4:55 |
+
+5 s spare. If a run goes over, cut slide 7 to one line.
 
 ---
 
@@ -55,77 +57,86 @@ Market and Business carry 40 points but get 50 seconds, so the content has to be
 Format per slide: **headline** (a full-sentence claim), on-slide content (keep minimal), visual, spoken line.
 
 ### 1. Title + hook
-- **On slide:** LawLo (said "Lolo") · *Know your rights. Learn by doing.* · Team · AIdeathon, Dec 3, 2026.
-- **Visual:** Lolo mascot large; the question "Does a student fare apply on Saturday?" set in big type.
-- **Say:** "Quick show of hands: who rides a jeep or bus with a student ID? Does your discount work on a Saturday? Most of us aren't sure. That doubt is the problem we built LawLo for."
+- **On slide:** LawLo (said "Lolo") · *Know your rights. Learn by doing.* · Team Cloud9 · AIdeathon, Dec 3, 2026.
+- **Visual:** Lolo joy pose; two questions in big type: "Student fare on Saturday?" and "Who handles a harassment complaint at school?"
+- **Say:** "Does your student discount work on a Saturday? And if someone harassed you at school, do you know who you'd go to? Most of us aren't sure of either. That's the problem."
 
-### 2. Problem and who it's for
-- **Headline:** Students know a right exists. They can't use it when it matters.
-- **On slide:** big numbers **85%** knew their right to express views · **35%** reported being invited and actively involved. Source line: UNICEF Philippines U-Report, 2025, 4,000+ respondents aged 13–30.
-- **Users strip:** high school and college students (primary) · teachers, families, youth facilitators (supporting).
-- **Footnote (keep):** voluntary poll, youth-participation context, not a national legal-literacy rate. The application gap is our hypothesis to validate with students.
-- **Say:** "Knowing a right exists is not the same as spotting the facts that matter, applying the rule, and knowing where to get reliable help. That's the gap, and it's widest in everyday moments: a fare, a checkpoint, a question from a police officer."
+### 2. Problem: students and schools
+- **Headline:** Students know rules exist. They can't use them, and schools can't show they were understood.
+- **Left, students:** **85%** knew their right to express views · **35%** reported being invited and actively involved. Source: UNICEF Philippines U-Report, 2025, 4,000+ respondents aged 13–30. Footnote: voluntary youth-participation poll, not a national legal-literacy rate.
+- **Right, schools:** the Safe Spaces Act (RA 11313) Sec. 22 makes school heads post the Act, run prevention measures, create a CODI and share a code of conduct; Sec. 23 sets fines for not doing it. Posting a copy doesn't show anyone understood it.
+- **Evidence strip:** `[TEAM TO FILL]` one real quote from a student and one from staff (from #12, #13).
+- **Say:** "Knowing a rule exists isn't the same as knowing what to do. Students feel it at the jeep stop and in the hallway. Schools feel it too: the law says they must share these rules, but a poster on a wall doesn't tell them anyone understood."
 
-### 3. Solution
-- **Headline:** LawLo gives students two ways in: practise it, or ask it.
-- **On slide:** two cards. **Learn:** readings, real situations, instant feedback. **Ask:** speak or type, get a sourced answer.
-- **Chips:** free · no accounts · English / Filipino / Taglish · 3 text sizes.
+### 3. Solution: free app + campus kit
+- **Headline:** One app, two tiers: free civic literacy for every student, a campus kit for schools.
+- **On slide:** two cards.
+  - **Free:** Ask (speak or type, sourced answer) and Learn (situations, instant scoring) on everyday rights: student fare, talking with the police.
+  - **Campus kit:** the rules that cover your students, starting with the Safe Spaces Act at school: who receives complaints, what the CODI must do, practice with scored situations. School handbook rules come next.
+- **Chips:** no accounts · English / Filipino / Taglish · voice in, read aloud · 3 text sizes.
 - **Disclaimer chip:** legal information, not legal advice. Lolo is an AI guide, not a lawyer.
-- **Say:** "LawLo is a free app, no sign-up. Learn builds the skill. Ask helps in the moment. Both run on the same reviewed sources."
+- **Say:** "Students use LawLo free. Schools pay for a kit with their own rules in it. Both run on the same engine and the same reviewed-source rules."
 
 ### 4. Live demo (90 s)
-- **Headline:** Watch one question go from voice to sourced answer.
+- **Headline:** From a voice question to a sourced answer, then to practice a school can use.
 - **Script (phone mirrored):**
-  1. Tap mic. Say: "Pwede ba ang student discount kapag Saturday?" Show the **editable transcript** before sending (0:20).
-  2. One clarifying question: public bus or contracted shuttle? Tap an answer (0:15).
-  3. Answer board: verdict stamp **OO**, then tap **Legal basis** to show the exact statute text, check date and review label (0:25).
-  4. Switch to **Learn**: answer a practice question wrong, show instant score from the key, then the AI explanation labelled "Explained by AI from our reviewed answer key" (0:30).
-- **Fallback (must have):** a pre-recorded screen capture of the same flow, ready to play. Groq's free tier returns a 429 wait screen when rate-limited, and Wi-Fi at venues fails. A screen recording of your own app is allowed.
-- **Say:** narrate what the guardrails do, not what the screen shows: "Notice it asks me before assuming. Notice the law text is quoted, not paraphrased."
+  1. **Ask, free tier (40 s).** Tap mic. Say: "Pwede ba ang student discount kapag Saturday?" Show the editable transcript. One clarifying question (public bus or contracted shuttle?). Answer board: verdict, then tap **Legal basis** to show the exact text and its review label.
+  2. **Learn, campus kit (40 s).** Open **Rights at school** → "What your school must do about harassment". Practice "Where can Ana go?": answer wrong on purpose, show the score from the key, the explanation reworded by AI from the team's text, then the retry.
+  3. **Practice done (10 s).** "This is what a school buys."
+- **Fallback (must have):** a screen recording of the same flow, ready offline. Groq's free tier can return the wait screen, and venue Wi-Fi fails. A recording of your own app is allowed.
+- **Do not** demo a harassment *scenario* in Ask: the router may send it to the safety referral by design (#9). If time allows, show that as a feature: "it hands serious situations to people, not to the app."
+- **Say:** narrate what the guardrails do: "It asks before it assumes. The law text is quoted, not paraphrased. The score comes from our answer key, not the AI."
 
 ### 5. AI integration and guardrails
 - **Headline:** The AI has two narrow jobs. Code and people do the rest.
-- **Visual:** left-to-right flow: Student question → **AI routes** (picks the prepared rule, lists stated facts) → **code matches** the reviewed branch → **AI rewords** the team's explanation → five-part answer with exact citations. Mark which boxes are AI (ube) and which are not (ink).
-- **On slide:** "AI never decides the outcome, never scores, never writes the source quote."
-- **Guardrail chips:** a fact counts only if it quotes the student's words · if the AI fails, the team's text shows ("Not AI") · no match → "not enough to say" · abuse or self-harm signals → a fixed referral, no legal answer.
-- **Stack (small):** Next.js + TypeScript on Vercel · Groq open models (route / reword) · Groq Whisper speech-to-text · phone's own voice for read aloud.
-- **Say:** "Most legal AI fails by sounding sure when it's wrong. We designed against that: the model can only pick a prepared rule and reword a reviewed explanation. The answer key and the law text come from our content, not from the model."
+- **Visual:** Student question → **AI routes** (picks a prepared rule, lists stated facts) → **code matches** the reviewed branch → **AI rewords** the team's explanation → five-part answer. AI boxes in ube, code and people in ink.
+- **On slide:** "The verdict, the law text, the next steps and the score come from reviewed content. The AI picks the rule and rewords the explanation."
+- **Guardrail chips:** a fact counts only if it quotes the student's words · if the rewording fails or runs long, the team's text shows · no match → "not enough to say" · abuse, self-harm or danger → a fixed referral, no legal answer.
+- **Stack (small):** Next.js + TypeScript on Vercel · Groq open models (route, reword) · Groq Whisper speech-to-text · phone's own voice for read aloud.
+- **Say:** "Legal AI fails by sounding sure when it's wrong. We designed against that. The model chooses among rules our team wrote and rewords our explanation. It can't change the verdict or the quote."
+- **Don't say** it "cannot hallucinate". The reworded "Why" is AI text; code checks its length and cited passages, not its truth, and the team's text is one tap away.
 
-### 6. Trust and MVP status
+### 6. Trust, MVP status, test numbers
 - **Headline:** Built, tested, and upfront about what's still being checked.
-- **Left (built):** engine, core screens (first run, Ask, Learn, Library, Settings, About) · 79 passing tests · production build passing · 2 sourced modules: student fare (RA 11314), police questioning (1987 Constitution Art. III Sec. 12, RA 7438, RA 9344 as amended by RA 10630).
-- **Right (honest status):** content is AI-drafted, labelled in the app · team source check and Philippine lawyer review pending · privacy: no accounts, no stored chats, voice or transcripts.
-- **Update before Dec 1:** `[TEAM TO FILL]` live Groq and phone test results, deployed URL or QR code.
-- **Say:** "We label every passage in the app: AI-drafted, source check pending, legal review pending. No fake 'verified' badge. Trust is the product."
+- **Built:** engine, screens (first run, Ask, Learn, Library, Settings, About) · 79 passing tests · production build passing · 3 sourced modules: student fare (RA 11314), police questioning (1987 Constitution Art. III Sec. 12, RA 7438, RA 9344 as amended by RA 10630), harassment complaints at school (RA 11313 Secs. 21, 22, 32).
+- **Test numbers:** `[TEAM TO FILL]` from `npm run eval:routing` (#11): "picked the right rule in X of N test questions; said out of scope X of N; sent danger to the safety referral X of N". Plus "Y of Z Taglish clips needed no edit". Only numbers that were run, with the date.
+- **Honest status:** content AI-drafted and labelled in the app · `[TEAM TO FILL]` source check by whom and when (#10) · lawyer review planned · no accounts, no stored chats, voice or transcripts.
+- **Live:** `[TEAM TO FILL]` deployed URL and QR (#7).
+- **Say:** "Every passage carries its review label. No fake 'verified' badge. Trust is the product."
 
 ### 7. Impact
-- **Headline:** We'll measure whether students can apply a right, not just recall it.
-- **On slide:** intended outcomes (recognize relevant facts · apply a principle to a new situation · know next steps · know when to seek help) → how we'll measure (pre/post transfer test · completion · action-step comprehension).
+- **Headline:** We measure whether students can apply a rule, not just recall it.
+- **On slide:** intended outcomes (spot the facts that matter · apply a rule to a new situation · know the next step · know when to get help) → measures (before/after practice · completion · next-step understanding).
+- **Early signal:** `[TEAM TO FILL]` from the student sessions (#12): "N students: X answered correctly before, Y after." Label it a small usability test, not proof of learning.
 - **Badges:** SDG 4 Quality Education · SDG 16 Peace, Justice and Strong Institutions.
-- **Label:** "Intended outcomes, not measured results."
-- **Say:** "We're not claiming results yet. We're claiming the right thing to measure."
 
 ### 8. Market validation
-- **Headline:** `[TEAM TO FILL]` — one sentence of evidence (e.g. "N students told us…").
-- **Reach:** public figures to verify before use, with sources on slide:
-  - DepEd senior high: about 3.6M reported for SY 2025–26 (4.17M was the pre-enrollment projection). [Philstar](https://www.philstar.com/headlines/2025/09/05/2470606/deped-bares-12-million-enrollment-drop-sy-2025-2026), [GMA](https://www.gmanetwork.com/news/topstories/nation/948689/deped-sees-27m-enrollees-for-school-year-2025-2026/story)
-  - CHED higher education: 4.79M enrolled as of Dec 31, 2023. [Malaya](https://malaya.com.ph/news/women-enrolled-in-masters-programs-outnumber-men-7-to-3-ched)
-  - Check these against DepEd and CHED's own data pages, and don't present them as a revenue market.
-- **Needed from the team:** student/teacher interviews or a short survey (n and result) · a school or LGU youth office expression of interest · results from the team's own Taglish speech-to-text clips.
-- **Fallback wording if nothing is gathered:** "School and LGU distribution is proposed and subject to partner validation."
+- **Headline:** `[TEAM TO FILL]` one sentence of real evidence, for example "N students and N school staff told us…".
+- **On slide:**
+  - Students (#12): n, the before/after result, top quote.
+  - Staff (#13): n, how they share the rules now, their reaction to the price, any written expression of interest. Report objections too.
+  - **Competitors:** handbook chatbots (an [Ateneo prototype](https://archium.ateneo.edu/asmph-pubs/229), UPOU's [LOURA](https://www.upou.edu.ph/news/upou-office-of-the-university-registrar-introduces-loura-ai-powered-registrar-assistant-chatbot/), [Sprout Concierge](https://sprout.ph/product/concierge/) for companies), generic chatbots, seminars and posting. LawLo: prepared rules with exact law text, clarifying questions, scored practice.
+  - **Reach (verify before use):** 4.79M higher-education students as of Dec 31, 2023 ([Malaya](https://malaya.com.ph/news/women-enrolled-in-masters-programs-outnumber-men-7-to-3-ched), check CHED's own data). First target: a few private colleges in Batangas `[TEAM TO FILL]`. Reach, not expected revenue.
+- **Fallback wording if nothing is gathered:** "School demand is our hypothesis; here is how we're testing it."
 
 ### 9. Business model
-- **Headline:** `[TEAM TO FILL]` — who funds it, and why it stays free for students.
-- **Fixed by the repo:** free to students, no accounts; runs on free services today (Groq free tier, phone voice, Vercel).
-- **Decide as a team:** funders (schools, LGUs, NGOs, grants?) · cost per student at scale · what replaces the free-tier limits · what stays free forever.
-- **Say:** `[TEAM TO FILL]`. Judges will push on this slide; pick one clear model and one cost number.
+- **Headline:** Students use it free. Schools pay ₱30 per student a year for the campus kit.
+- **On slide:**
+  - **Who pays / who uses:** Student Affairs, Guidance or the CODI office pays; students use it.
+  - **Price:** ₱30 per student per year, **untested** (`[TEAM TO FILL]` what staff said). Example: a 3,000-student college pays ₱90,000 a year.
+  - **Cost to serve that college:** AI about ₱11,000–15,000 a year (about ₱5 per student), hosting about ₱14,000. Content and legal review not yet priced.
+  - **Path:** free app → one-semester pilot → yearly license → more private colleges → employer edition (RA 11313 Sec. 17 gives employers matching duties).
+  - **Later revenue:** handbook setup fee, completion reports.
+  - **Stays free forever:** civic literacy for every student.
+- **Cost basis (appendix, not on the slide):** third-party listings of Groq prices (gpt-oss-120b about $0.15 in / $0.60 out per million tokens; Whisper about $0.11 per audio hour), about 30 questions per student a year, up to three routing calls per question, ₱58 per dollar. Vercel Pro about $20 a month. Check both on the providers' own pages.
+- **Say:** "Schools already have to share these rules. We sell them a way to know students understood. Students never pay."
 
-### 10. Roadmap, ask and close
-- **Headline:** Next: verify every source, then go live with real students.
-- **Timeline:** source check of every passage → lawyer review → live Groq with Zero Data Retention → deploy → pilot evaluation → topics: rights at school, online and privacy, home and community.
-- **The ask:** `[TEAM TO FILL]` (e.g. a legal reviewer, a school pilot partner, mentorship).
-- **Close:** *Know your rights. Learn by doing.* · LawLo · team · contact / QR.
-- **Say:** "Does a student fare apply on Saturday? With LawLo, students don't have to guess."
+### 10. Roadmap, ask, close
+- **Headline:** Next: a checked pilot at one school.
+- **Timeline:** team source check → lawyer review → one-semester pilot → accounts and completion records for schools → handbook rules → employer edition.
+- **The ask:** `[TEAM TO FILL]` one concrete request: a pilot school, a Philippine lawyer to review content, or mentorship on school sales.
+- **Close:** *Know your rights. Learn by doing.* · LawLo · Team Cloud9 · QR.
+- **Say:** "Student fare on Saturday, a complaint at school: with LawLo, students don't have to guess, and schools don't have to hope."
 
 ---
 
@@ -135,48 +146,52 @@ Format per slide: **headline** (a full-sentence claim), on-slide content (keep m
 |---|---|---|
 | A1 | Architecture diagram (Next.js, API routes, Groq, content bundle) | "How does it work?" |
 | A2 | Five-part answer anatomy: Short answer, Why, Legal basis, What you can do, Learn more | "What do you actually show?" |
-| A3 | Source and review labels (team check date vs lawyer review, separate) | "Is it legally verified?" |
+| A3 | Review labels (draft → source checked → legally reviewed) and release modes | "Is it legally verified?" |
 | A4 | Privacy and safety flow (no accounts, voice disclosure, safety referral) | "What about minors' data?" |
-| A5 | UNICEF poll caveats | "Is 85/35 a literacy rate?" |
-| A6 | Accessibility: 17px text, 3 sizes, 44px targets, AA contrast, reduced motion | "Who can use it?" |
+| A5 | Routing test table (`npm run eval:routing` output) | "How accurate is it?" |
+| A6 | Cost basis for the business model | "Where does ₱5 per student come from?" |
+| A7 | RA 11313 Secs. 21–23 text | "What exactly must a school do?" |
+| A8 | UNICEF poll caveats | "Is 85/35 a literacy rate?" |
 
-## 5. Gaps to close before Dec 1 (in priority order)
+## 5. Gaps to close before Dec 1 (issues)
 
-1. **Source-check the demo passages** (RA 11314 at minimum) so the live answer isn't resting on unchecked text. Then update the in-app label honestly.
-2. **Run Ask and the mic live** on a real phone with a Groq key; capture the backup screen recording.
-3. **Market evidence:** even 10 short student interviews or a survey beats nothing; one teacher or school quote helps.
-4. **Business model:** one chosen model, one cost number.
-5. **Mascot art:** done: 9 cut-outs in `design/pitch/lolo/` (PNG + WebP, soft alpha, upscaled 4x with Real-ESRGAN; open palm and cheering are waist-up busts because the sheet hides their legs). Still open: confirm the team owns or licenses the art, and that the organizers' AI-assistance permission covers the AI upscale. Thumbs-up, phone and ticket poses need the original artist. Suggested use: joy (title, close), open-palm bust (solution), startled (problem), point / point-small (guardrails), cheer bust or laugh (impact), thinking (market, Q&A).
-6. **Native-speaker review** of Filipino and Taglish strings before showing them on stage.
-7. **The ask:** one concrete request (legal reviewer, school pilot partner or mentorship) for slide 10.
-8. **Pre-recorded backup** of the demo flow, ready offline.
-
-Working drafts: a Canva first draft (generated from this outline, for the team to edit) and a private mockup deck (Slides artifact). Neither is the submission; the team builds and edits the final deck.
+1. Go live: key, deploy, phone test, QR (#7, Jai).
+2. Source-check the demo passages: RA 11314 and RA 11313 at minimum (#10).
+3. Run the routing test once and record the numbers (#11).
+4. Student sessions and staff interviews (#12, #13).
+5. Decide how Ask handles harassment questions (#9).
+6. Build the deck by hand, record the backup demo, three timed runs (#16).
+7. Mascot art: confirm the team owns or licenses the Lolo art, and that the AI upscale is disclosed if asked.
 
 ## 6. Q&A prep (5 min; know these cold)
 
-| Likely question | Answer, from the repo |
+| Likely question | Answer |
 |---|---|
-| Is this legal advice? | No. It gives legal information, labelled in-app. Complex or serious disputes get a checked human-assistance referral. |
-| What if the AI hallucinates? | The model can't write the law or the answer: it routes to a prepared rule and rewords reviewed text. If it fails, the team's text shows. If nothing matches, it says so. |
-| Why not just use ChatGPT? | A chatbot answers anything and cites loosely. LawLo answers only from reviewed sources, shows the exact statute text, scores with prepared keys, and refuses when unsure. |
-| Who checks the law? | Pending: team source check, then a Philippine lawyer. We say so in the app. `[TEAM TO FILL]` who and when. |
-| How do you handle student privacy? | No accounts. No stored chats, recordings or transcripts. Speech processing is disclosed before first use. |
+| Why would a school pay? | The Safe Spaces Act already makes school heads share the Act and a code of conduct, with fines for not doing it. LawLo helps them do that duty well and see that students understood. `[TEAM TO FILL]` what staff told us. We don't claim it makes a school compliant. |
+| Handbook chatbots exist. Why you? | They search a document and answer anything. LawLo answers only from rules people prepared, shows the exact law text, asks before answering, and checks understanding with scored practice. |
+| You have no accounts. How do you prove completion? | Not built yet, on purpose: the free app stores nothing. For paid pilots, completion records are next on the roadmap; questions and voice stay unlogged. |
+| Is this legal advice? | No. Legal information, labelled in-app. Serious situations go to people: a fixed referral, no legal answer. |
+| What if the AI is wrong? | The verdict, law text, next steps and score come from reviewed content. The AI picks the rule and rewords the explanation; if the rewording fails or runs long, the team's text shows. If nothing matches, it says so. `[TEAM TO FILL]` routing test numbers. |
+| Who checked the law? | `[TEAM TO FILL]` team source check by whom and when. Lawyer review is planned, and the app says so. |
+| What about harassment cases? | LawLo explains the school's process. If a student describes abuse or danger, it doesn't give a legal answer; it points to people who can help. |
+| How do you handle student privacy? | No accounts. No stored chats, recordings or transcripts. Speech processing is disclosed before first use. Data Privacy Act (RA 10173) applies once a school edition stores completion records. |
 | Why Groq, not Gemini? | Gemini's API terms bar apps likely used by under-18s. Our learners include high schoolers. |
-| What happens at the free-tier limit? | The app shows a wait countdown and "Practise while you wait". Lessons and scoring work without AI. |
-| How is Filipino/Taglish quality? | Drafted by AI; a native speaker review is pending. |
-| How do you earn or sustain? | Slide 9. `[TEAM TO FILL]` |
-| What would you do with more time? | Slide 10: verified sources, more topics, pilot with schools. |
+| What happens at the free-tier limit? | A wait countdown and "Practise while you wait". Lessons and scoring work without AI. Paid schools fund a paid key. |
+| How is Filipino/Taglish quality? | Drafted by AI; native speaker review `[TEAM TO FILL]`. |
+| Why private colleges first? | Faster buying decisions than public universities. `[TEAM TO FILL]` confirm with staff interviews. |
 
 ## 7. Claims to keep out of the deck
 
-- A "working app with real legal content" (content is AI-drafted and unchecked).
-- Measured impact, partnerships, qualification, or completed legal review.
-- Any "verified" badge implying lawyer review.
+- "Makes your school compliant" or any compliance guarantee.
+- "Cannot hallucinate" or "100% accurate".
+- "Legally reviewed" or a "verified" badge. A teammate's or law student's check is a source check.
+- Invented interview results, partners, pilots or letters of intent.
+- Measured impact or qualification without evidence.
 - UNICEF figures as a national legal-literacy rate.
-- Hotline numbers (911, 1383, 163, 1553) as confirmed; they're "pending verification".
-- Enrollment figures presented as a revenue market.
+- Enrollment figures as expected revenue.
+- Hotline numbers as confirmed until #10 verifies them.
+- Accounts, completion reports, admin view or handbook import as built.
 
-## 8. Visual direction (detail comes with the brand sheet)
+## 8. Visual direction
 
-Banig Pop: ube, dalandan, mangga, gumamela, pandan, dagat on ink `#16112E` and paper `#FFFAF2`; Geom typeface; hard ink offset shadows; banig weave on hero slides; stamp-style verdicts; Lolo mascot (elder with salakot, 8 poses on the team's sheet, always shown with an "AI guide" tag). Tokens in `design/tokens.json`.
+Banig Pop: ube, dalandan, mangga, gumamela, pandan, dagat on ink `#16112E` and paper `#FFFAF2`; Geom typeface; hard ink offset shadows; banig weave on hero slides; stamp-style verdicts; Lolo mascot always shown with an "AI guide" tag. Tokens in `design/tokens.json`; slide details in `docs/PITCH_BRAND_SHEET.md`. Suggested poses: joy (title, close), startled (problem), open-palm bust (solution), point (guardrails), cheer bust (impact), thinking (market, Q&A).
