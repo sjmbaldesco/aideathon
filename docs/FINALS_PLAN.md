@@ -70,12 +70,12 @@ Fallback: the screen recording of the same flow, played offline.
 
 | Cost | Estimate |
 |---|---|
-| AI, about 30 questions per student, voice included | about ₱11,000–15,000 (about ₱5 per student) |
+| AI, about 30 questions per student, voice included | about ₱19,400 (about ₱6.50 per student), updated Dec 1 from Groq's own prices |
 | Commercial hosting | about ₱14,000 |
 | Content writing and legal review | not priced |
 | Support, updates, sales | not priced |
 
-AI cost uses third-party listings of Groq prices (gpt-oss-120b about $0.15 in / $0.60 out per million tokens, Whisper about $0.11 per audio hour; [plugsky](https://plugsky.com/articles/groq-pricing), [costbench](https://costbench.com/software/llm-api-providers/groq/)), about 1,500 input and 500 output tokens per routing call, up to three calls per question, and ₱58 per dollar. Check Groq's own pricing page. Hosting assumes Vercel Pro at about $20 a month, from memory.
+AI cost first used third-party listings of Groq prices; Groq's own pages are higher (see `docs/finals/BUSINESS_AND_MARKET.md`) (gpt-oss-120b about $0.15 in / $0.60 out per million tokens, Whisper about $0.11 per audio hour; [plugsky](https://plugsky.com/articles/groq-pricing), [costbench](https://costbench.com/software/llm-api-providers/groq/)), about 1,500 input and 500 output tokens per routing call, up to three calls per question, and ₱58 per dollar. Check Groq's own pricing page. Hosting assumes Vercel Pro at about $20 a month, from memory.
 
 - **Market size:** CHED reported 4.79M higher-education students as of Dec 31, 2023 ([Malaya](https://malaya.com.ph/news/women-enrolled-in-masters-programs-outnumber-men-7-to-3-ched)); verify against CHED's own data before using. Present it as reach, with a small first target (for example, three private colleges in Batangas), not as revenue we expect.
 - **Biggest risks:** schools may be content with seminars and posting; public universities buy slowly; each school's content needs human checking.
