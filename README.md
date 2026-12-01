@@ -4,7 +4,7 @@
 
 LawLo helps Filipino high school and college students understand the civic rights that apply to them, practise using those rights in everyday situations, and ask questions by text or voice. Every answer is tied to a source passage. LawLo gives legal information, not legal advice.
 
-<!-- Live demo: add the deployed link here once hosting is confirmed. -->
+**Live demo:** <https://aideathon.vercel.app> (best on a phone-sized screen).
 
 Built for the BatStateU Tech Connect SYNC AIdeathon as an education-focused civic literacy app.
 
