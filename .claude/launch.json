@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lawlo-demo",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["LAWLO_SAMPLE_CONTENT=1", "RELEASE_MODE=development", "npm", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}
