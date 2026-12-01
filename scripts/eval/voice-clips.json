@@ -1,0 +1,15 @@
+{
+  "about": "Taglish voice test (issue #11). Each teammate records these lines on a phone, saves them in scripts/eval/clips/ (git-ignored) as <id>.m4a, .webm, .mp3 or .wav, and runs npm run eval:voice. Say exactly the text. Never record anyone who is not on the team, and never commit the audio.",
+  "clips": [
+    { "id": "v01", "lang": "taglish", "text": "Pwede ba ang student discount kapag Saturday?" },
+    { "id": "v02", "lang": "taglish", "text": "Grade 11 ako, may discount ba ako sa jeep kahit summer break?" },
+    { "id": "v03", "lang": "taglish", "text": "Yung tricycle driver ayaw ibigay yung student discount ko, saan ako pwede mag-report?" },
+    { "id": "v04", "lang": "taglish", "text": "Sixteen years old ako, pwede ba akong i-interrogate ng pulis kahit wala si mama?" },
+    { "id": "v05", "lang": "taglish", "text": "Na-report ko na sa school yung harassment, ilang araw ba bago sila mag-decide?" },
+    { "id": "v06", "lang": "taglish", "text": "May nagpo-post ng bastos na comments tungkol sa akin sa GC ng section namin." },
+    { "id": "v07", "lang": "fil", "text": "Ano ang dapat gawin ng CODI ng paaralan namin kapag may reklamo?" },
+    { "id": "v08", "lang": "fil", "text": "Kailangan ko bang sumagot sa tanong ng pulis kung inaresto ako?" },
+    { "id": "v09", "lang": "en", "text": "Does the student fare discount work on the LRT during the holidays?" },
+    { "id": "v10", "lang": "en", "text": "Who at school am I supposed to file a Safe Spaces complaint with?" }
+  ]
+}

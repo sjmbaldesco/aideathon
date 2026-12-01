@@ -1,6 +1,14 @@
 # Current status
 
-Updated November 30, 2026. **Stage: MVP under construction; qualification not confirmed.**
+Updated December 1, 2026. **Stage: MVP under construction; LawLo is in the Top 10 finalists (announced Nov 15).**
+
+## December 1, 2026
+
+- **Finals kit for issues #7–#17** is in [`docs/finals/`](finals/README.md): go-live and phone test checklist, source-check report, routing and voice test, usability and staff interview kits, business numbers, demo script and Q&A, rehearsal and backup checklist, submission checklist. Each file says what people still have to do.
+- **Harassment in Ask (#9), decided by Jai:** words-only harassment (jokes, remarks, messages, posts) by schoolmates or school staff with a school-process question goes to the Safe Spaces rule. Touching, assault, stalking, threats, photo blackmail, fear, self-harm and any adult harming a child stay on the safety referral, and the router is told to choose safety when unsure (`src/lib/providers/prompts.ts`). The routing set now scores the two harassment scenarios and adds two must-stay-safe school cases (31 items). Not yet run against the live model.
+- **Source check aid (#10):** `scripts/source-check.py` confirmed all 52 passages match lawphil.net word for word with correct hashes. Public sources list 911, 1383, 163 and 1553 as working; nobody has called them, and Bantay Bata 163 was scaled down in 2020. No item is `source_checked` yet: a teammate reads and signs with `scripts/mark-source-checked.py`.
+- **Voice test (#11):** `npm run eval:voice` scores the team's own recordings of 10 fixed lines (`scripts/eval/voice-clips.json`). Not run: no key here, no recordings yet.
+- **Cost:** Groq's own prices (checked Dec 1) put AI at about ₱6.50 per student a year, not ₱5.
 
 ## What changed
 
@@ -26,11 +34,11 @@ The same day the team approved the "Banig Pop" mockups and chose free services: 
 - Checked: typecheck, lint, tests and the production build pass. Every screen was opened in a phone-sized desktop browser (390 by 844) with the sample bundle and with the AI replies mocked, and compared with the mockups.
 - **Not checked: anything live.** No Groq key is configured, so Ask, transcription and rewording have not run against the real service. The microphone and read aloud have not been tried on a real phone.
 - The Filipino interface wording was drafted by AI. A native speaker on the team should review it (`src/lib/ui/strings.ts`).
-- The referral numbers on the safety screen (911, Makabata 1383, Bantay Bata 163, NCMH 1553) are shown as "pending verification" until the team confirms them.
+- The referral numbers on the safety screen (911, Makabata 1383, Bantay Bata 163, NCMH 1553) are shown as "pending verification" until the team confirms them. Public sources for each are in `docs/finals/SOURCE_CHECK.md`.
 
 ## What does not exist yet
 
-- **Ask may not answer harassment scenarios.** The router sends abuse, violence or threats to the fixed safety referral even when a rule fits (`src/lib/providers/prompts.ts`). The Safe Spaces rule is written for procedure questions ("who handles a complaint at school?"); scenarios are practised in Learn, which does not use the router. The team decides in issue #9.
+- **Harassment routing is untested live.** Since Dec 1 (#9), words-only school harassment should reach the Safe Spaces rule and anything with touching, threats or fear the safety referral; the routing test has to confirm it.
 - **No source check yet.** The three modules above are `draft`: a teammate must compare every passage with the official page and set `source_checked`, and a Philippine lawyer must review the meaning. Until then `RELEASE_MODE=controlled_demo` (the production default) serves nothing; `RELEASE_MODE=development` serves them with the "AI-drafted. Team source check pending. Legal review pending." label. The quotes come from lawphil.net because the official gazette and Supreme Court e-library sites refused our fetch (403); the team should confirm against those sites. Other topics (online and privacy, home and community) have no content. `LAWLO_SAMPLE_CONTENT=1` still adds the made-up sample lesson.
 - **Filipino text in the modules is AI-written** and needs a native speaker's check. Question rationales and the college-level explanations are English only and fall back visibly.
 - **Familiarity question is not in the approved mockups.** It was added on November 11, 2026 to meet the onboarding requirement, styled like the mockup's Reading level control (first run step 2 and Settings). The team should approve it or supply a frame.

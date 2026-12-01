@@ -28,3 +28,6 @@ tmp/
 /out/
 *.tsbuildinfo
 next-env.d.ts
+
+# Voice test recordings (issue #11), never committed
+scripts/eval/clips/
