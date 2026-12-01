@@ -1,42 +1,86 @@
-# LawLo — Student Civic Literacy
+# LawLo
 
 **Know your rights. Learn by doing.**
 
-LawLo is an education-focused app for Filipino high school and college students to learn civic rights interactively, practise applying principles to situations, and ask source-grounded questions by text or voice, with written and spoken answers. It gives legal information, not legal advice.
+LawLo helps Filipino high school and college students understand the civic rights that apply to them, practise using those rights in everyday situations, and ask questions by text or voice. Every answer is tied to a source passage. LawLo gives legal information, not legal advice.
 
-Required onboarding uses education level, civic familiarity and language preference to personalize the starting experience. Account signup is not required.
+<!-- Live demo: add the deployed link here once hosting is confirmed. -->
 
-**Proposed for the finals:** civic literacy stays free, and schools pay for a campus kit that teaches students the rules that cover them, starting with the Safe Spaces Act (RA 11313) in the Rights at school topic. The price and the school side are untested. See the finals plan (`docs/FINALS_PLAN.md`, PR #18).
+Built for the BatStateU Tech Connect SYNC AIdeathon as an education-focused civic literacy app.
 
-**Current stage: MVP under construction. Qualification is not yet confirmed.** See [current status](docs/CURRENT_STATE.md) for exactly what works today.
+## The problem
 
-| File | Purpose |
+A student can know a right exists and still not know what to do when it comes up on a jeepney, at a checkpoint or in a school office. LawLo targets that gap between recalling a rule and applying it. See the [project brief](docs/PROJECT_BRIEF.md) for the evidence and the assumptions we still need to validate.
+
+## What you can do
+
+| | |
 | --- | --- |
-| [Project brief](docs/PROJECT_BRIEF.md) | Problem, Target Users, AI-Powered Solution, Key Features, Expected Impact and Value Created |
-| [Current status](docs/CURRENT_STATE.md) | What is built, what is not, and what is waiting on whom |
-| [Architecture](docs/ARCHITECTURE.md) | How a question flows, what the model may and may not do, privacy |
-| [Content guide](content/release/modules/README.md) | How to add a sourced module and record a review |
-| [Competition guidelines](aideathon_guidelines.md) | Supplied submission requirements and schedule |
-| [UI/UX mockups](design/README.md) | LawLo MVP screens, states and design tokens (Banig Pop) for the build |
-| [Coach feedback](AIdeathon_Feedback.pdf) | Original feedback; the current brief governs the student-focused direction |
+| **Learn** | Pick a topic, read a short sourced lesson, then practise on realistic situations. Wrong answers get an explanation of the missed rule and a retry. |
+| **Ask** | Type or speak a question. LawLo asks for missing facts, then shows the matching prepared rule with its exact legal passage and next steps. It can also read the answer aloud. |
+| **Library** | Search the laws and lessons, and read each exact passage with its review record. |
+| **Settings** | Language (English, Filipino, Taglish), text size and reading level. |
 
-## Run it
+Onboarding asks for education level, civic familiarity and language so explanations start at the right level. There are no accounts.
+
+### Topics in this build
+
+| Topic | Module | Source |
+| --- | --- | --- |
+| Getting around | Student fare discount | RA 11314 |
+| Talking with authorities | Police questioning | 1987 Constitution Art. III Sec. 12, RA 7438, RA 9344 as amended by RA 10630 |
+| Rights at school | Harassment complaints at school (the first "campus kit" module) | RA 11313 Secs. 21, 22, 32 |
+
+## How the AI is used
+
+The AI helps people reach the law. It does not write the law.
+
+- **People write and review all legal content.** Modules are JSON files in [`content/release/modules/`](content/release/modules/README.md), each passage copied exactly from an official source and checked against a hash.
+- **The model only does two jobs:** route a question to a prepared rule, and reword reviewed text into plainer language. It runs on Groq's free tier (speech-to-text uses Whisper).
+- **Scores come from prepared answer keys,** never from the model.
+- **Every answer shows its source passage and its review status.**
+- **No accounts, and nothing about your questions is kept.** Questions, transcripts and audio are used for one reply and are not stored or logged. Preferences stay on your device. Groq processes each question to produce the reply.
+- **Safety questions** (abuse, violence, threats) go to a fixed referral screen instead of an AI answer.
+
+Details are in [Architecture](docs/ARCHITECTURE.md).
+
+## Honest limits
+
+We would rather be clear about what is not done than overclaim.
+
+- **No lesson content has been checked against the official sources by the team or reviewed by a Philippine lawyer.** The app labels it "AI-drafted. Team source check pending. Legal review pending." This is not legal advice and is not ready for a public pilot.
+- **Quotes come from lawphil.net** because the official gazette and Supreme Court e-library refused our automated fetch.
+- The **Filipino wording was drafted by AI** and needs a native speaker's review.
+- The screens were checked in a phone-sized desktop browser. **Voice input and read aloud have not been tested on real phones.**
+- No measured impact, partnership or school pilot exists. The **school-paid campus kit is a proposal**, and its price is untested ([finals plan](docs/FINALS_PLAN.md)).
+
+More detail: [Current status](docs/CURRENT_STATE.md).
+
+## Run it locally
 
 Needs Node.js 22 or newer.
 
 ```bash
 npm install
-cp .env.example .env.local   # then add GROQ_API_KEY to .env.local
+cp .env.example .env.local   # then add GROQ_API_KEY
 npm run dev                  # http://localhost:3000
 ```
 
-LawLo needs one key, and it is free: a Groq API key from <https://console.groq.com/keys> (no card). It powers Ask and the microphone. Read aloud uses the phone's own voice. The app also runs without the key: lessons and scoring work, Ask says it is unavailable, and the microphone is hidden. `.env.example` lists every setting. Keys go in `.env.local` locally and in the host's environment variables when deployed. Never commit them.
+The only key LawLo needs is a free Groq API key from <https://console.groq.com/keys> (no card). It powers Ask and the microphone. Without it, lessons and scoring still work, Ask says it is unavailable, and the microphone is hidden. Keys go in `.env.local` locally and in the host's environment variables when deployed. Never commit them.
 
-Three sourced modules exist as unchecked drafts (student fare, police questioning, harassment complaints at school). A local `npm run dev` serves them with their "AI-drafted" label. To also see the made-up sample lesson, which the app labels as not a real law:
+### Release modes
 
-```bash
-LAWLO_SAMPLE_CONTENT=1 npm run dev
-```
+`RELEASE_MODE` controls what the app serves:
+
+| Mode | Serves |
+| --- | --- |
+| `development` (local default) | The AI-drafted modules, each labelled as unchecked. |
+| `controlled_demo` (production default) | Only content that is source-checked and legally reviewed. |
+| `public_pilot` | Only legally reviewed content. |
+
+To also see a made-up sample lesson (labelled "not a real law"), run `LAWLO_SAMPLE_CONTENT=1 npm run dev`.
+
+### Commands
 
 | Command | What it does |
 | --- | --- |
@@ -46,12 +90,31 @@ LAWLO_SAMPLE_CONTENT=1 npm run dev
 | `npm run lint` | Lint |
 | `npm run content:check` | Validate the content bundle |
 | `npm run build` | Validate content, then build for production |
-| `npm run eval:routing` | Run the fixed routing question set against the live model (needs a key; uses free quota) |
+| `npm run eval:routing` | Run the fixed routing question set against the live model (needs a key, uses free quota) |
 
-## Honest limits
+## Tech stack
 
-- No lesson content has been source-checked by the team or reviewed by a lawyer. Until it is, the app labels it "AI-drafted. Team source check pending. Legal review pending."
-- Ask, the microphone and read aloud have not been run against the live services or on real phones yet. The screens were checked in a phone-sized desktop browser with the AI replies mocked.
-- The Filipino interface wording was drafted by AI and needs a native speaker's review.
-- No measured impact, partnership, submission or qualification is claimed.
-- The human team creates its own competition deck and video. Keep school IDs/COR, secrets and personal stories outside Git.
+Next.js (App Router) and TypeScript, Tailwind CSS, Zod for content schemas, Vitest for tests. No database. Meant for Vercel.
+
+```
+content/   sourced legal modules (JSON) and a made-up sample bundle
+design/    approved "Banig Pop" mockups, tokens and fonts
+docs/      brief, architecture, status, finals plan
+scripts/   content check and routing evaluation
+src/       app routes, screens, components and the engine (assistant, content, providers, quiz)
+tests/     unit tests
+```
+
+## More documents
+
+| Document | What it covers |
+| --- | --- |
+| [Project brief](docs/PROJECT_BRIEF.md) | Problem, users, AI-powered solution, features, impact and value |
+| [Architecture](docs/ARCHITECTURE.md) | How a question flows, what the model may and may not do, privacy |
+| [Current status](docs/CURRENT_STATE.md) | What is built, what is not, what is waiting |
+| [Content guide](content/release/modules/README.md) | How to add a sourced module and record a review |
+| [Design](design/README.md) | Mockups, states and design tokens |
+| [Finals plan](docs/FINALS_PLAN.md) | The campus kit direction and business model |
+| [Competition guidelines](aideathon_guidelines.md) | The supplied submission rules |
+
+Keep school IDs, secrets and personal stories out of Git.
