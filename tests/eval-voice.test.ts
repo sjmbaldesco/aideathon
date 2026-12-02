@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { wordErrorRate, words } from "../scripts/eval-voice";
+import { wordErrorRate, words } from "../scripts/eval/eval-voice";
 
 describe("voice test scoring", () => {
   it("ignores punctuation and capitals", () => {

@@ -1,6 +1,6 @@
 # #15 Demo script and Q&A
 
-The slide-by-slide copy and spoken lines are in `docs/PITCH_DECK_OUTLINE.md` (v3, updated Dec 1 for the #9 decision and Groq's own prices). This file is the 90-second live demo, tap by tap, with what to do when something fails, and the Q&A drill.
+The slide-by-slide copy and spoken lines are in `docs/pitch/PITCH_DECK_OUTLINE.md` (v3, updated Dec 1 for the #9 decision and Groq's own prices). This file is the 90-second live demo, tap by tap, with what to do when something fails, and the Q&A drill.
 
 ## Before going on stage
 

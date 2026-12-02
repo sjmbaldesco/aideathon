@@ -5,10 +5,10 @@
  *   npm run content:check                    check the bundle
  *   npm run content:check -- --hash "text"   print the sha256 for a passage
  */
-import { rawRelease } from "../content/release";
-import { buildContent } from "../src/lib/content/release";
-import { Release, releaseModes } from "../src/lib/content/schema";
-import { sha256, validateRelease } from "../src/lib/content/validate";
+import { rawRelease } from "../../content/release";
+import { buildContent } from "../../src/lib/content/release";
+import { Release, releaseModes } from "../../src/lib/content/schema";
+import { sha256, validateRelease } from "../../src/lib/content/validate";
 
 const hashFlag = process.argv.indexOf("--hash");
 if (hashFlag !== -1) {

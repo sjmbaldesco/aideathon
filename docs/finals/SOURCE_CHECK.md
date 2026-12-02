@@ -2,7 +2,7 @@
 
 ## What a machine checked (December 1, 2026)
 
-`python3 scripts/source-check.py` downloads each lawphil.net page, strips the HTML and checks that every passage in `content/release/modules/` appears on the page word for word, and that its stored `sha256` matches its text.
+`python3 scripts/content/source-check.py` downloads each lawphil.net page, strips the HTML and checks that every passage in `content/release/modules/` appears on the page word for word, and that its stored `sha256` matches its text.
 
 **Result: 52 of 52 passages match their lawphil.net page exactly and all hashes are correct.** One passage (`ra10630-s7-22-assessment`) matches once the amending Act's opening quotation marks are ignored; the modules README says to drop those by design.
 
@@ -27,10 +27,10 @@ All four numbers are still published as working. Nobody has called them. Bantay 
 4. Sign, one command per file you actually read:
 
 ```bash
-python3 scripts/mark-source-checked.py --by "Full Name" content/release/modules/student-fare.json
-python3 scripts/mark-source-checked.py --by "Full Name" content/release/modules/safe-spaces-school.json
-python3 scripts/mark-source-checked.py --by "Full Name" content/release/modules/police-questioning.json
-python3 scripts/mark-source-checked.py --by "Full Name" content/release/base.json   # hotlines
+python3 scripts/content/mark-source-checked.py --by "Full Name" content/release/modules/student-fare.json
+python3 scripts/content/mark-source-checked.py --by "Full Name" content/release/modules/safe-spaces-school.json
+python3 scripts/content/mark-source-checked.py --by "Full Name" content/release/modules/police-questioning.json
+python3 scripts/content/mark-source-checked.py --by "Full Name" content/release/base.json   # hotlines
 npm run content:check
 ```
 

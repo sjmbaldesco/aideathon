@@ -55,7 +55,7 @@ Suggested internal targets are mine, not from the rules. Adjust them with the te
 
 ## 4. Competition rules and traps
 
-Source: `AIdeathon Guidelines.pdf` and the coach's `AIdeathon_Feedback.pdf` (copies in the repo root: `aideathon_guidelines.md` and `AIdeathon_Feedback.pdf`).
+Source: `AIdeathon Guidelines.pdf` and the coach's `AIdeathon_Feedback.pdf` (copies in `docs/competition/`: `aideathon_guidelines.md` and `AIdeathon_Feedback.pdf`).
 
 **Dates (2026):** registration and preliminary submission closed Nov 10, 11:59 PM; preliminary judging Nov 11 to 12; **top 10 announced Nov 13**; masterclasses (mandatory for finalists) Nov 16 Customer Discovery 1 to 5 PM, Nov 19 AI Tools for Prototyping 8 AM to 12 NN, Nov 23 Business Model 8 AM to 12 NN, all online; presentation order announced Nov 23; **final prototype, pitch deck and repo due Dec 1, 11:59 PM**; **demo day Dec 3** at STEER Hub, BatStateU Alangilan: 5 minutes live pitch and demo plus 5 minutes judges' Q&A, with a visible timer. Finalists also sign a Terms of Reference with CTI. Skipping demo day without an accepted reason can forfeit the slot (9.11).
 
@@ -105,7 +105,7 @@ Only a qualified Philippine lawyer sets `legal_reviewed` (`legalReviewedBy`, `le
 - Privacy promises you must not break: no accounts, no stored chats, recordings or transcripts, error logs record only error type, preferences stay in the browser.
 - The model never decides a legal outcome, never scores an answer, never supplies a quote. Keep it that way.
 - Mockups and tokens in `design/` (Geom font, palette ube / dalandan / mangga / gumamela / pandan / dagat / gabi / sampaguita, nav pill LIBRARY | ASK/LEARN | SETTINGS, verdict stamps OO / HINDI / DEPENDE) are the approved direction. Do not restyle without Jai's say-so.
-- Name is **LawLo**. Older names Hakbang and LoLaw may still appear in old files; `hakbang/` and `lolaw/` notes in the project folder are history. No trademark or IPOPHL check was done for LawLo.
+- Name is **LawLo**. Use it in all new material. No trademark or IPOPHL check was done for LawLo.
 
 ## 7. Commands and map
 

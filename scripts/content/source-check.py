@@ -4,7 +4,7 @@ Fetches each source page and reports, for every passage, whether its text is an
 exact substring of the page text (after HTML is stripped and whitespace
 collapsed) and whether its sha256 matches. This does NOT replace the human
 source check: a person must still read each passage against the page and set
-`source_checked`. Usage: python3 scripts/source-check.py [--out report.md]
+`source_checked`. Usage: python3 scripts/content/source-check.py [--out report.md]
 """
 import hashlib, html, json, re, sys, urllib.request, glob
 

@@ -20,7 +20,7 @@ Students use LawLo free. Schools pay a yearly campus license, **₱30 per studen
 
 So AI plus hosting is about ₱33,400 of ₱90,000 for that college before content, review and people. Say on Q&A that legal review is the cost that scales with modules, not with students.
 
-Note for the deck: `docs/PITCH_DECK_OUTLINE.md` slide 9 previously said "about ₱5 per student" from the lower third-party prices. It now says about ₱6.50.
+Note for the deck: `docs/pitch/PITCH_DECK_OUTLINE.md` slide 9 previously said "about ₱5 per student" from the lower third-party prices. It now says about ₱6.50.
 
 ## Market (reach, not revenue)
 
