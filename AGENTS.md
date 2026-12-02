@@ -1,6 +1,6 @@
 # Project guidance
 
-- Start with `README.md`, `docs/PROJECT_BRIEF.md`, `docs/CURRENT_STATE.md` and `docs/ARCHITECTURE.md`. The app is **LawLo**; "Hakbang" and "LoLaw" were earlier working names.
+- Start with `README.md`, `docs/PROJECT_BRIEF.md`, `docs/CURRENT_STATE.md` and `docs/ARCHITECTURE.md`. The app is **LawLo**. Use that name everywhere (code, copy, docs, file names).
 - Current stage is building the MVP. The team lifted the earlier no-build rule on November 10, 2026, before the finalist announcement. Qualification is still not confirmed; never write that it is.
 - Primary learners are Filipino high school and college students. Voice questions and spoken answers accompany text.
 - Personalized Learn/Ask requires minimal onboarding: education level, self-reported civic familiarity and language. Account signup is separate and not required; age, income and identifying details are not requested by this form. Preferences never determine legal eligibility or grading.

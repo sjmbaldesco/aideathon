@@ -10,12 +10,12 @@
  * Every call uses the free quota, so run it once, not on demo day.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { rawRelease } from "../content/release";
-import { catalogEntry } from "../src/lib/assistant/pipeline";
-import { quotedFrom } from "../src/lib/assistant/text";
-import { buildContent } from "../src/lib/content/release";
-import { LlmRateLimitedError, type RouteOutput } from "../src/lib/providers/llm";
-import { getLlm } from "../src/lib/server/providers";
+import { rawRelease } from "../../content/release";
+import { catalogEntry } from "../../src/lib/assistant/pipeline";
+import { quotedFrom } from "../../src/lib/assistant/text";
+import { buildContent } from "../../src/lib/content/release";
+import { LlmRateLimitedError, type RouteOutput } from "../../src/lib/providers/llm";
+import { getLlm } from "../../src/lib/server/providers";
 
 interface Item {
   id: string;

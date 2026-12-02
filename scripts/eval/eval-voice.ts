@@ -12,11 +12,11 @@
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
-import { rawRelease } from "../content/release";
-import { buildContent } from "../src/lib/content/release";
-import type { Language } from "../src/lib/content/schema";
-import { speechVocabulary } from "../src/lib/server/content";
-import { getStt } from "../src/lib/server/providers";
+import { rawRelease } from "../../content/release";
+import { buildContent } from "../../src/lib/content/release";
+import type { Language } from "../../src/lib/content/schema";
+import { speechVocabulary } from "../../src/lib/server/content";
+import { getStt } from "../../src/lib/server/providers";
 
 try {
   process.loadEnvFile(".env.local");

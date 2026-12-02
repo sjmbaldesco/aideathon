@@ -5,7 +5,7 @@ question in the file against the official page. It sets every `draft` review
 block in the file to `source_checked` with that person's name and today's date.
 It never sets `legal_reviewed`; only a Philippine lawyer's review does that.
 
-Usage: python3 scripts/mark-source-checked.py --by "Full Name" content/release/modules/student-fare.json
+Usage: python3 scripts/content/mark-source-checked.py --by "Full Name" content/release/modules/student-fare.json
 """
 import datetime, json, re, sys
 

@@ -1,6 +1,6 @@
 # LawLo finals plan: campus kit
 
-Written November 30, 2026. A proposal for the team to confirm, not a record of finished work. Facts come from this repo, the competition rules (`aideathon_guidelines.md`) and the sources linked below. Untested guesses are marked **(assumption)**.
+Written November 30, 2026. A proposal for the team to confirm, not a record of finished work. Facts come from this repo, the competition rules (`docs/competition/aideathon_guidelines.md`) and the sources linked below. Untested guesses are marked **(assumption)**.
 
 **Deadline:** final prototype, pitch deck and repo due **Dec 1, 2026, 11:59 PM**. Live pitch Dec 3: 5 min pitch and demo, 5 min Q&A.
 
@@ -39,7 +39,7 @@ Market and Business are 40 points and need human work today (interviews). The AI
 2. **Ask may route harassment questions to the safety screen.** The router prompt picks `serious_risk` for abuse or threats "even when a rule also fits" (`src/lib/providers/prompts.ts`). That safeguard stays. The Safe Spaces Ask rule should cover procedure ("who handles complaints at school?"); scenarios go in Learn, which doesn't use the router.
 3. **Overclaim in the outline.** The model writes the "Why" text; code checks its length and cited passage ids, not its truth. Say the short answer, law text and next steps come from reviewed content, and the AI only rewords the explanation. Don't say it "cannot hallucinate".
 4. **No new screens without approved mockups** (`AGENTS.md`). The Safe Spaces module goes in the existing `rights-at-school` topic, which is already `coming_soon`. Free versus campus kit is shown in the deck, not as a new app screen.
-5. **Free Groq limits** are shared by everyone on the key (see `docs/HANDOFF-jeush.md`). Keep phones off the demo key on demo day and have the backup recording ready.
+5. **Free Groq limits** are shared by everyone on the key (see `docs/history/HANDOFF-jeush.md`). Keep phones off the demo key on demo day and have the backup recording ready.
 6. **Branch state.** `jeushdev/pitch-deck` (this plan, deck outline, brand sheet, Lolo cut-outs) is not pushed and is behind `origin/main` by PR #6. Merge `origin/main` into it before opening a PR.
 
 ## 3. What we build, and what we don't

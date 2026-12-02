@@ -4,7 +4,7 @@ Guideline 4.5: AI-generated decks or videos mean disqualification. Everything in
 
 ## Deck build (hand-made)
 
-- [ ] Build from `docs/PITCH_DECK_OUTLINE.md` slides 1–10 and appendix A1–A8, in the Banig Pop style (`docs/PITCH_BRAND_SHEET.md`, `design/tokens.json`).
+- [ ] Build from `docs/pitch/PITCH_DECK_OUTLINE.md` slides 1–10 and appendix A1–A8, in the Banig Pop style (`docs/pitch/PITCH_BRAND_SHEET.md`, `design/tokens.json`).
 - [ ] Every `[TEAM TO FILL]` replaced with a real result or the fallback wording; none left on a slide.
 - [ ] Numbers on slides match `docs/finals/*-result.md` files and carry dates.
 - [ ] Sources in small type on slides 2, 8, 9.

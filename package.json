@@ -9,9 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "content:check": "tsx scripts/validate-content.ts",
-    "eval:routing": "tsx scripts/eval-routing.ts",
-    "eval:voice": "tsx scripts/eval-voice.ts"
+    "content:check": "tsx scripts/content/validate-content.ts",
+    "eval:routing": "tsx scripts/eval/eval-routing.ts",
+    "eval:voice": "tsx scripts/eval/eval-voice.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.7.0",

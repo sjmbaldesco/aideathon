@@ -194,4 +194,4 @@ Format per slide: **headline** (a full-sentence claim), on-slide content (keep m
 
 ## 8. Visual direction
 
-Banig Pop: ube, dalandan, mangga, gumamela, pandan, dagat on ink `#16112E` and paper `#FFFAF2`; Geom typeface; hard ink offset shadows; banig weave on hero slides; stamp-style verdicts; Lolo mascot always shown with an "AI guide" tag. Tokens in `design/tokens.json`; slide details in `docs/PITCH_BRAND_SHEET.md`. Suggested poses: joy (title, close), startled (problem), open-palm bust (solution), point (guardrails), cheer bust (impact), thinking (market, Q&A).
+Banig Pop: ube, dalandan, mangga, gumamela, pandan, dagat on ink `#16112E` and paper `#FFFAF2`; Geom typeface; hard ink offset shadows; banig weave on hero slides; stamp-style verdicts; Lolo mascot always shown with an "AI guide" tag. Tokens in `design/tokens.json`; slide details in `docs/pitch/PITCH_BRAND_SHEET.md`. Suggested poses: joy (title, close), startled (problem), open-palm bust (solution), point (guardrails), cheer bust (impact), thinking (market, Q&A).
